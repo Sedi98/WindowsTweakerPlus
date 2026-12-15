@@ -52,9 +52,11 @@ fn s(v: &Value, key: &str) -> String {
 }
 
 pub fn collect() -> Snapshot {
-    let mut sys = System::new();
-    sys.refresh_cpu_all();
-    sys.refresh_memory();
+    let mut sys = System::new().ok();
+    if let Some(sys) = sys.as_mut() {
+        sys.refresh_cpu_all();
+        sys.refresh_memory();
+    }
     let cim = ps::run(
         "[ordered]@{ \
          gpu=@(Get-CimInstance Win32_VideoController | ForEach-Object { @{ name=$_.Name; vram=[string]$_.AdapterRAM; driver=$_.DriverVersion } }); \
@@ -70,7 +72,7 @@ pub fn collect() -> Snapshot {
         Value::Null
     };
 
-    let os_name = System::long_os_version().unwrap_or_else(|| "Windows".into());
+    let os_name = System::long_os_version().unwrap_or_else(|_| "Windows".into());
     let host = System::host_name().unwrap_or_default();
     let cs = &j["cs"];
     let machine = format!("{} {}", s(cs, "Manufacturer"), s(cs, "Model"))
@@ -91,7 +93,7 @@ pub fn collect() -> Snapshot {
         row(t("row.build"), super::tweaks::windows_build().to_string()),
         row(t("row.arch"), System::cpu_arch()),
     ];
-    let up = System::uptime();
+    let up = System::uptime().unwrap_or(0);
     system.push(row(
         t("row.uptime"),
         tf(
@@ -104,7 +106,8 @@ pub fn collect() -> Snapshot {
         ),
     ));
 
-    let cpu = sys.cpus().first();
+    let cpus = sys.as_ref().map_or(&[][..], |s| s.cpus());
+    let cpu = cpus.first();
     let processor = vec![
         row(
             t("row.model"),
@@ -113,10 +116,9 @@ pub fn collect() -> Snapshot {
         ),
         row(
             t("row.cores"),
-            sys.physical_core_count()
-                .map_or("?".into(), |n| n.to_string()),
+            System::physical_core_count().map_or("?".into(), |n| n.to_string()),
         ),
-        row(t("row.threads"), sys.cpus().len().to_string()),
+        row(t("row.threads"), cpus.len().to_string()),
         row(
             t("row.base_freq"),
             cpu.map_or("?".into(), |c| {
@@ -129,8 +131,14 @@ pub fn collect() -> Snapshot {
     ];
 
     let mut memory = vec![
-        row(t("row.total"), gib(sys.total_memory())),
-        row(t("row.in_use"), gib(sys.used_memory())),
+        row(
+            t("row.total"),
+            gib(sys.as_ref().map_or(0, |s| s.total_memory())),
+        ),
+        row(
+            t("row.in_use"),
+            gib(sys.as_ref().map_or(0, |s| s.used_memory())),
+        ),
     ];
     for (i, m) in items(&j["ram"]).iter().enumerate() {
         let cap: u64 = s(m, "cap").parse().unwrap_or(0);
@@ -176,6 +184,7 @@ pub fn collect() -> Snapshot {
 
     let storage: Vec<Row> = Disks::new_with_refreshed_list()
         .iter()
+        .flat_map(|disks| disks.iter())
         .map(|d| {
             let name = d.mount_point().to_string_lossy().to_string();
             let total = d.total_space();

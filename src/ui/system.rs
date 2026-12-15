@@ -79,7 +79,7 @@ pub struct SystemPage {
     ram_ready: bool,
     /// CPU load, CPU clock, CPU power, RAM, GPU load, GPU power.
     metrics: Vec<Metric>,
-    memory: ::sysinfo::System,
+    memory: Option<::sysinfo::System>,
 }
 
 impl SystemPage {
@@ -99,7 +99,7 @@ impl SystemPage {
                 Metric::new("metric.gpu_load", "unit.percent", 1),
                 Metric::new("metric.gpu_power", "unit.w", 1),
             ],
-            memory: ::sysinfo::System::new(),
+            memory: ::sysinfo::System::new().ok(),
         };
         page.refresh(cx);
         page.start_ticking(cx);
@@ -125,9 +125,11 @@ impl SystemPage {
             gpu_watts,
             seq,
         } = self.sampler.latest();
-        self.memory.refresh_memory();
-        let ram = (self.memory.total_memory() > 0)
-            .then(|| self.memory.used_memory() as f32 / self.memory.total_memory() as f32 * 100.0);
+        let ram = self.memory.as_mut().and_then(|mem| {
+            mem.refresh_memory();
+            (mem.total_memory() > 0)
+                .then(|| mem.used_memory() as f32 / mem.total_memory() as f32 * 100.0)
+        });
         // Counter-backed tiles only advance when the sampler produced a new reading.
         if seq != self.last_seq {
             // The first counter sample is a warm-up spike; keep it out of the range and sparkline.
