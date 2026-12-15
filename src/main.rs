@@ -25,29 +25,34 @@ fn main() {
         return;
     }
     i18n::init();
-    gpui_kit::application().with_assets(gpui_kit::assets::Assets).run(|cx| {
-        gpui_kit::init(cx);
-        // Follow the system appearance; `--theme=dark|light` overrides it.
-        let forced = std::env::args().find_map(|a| match a.as_str() {
-            "--theme=dark" => Some(ThemeMode::Dark),
-            "--theme=light" => Some(ThemeMode::Light),
-            // Otherwise the saved choice, then the system appearance.
-            _ => None,
-        })
-        .or_else(|| match settings::get("theme").as_deref() {
-            Some("dark") => Some(ThemeMode::Dark),
-            Some("light") => Some(ThemeMode::Light),
-            _ => None,
-        });
-        match forced {
-            Some(mode) => Theme::change(mode, None, cx),
-            None => Theme::sync_system_appearance(None, cx),
-        }
-        let mut options = TitleBar::window_options();
-        options.window_bounds = Some(WindowBounds::centered(None, window_size(), cx));
-        options.window_min_size = Some(size(px(920.), px(600.)));
-        gpui_kit::open_window(options, cx, |window, cx| cx.new(|cx| ui::Shell::new(window, cx)))
+    gpui_kit::application()
+        .with_assets(gpui_kit::assets::Assets)
+        .run(|cx| {
+            gpui_kit::init(cx);
+            // Follow the system appearance; `--theme=dark|light` overrides it.
+            let forced = std::env::args()
+                .find_map(|a| match a.as_str() {
+                    "--theme=dark" => Some(ThemeMode::Dark),
+                    "--theme=light" => Some(ThemeMode::Light),
+                    // Otherwise the saved choice, then the system appearance.
+                    _ => None,
+                })
+                .or_else(|| match settings::get("theme").as_deref() {
+                    Some("dark") => Some(ThemeMode::Dark),
+                    Some("light") => Some(ThemeMode::Light),
+                    _ => None,
+                });
+            match forced {
+                Some(mode) => Theme::change(mode, None, cx),
+                None => Theme::sync_system_appearance(None, cx),
+            }
+            let mut options = TitleBar::window_options();
+            options.window_bounds = Some(WindowBounds::centered(None, window_size(), cx));
+            options.window_min_size = Some(size(px(920.), px(600.)));
+            gpui_kit::open_window(options, cx, |window, cx| {
+                cx.new(|cx| ui::Shell::new(window, cx))
+            })
             .detach_and_log_err(cx);
-        cx.activate(true);
-    });
+            cx.activate(true);
+        });
 }

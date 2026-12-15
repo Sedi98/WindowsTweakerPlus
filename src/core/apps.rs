@@ -36,7 +36,11 @@ pub fn installed_packages(scope: &AppScope) -> HashSet<String> {
     if !o.ok {
         return HashSet::new();
     }
-    o.text.lines().map(|l| l.trim().to_lowercase()).filter(|l| !l.is_empty()).collect()
+    o.text
+        .lines()
+        .map(|l| l.trim().to_lowercase())
+        .filter(|l| !l.is_empty())
+        .collect()
 }
 
 /// `None` when the installation state cannot be known (WinGet apps).
@@ -57,9 +61,14 @@ pub fn is_edge(app: &AppEntry) -> bool {
 }
 
 fn edge_installed() -> bool {
-    ["ProgramFiles(x86)", "ProgramFiles"].iter().filter_map(|v| std::env::var(v).ok()).any(|base| {
-        std::path::Path::new(&base).join("Microsoft\\Edge\\Application\\msedge.exe").exists()
-    })
+    ["ProgramFiles(x86)", "ProgramFiles"]
+        .iter()
+        .filter_map(|v| std::env::var(v).ok())
+        .any(|base| {
+            std::path::Path::new(&base)
+                .join("Microsoft\\Edge\\Application\\msedge.exe")
+                .exists()
+        })
 }
 
 /// Uninstalls Edge even though Windows blocks it: unlocks `AllowUninstall`, plants the stub
@@ -71,17 +80,24 @@ pub fn force_remove_edge() -> Result<(), String> {
     let err = |e: std::io::Error| e.to_string();
     let hklm = RegKey::predef(HKEY_LOCAL_MACHINE);
     let (update, _) = hklm
-        .create_subkey_with_flags("SOFTWARE\\Microsoft\\EdgeUpdateDev", KEY_WRITE | KEY_WOW64_32KEY)
+        .create_subkey_with_flags(
+            "SOFTWARE\\Microsoft\\EdgeUpdateDev",
+            KEY_WRITE | KEY_WOW64_32KEY,
+        )
         .map_err(err)?;
     update.set_value("AllowUninstall", &"").map_err(err)?;
 
     let root = std::env::var("SystemRoot").unwrap_or_else(|_| "C:\\Windows".into());
-    let stub = std::path::PathBuf::from(&root).join("SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe");
+    let stub =
+        std::path::PathBuf::from(&root).join("SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe");
     std::fs::create_dir_all(&stub).map_err(err)?;
     std::fs::write(stub.join("MicrosoftEdge.exe"), b"").map_err(err)?;
 
     let uninstall: String = hklm
-        .open_subkey_with_flags("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Microsoft Edge", KEY_READ | KEY_WOW64_32KEY)
+        .open_subkey_with_flags(
+            "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Microsoft Edge",
+            KEY_READ | KEY_WOW64_32KEY,
+        )
         .and_then(|k| k.get_value("UninstallString"))
         .map_err(|_| "Edge uninstaller could not be found".to_string())?;
     let status = std::process::Command::new("cmd.exe")
@@ -108,9 +124,15 @@ pub fn force_remove_edge() -> Result<(), String> {
     let _ = std::fs::remove_dir_all(&stub);
 
     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
-    for sub in ["Software\\Microsoft\\Windows\\CurrentVersion\\Run", "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run"] {
+    for sub in [
+        "Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run",
+    ] {
         if let Ok(key) = hkcu.open_subkey_with_flags(sub, KEY_WRITE) {
-            for name in ["MicrosoftEdgeAutoLaunch_A9F6DCE4ABADF4F51CF45CD7129E3C6C", "Microsoft Edge Update"] {
+            for name in [
+                "MicrosoftEdgeAutoLaunch_A9F6DCE4ABADF4F51CF45CD7129E3C6C",
+                "Microsoft Edge Update",
+            ] {
                 let _ = key.delete_value(name);
             }
         }
@@ -129,7 +151,13 @@ pub fn remove(app: &AppEntry, scope: &AppScope) -> Result<(), String> {
             for id in &app.ids {
                 let o = ps::run_program(
                     "winget.exe",
-                    &["uninstall", "--accept-source-agreements", "--disable-interactivity", "--id", id],
+                    &[
+                        "uninstall",
+                        "--accept-source-agreements",
+                        "--disable-interactivity",
+                        "--id",
+                        id,
+                    ],
                 );
                 if !o.ok {
                     last = Err(o.text);
@@ -139,7 +167,11 @@ pub fn remove(app: &AppEntry, scope: &AppScope) -> Result<(), String> {
             if is_edge(app) && edge_installed() {
                 return force_remove_edge();
             }
-            if is_edge(app) { Ok(()) } else { last }
+            if is_edge(app) {
+                Ok(())
+            } else {
+                last
+            }
         }
     }
 }

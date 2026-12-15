@@ -75,7 +75,8 @@ pub struct AppEntry {
 pub fn catalog() -> &'static Catalog {
     static C: OnceLock<Catalog> = OnceLock::new();
     C.get_or_init(|| {
-        let mut c: Catalog = serde_json::from_str(include_str!("../../assets/data/tweaks.json")).expect("tweaks.json");
+        let mut c: Catalog = serde_json::from_str(include_str!("../../assets/data/tweaks.json"))
+            .expect("tweaks.json");
         c.categories.sort_by_key(|c| c.name.to_lowercase());
         c
     })
@@ -97,7 +98,11 @@ pub fn tweak(id: &str) -> Option<&'static Tweak> {
 
 /// Embedded `.reg` text; `undo` selects the reverting file.
 pub fn reg_text(file: &str, undo: bool) -> Option<&'static str> {
-    let path = if undo { format!("undo/{file}") } else { file.to_string() };
+    let path = if undo {
+        format!("undo/{file}")
+    } else {
+        file.to_string()
+    };
     REGS.get_file(path)?.contents_utf8()
 }
 

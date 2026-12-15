@@ -5,8 +5,18 @@ use gpui_kit::*;
 pub fn page_header(title: &'static str, subtitle: impl Into<SharedString>, cx: &App) -> Div {
     v_flex()
         .gap_1()
-        .child(div().text_2xl().font_weight(FontWeight::SEMIBOLD).child(title))
-        .child(div().text_sm().text_color(cx.theme().muted_foreground).child(subtitle.into()))
+        .child(
+            div()
+                .text_2xl()
+                .font_weight(FontWeight::SEMIBOLD)
+                .child(title),
+        )
+        .child(
+            div()
+                .text_sm()
+                .text_color(cx.theme().muted_foreground)
+                .child(subtitle.into()),
+        )
 }
 
 /// Page backdrop: the base background with a faint blue tint, so white cards read as raised.
@@ -29,6 +39,11 @@ pub fn card(title: impl Into<SharedString>, accent: Hsla, cx: &App) -> Div {
                 .gap_2()
                 .items_center()
                 .child(div().w(px(3.)).h(px(16.)).rounded_full().bg(accent))
-                .child(div().text_base().font_weight(FontWeight::SEMIBOLD).child(title.into())),
+                .child(
+                    div()
+                        .text_base()
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(title.into()),
+                ),
         )
 }

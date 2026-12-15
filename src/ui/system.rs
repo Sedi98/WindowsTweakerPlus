@@ -1,7 +1,7 @@
 use super::widgets::{card, page_header};
-use crate::i18n::{t, tf};
 use crate::core::monitor::{Latest, Sampler};
 use crate::core::sysinfo::{self, Snapshot};
+use crate::i18n::{t, tf};
 use gpui_kit::component::button::Button;
 use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::spinner::Spinner;
@@ -26,7 +26,14 @@ struct Metric {
 
 impl Metric {
     fn new(title: &'static str, unit: &'static str, decimals: usize) -> Self {
-        Self { title, unit, decimals, samples: VecDeque::new(), current: None, range: None }
+        Self {
+            title,
+            unit,
+            decimals,
+            samples: VecDeque::new(),
+            current: None,
+            range: None,
+        }
     }
 
     fn push(&mut self, value: Option<f32>) {
@@ -40,14 +47,21 @@ impl Metric {
     }
 
     fn value_text(&self) -> String {
-        self.current.map_or(t("metric.na").into(), |v| format!("{v:.*} {}", self.decimals, t(self.unit)).trim().to_string())
+        self.current.map_or(t("metric.na").into(), |v| {
+            format!("{v:.*} {}", self.decimals, t(self.unit))
+                .trim()
+                .to_string()
+        })
     }
 
     fn range_text(&self) -> String {
         match self.range {
             Some((lo, hi)) => tf(
                 "metric.range",
-                &[("lo", &format!("{lo:.*}", self.decimals)), ("hi", &format!("{hi:.*}", self.decimals))],
+                &[
+                    ("lo", &format!("{lo:.*}", self.decimals)),
+                    ("hi", &format!("{hi:.*}", self.decimals)),
+                ],
             ),
             None => t("metric.unavailable").into(),
         }
@@ -67,7 +81,6 @@ pub struct SystemPage {
     metrics: Vec<Metric>,
     memory: ::sysinfo::System,
 }
-
 
 impl SystemPage {
     pub fn new(cx: &mut Context<Self>) -> Self {
@@ -94,19 +107,24 @@ impl SystemPage {
     }
 
     fn start_ticking(&mut self, cx: &mut Context<Self>) {
-        cx.spawn(async move |this, cx| {
-            loop {
-                cx.background_executor().timer(Duration::from_secs(1)).await;
-                if this.update(cx, |page, cx| page.tick(cx)).is_err() {
-                    break;
-                }
+        cx.spawn(async move |this, cx| loop {
+            cx.background_executor().timer(Duration::from_secs(1)).await;
+            if this.update(cx, |page, cx| page.tick(cx)).is_err() {
+                break;
             }
         })
         .detach();
     }
 
     fn tick(&mut self, cx: &mut Context<Self>) {
-        let Latest { cpu_load, cpu_ghz, cpu_watts, gpu_load, gpu_watts, seq } = self.sampler.latest();
+        let Latest {
+            cpu_load,
+            cpu_ghz,
+            cpu_watts,
+            gpu_load,
+            gpu_watts,
+            seq,
+        } = self.sampler.latest();
         self.memory.refresh_memory();
         let ram = (self.memory.total_memory() > 0)
             .then(|| self.memory.used_memory() as f32 / self.memory.total_memory() as f32 * 100.0);
@@ -116,7 +134,13 @@ impl SystemPage {
             let warm_up = self.last_seq == 0 && seq == 1;
             self.last_seq = seq;
             self.live_ready |= !warm_up;
-            for (i, v) in [(0, cpu_load), (1, cpu_ghz), (2, cpu_watts), (4, gpu_load), (5, gpu_watts)] {
+            for (i, v) in [
+                (0, cpu_load),
+                (1, cpu_ghz),
+                (2, cpu_watts),
+                (4, gpu_load),
+                (5, gpu_watts),
+            ] {
                 if !warm_up {
                     self.metrics[i].push(v);
                 }
@@ -159,7 +183,9 @@ fn sparkline(samples: Vec<f32>, color: Hsla) -> impl IntoElement {
             if samples.len() < 2 {
                 return;
             }
-            let (lo, hi) = samples.iter().fold((f32::MAX, f32::MIN), |(l, h), &v| (l.min(v), h.max(v)));
+            let (lo, hi) = samples
+                .iter()
+                .fold((f32::MAX, f32::MIN), |(l, h), &v| (l.min(v), h.max(v)));
             let span = (hi - lo).max(hi.abs() * 0.05).max(0.001);
             let (w, h) = (f32::from(bounds.size.width), f32::from(bounds.size.height));
             let step = w / (HISTORY - 1) as f32;
@@ -201,12 +227,23 @@ impl Render for SystemPage {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
         // One hue per family (CPU / memory / GPU), taken from the theme palette.
-        let colors = [theme.blue, theme.blue, theme.blue, theme.magenta, theme.cyan, theme.cyan];
+        let colors = [
+            theme.blue,
+            theme.blue,
+            theme.blue,
+            theme.magenta,
+            theme.cyan,
+            theme.cyan,
+        ];
 
         let (ready, ram_ready) = (self.live_ready, self.ram_ready);
         let tiles = self.metrics.iter().zip(colors).map(|(m, color)| {
             // Counter-backed tiles wait for the first real sample; RAM for the first tick.
-            let waiting = if m.title == "metric.ram" { !ram_ready } else { !ready };
+            let waiting = if m.title == "metric.ram" {
+                !ram_ready
+            } else {
+                !ready
+            };
             let (value, range) = if waiting {
                 (
                     h_flex()
@@ -215,12 +252,24 @@ impl Render for SystemPage {
                         .text_color(color)
                         .child(Spinner::new())
                         .into_any_element(),
-                    div().text_xs().text_color(theme.muted_foreground).child(t("system.reading")).into_any_element(),
+                    div()
+                        .text_xs()
+                        .text_color(theme.muted_foreground)
+                        .child(t("system.reading"))
+                        .into_any_element(),
                 )
             } else {
                 (
-                    div().text_3xl().font_weight(FontWeight::SEMIBOLD).child(m.value_text()).into_any_element(),
-                    div().text_xs().text_color(theme.muted_foreground).child(m.range_text()).into_any_element(),
+                    div()
+                        .text_3xl()
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(m.value_text())
+                        .into_any_element(),
+                    div()
+                        .text_xs()
+                        .text_color(theme.muted_foreground)
+                        .child(m.range_text())
+                        .into_any_element(),
                 )
             };
             v_flex()
@@ -237,11 +286,20 @@ impl Render for SystemPage {
                         .gap_2()
                         .items_center()
                         .child(div().size_2().rounded_full().bg(color))
-                        .child(div().text_sm().text_color(theme.muted_foreground).child(t(m.title))),
+                        .child(
+                            div()
+                                .text_sm()
+                                .text_color(theme.muted_foreground)
+                                .child(t(m.title)),
+                        ),
                 )
                 .child(value)
                 .child(range)
-                .child(div().pt_2().child(sparkline(m.samples.iter().copied().collect(), color)))
+                .child(
+                    div()
+                        .pt_2()
+                        .child(sparkline(m.samples.iter().copied().collect(), color)),
+                )
         });
         let live = h_flex().flex_wrap().items_start().gap_3().children(tiles);
 
@@ -275,26 +333,45 @@ impl Render for SystemPage {
                 .child(t("system.reading"))
                 .into_any_element(),
             Some(snapshot) => {
-                let accents = [cx.theme().blue, cx.theme().magenta, cx.theme().cyan, cx.theme().green];
-                let cards = snapshot.sections.iter().filter(|s| !s.rows.is_empty()).enumerate().map(|(n, section)| {
-                    let rows = section.rows.iter().enumerate().map(|(i, row)| {
-                        h_flex()
-                            .id(SharedString::from(format!("{}-{i}", section.title)))
-                            .gap_3()
-                            .items_start()
-                            .child(
-                                div()
-                                    .w(px(130.))
-                                    .flex_shrink_0()
-                                    .text_sm()
-                                    .text_color(cx.theme().muted_foreground)
-                                    .child(row.label.trim_start().to_string()),
-                            )
-                            .child(div().flex_1().min_w_0().text_sm().child(row.value.clone()))
+                let accents = [
+                    cx.theme().blue,
+                    cx.theme().magenta,
+                    cx.theme().cyan,
+                    cx.theme().green,
+                ];
+                let cards = snapshot
+                    .sections
+                    .iter()
+                    .filter(|s| !s.rows.is_empty())
+                    .enumerate()
+                    .map(|(n, section)| {
+                        let rows = section.rows.iter().enumerate().map(|(i, row)| {
+                            h_flex()
+                                .id(SharedString::from(format!("{}-{i}", section.title)))
+                                .gap_3()
+                                .items_start()
+                                .child(
+                                    div()
+                                        .w(px(130.))
+                                        .flex_shrink_0()
+                                        .text_sm()
+                                        .text_color(cx.theme().muted_foreground)
+                                        .child(row.label.trim_start().to_string()),
+                                )
+                                .child(div().flex_1().min_w_0().text_sm().child(row.value.clone()))
+                        });
+                        card(section.title, accents[n % accents.len()], cx)
+                            .flex_1()
+                            .min_w(px(380.))
+                            .gap_2()
+                            .children(rows)
                     });
-                    card(section.title, accents[n % accents.len()], cx).flex_1().min_w(px(380.)).gap_2().children(rows)
-                });
-                h_flex().flex_wrap().items_start().gap_4().children(cards).into_any_element()
+                h_flex()
+                    .flex_wrap()
+                    .items_start()
+                    .gap_4()
+                    .children(cards)
+                    .into_any_element()
             }
         };
 

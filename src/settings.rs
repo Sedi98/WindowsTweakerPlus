@@ -3,7 +3,11 @@ use serde_json::{Map, Value};
 use std::path::PathBuf;
 
 fn path() -> Option<PathBuf> {
-    std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("WindowsTweakerPlus").join("settings.json"))
+    std::env::var_os("APPDATA").map(|a| {
+        PathBuf::from(a)
+            .join("WindowsTweakerPlus")
+            .join("settings.json")
+    })
 }
 
 fn read() -> Map<String, Value> {

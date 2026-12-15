@@ -54,9 +54,16 @@ pub fn profiles() -> Vec<Profile> {
         .flatten()
         .filter(|sid| sid.starts_with("S-1-5-21-") || sid.starts_with("S-1-12-1-"))
         .filter_map(|sid| {
-            let path: String = list.open_subkey(&sid).ok()?.get_value("ProfileImagePath").ok()?;
+            let path: String = list
+                .open_subkey(&sid)
+                .ok()?
+                .get_value("ProfileImagePath")
+                .ok()?;
             let name = path.rsplit('\\').next()?.to_string();
-            std::path::Path::new(&path).join("NTUSER.DAT").exists().then_some(Profile { name, sid, path })
+            std::path::Path::new(&path)
+                .join("NTUSER.DAT")
+                .exists()
+                .then_some(Profile { name, sid, path })
         })
         .collect();
     out.sort_by_key(|p| p.name.to_lowercase());
@@ -64,7 +71,9 @@ pub fn profiles() -> Vec<Profile> {
 }
 
 pub fn profile(name: &str) -> Option<Profile> {
-    profiles().into_iter().find(|p| p.name.eq_ignore_ascii_case(name))
+    profiles()
+        .into_iter()
+        .find(|p| p.name.eq_ignore_ascii_case(name))
 }
 
 /// Normalises `User(name)` naming the running user to `CurrentUser`.
@@ -112,7 +121,10 @@ impl Drop for LoadedHive {
 fn load(mount: &str, dat: &str) -> Result<LoadedHive, String> {
     let o = ps::run_program("reg.exe", &["load", &format!("HKU\\{mount}"), dat]);
     if o.ok {
-        Ok(LoadedHive { mount: mount.into(), unload: true })
+        Ok(LoadedHive {
+            mount: mount.into(),
+            unload: true,
+        })
     } else {
         Err(format!("cannot load {dat}: {}", o.text))
     }
@@ -136,7 +148,10 @@ pub fn with_hkcu<R>(target: &Target, f: impl FnOnce(Option<&str>) -> R) -> Resul
             Ok(r)
         }
         Target::DefaultProfile => {
-            let hive = load("WtpDefaultProfile", &format!("{}\\NTUSER.DAT", default_profile_path()))?;
+            let hive = load(
+                "WtpDefaultProfile",
+                &format!("{}\\NTUSER.DAT", default_profile_path()),
+            )?;
             let r = f(Some(&hive.mount));
             drop(hive);
             Ok(r)
@@ -160,8 +175,13 @@ mod tests {
     fn lists_local_profiles_and_resolves_paths() {
         let all = profiles();
         println!("profiles: {all:?}");
-        assert!(all.iter().any(|p| p.name.eq_ignore_ascii_case(&current_user())));
-        assert_eq!(normalize(&Target::User(current_user().to_uppercase())), Target::CurrentUser);
+        assert!(all
+            .iter()
+            .any(|p| p.name.eq_ignore_ascii_case(&current_user())));
+        assert_eq!(
+            normalize(&Target::User(current_user().to_uppercase())),
+            Target::CurrentUser
+        );
         let default_paths = store_db_paths(&Target::DefaultProfile);
         assert!(default_paths.len() > all.len() - 1);
         assert!(default_paths.last().unwrap().contains("Default"));
@@ -172,9 +192,14 @@ mod tests {
         let current = crate::core::tweaks::detect_all(&Target::CurrentUser).expect("current user");
         println!("detected {}", current.len());
         assert!(current.len() > 80);
-        assert!(current.iter().any(|(id, _)| *id == "DisableStoreSearchSuggestions"));
+        assert!(current
+            .iter()
+            .any(|(id, _)| *id == "DisableStoreSearchSuggestions"));
         // Needs administrator rights to load the hive: Err when unelevated, Ok when elevated.
         let default = crate::core::tweaks::detect_all(&Target::DefaultProfile);
-        println!("default profile detection: {:?}", default.as_ref().map(|v| v.len()));
+        println!(
+            "default profile detection: {:?}",
+            default.as_ref().map(|v| v.len())
+        );
     }
 }

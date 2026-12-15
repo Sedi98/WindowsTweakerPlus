@@ -70,22 +70,38 @@ impl Sampler {
         // A script file (not stdin) so the endless loop is parsed as one unit.
         let script = std::env::temp_dir().join(format!("wtp_monitor_{}.ps1", std::process::id()));
         if std::fs::write(&script, SCRIPT).is_err() {
-            return Self { latest, child: None };
+            return Self {
+                latest,
+                child: None,
+            };
         }
         let spawned = Command::new("powershell.exe")
-            .args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File"])
+            .args([
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+            ])
             .arg(&script)
             .creation_flags(0x0800_0000)
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn();
-        let Ok(mut child) = spawned else { return Self { latest, child: None } };
+        let Ok(mut child) = spawned else {
+            return Self {
+                latest,
+                child: None,
+            };
+        };
         if let Some(stdout) = child.stdout.take() {
             let sink = latest.clone();
             std::thread::spawn(move || {
                 for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-                    let Ok(raw) = serde_json::from_str::<Raw>(&line) else { continue };
+                    let Ok(raw) = serde_json::from_str::<Raw>(&line) else {
+                        continue;
+                    };
                     let mut l = sink.lock().unwrap_or_else(|e| e.into_inner());
                     l.cpu_load = raw.load.map(|v| v.clamp(0.0, 100.0) as f32);
                     l.cpu_ghz = raw.mhz.map(|v| (v / 1000.0) as f32);
@@ -97,11 +113,17 @@ impl Sampler {
                 }
             });
         }
-        Self { latest, child: Some(child) }
+        Self {
+            latest,
+            child: Some(child),
+        }
     }
 
     pub fn latest(&self) -> Latest {
-        self.latest.lock().unwrap_or_else(|e| e.into_inner()).clone()
+        self.latest
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone()
     }
 }
 
@@ -111,6 +133,8 @@ impl Drop for Sampler {
             let _ = child.kill();
             let _ = child.wait();
         }
-        let _ = std::fs::remove_file(std::env::temp_dir().join(format!("wtp_monitor_{}.ps1", std::process::id())));
+        let _ = std::fs::remove_file(
+            std::env::temp_dir().join(format!("wtp_monitor_{}.ps1", std::process::id())),
+        );
     }
 }
