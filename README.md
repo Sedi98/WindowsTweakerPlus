@@ -93,6 +93,10 @@ assets/lang/ translations
 
 Contributions are welcome, from bug reports and translations to new tweaks. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems as described in [SECURITY.md](SECURITY.md).
 
+## Support
+
+If the app is useful to you, you can support its development with a [donation](https://cayvoy.com/donate/sadi5309).
+
 ## License
 
 [MIT](LICENSE) © 2026 Sadi Mammadov
