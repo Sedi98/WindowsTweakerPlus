@@ -16,7 +16,7 @@ jobs:
     # The app uses winreg and gpui, so it only builds on Windows.
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # rust-toolchain.toml pins the (nightly) channel; rustup installs it on first use.
       - name: Install toolchain components
