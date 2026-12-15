@@ -48,7 +48,7 @@ English is the default and fallback. UI strings live in `assets/lang/<code>/ui.j
 ## Conventions
 
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `style:`, `refactor:`, ...; `!` for breaking). The release workflow builds release notes from them, grouped by type, so the format matters.
-- Releases: bump `version` in `Cargo.toml`, then push a `vX.Y.Z` tag. `.github/workflows/release.yml` fails if the tag and `Cargo.toml` differ; `0.x` versions are published as pre-releases.
+- Releases: bump `version` in `Cargo.toml`, then push a `vX.Y.Z` tag. `.github/workflows/release.yml` fails if the tag and `Cargo.toml` differ; only tags with a suffix (`v1.2.0-rc.1`) are published as pre-releases, plain `0.x` versions are normal releases.
 - `.reg` files are stored with CRLF endings (`.gitattributes`); keep them ASCII and give each key group a comment.
 - `CONTRIBUTING.md` has the full checklists for adding a tweak or a removable app (including the `rec` safe/optional/unsafe rating).
 - `/tasks/` is gitignored and used for local planning notes (`tasks/todo.md`, `tasks/lessons.md`).

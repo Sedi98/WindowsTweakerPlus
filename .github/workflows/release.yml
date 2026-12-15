@@ -55,5 +55,6 @@ jobs:
             ${{ env.ASSET }}
             ${{ env.ASSET }}.sha256
           body_path: release-notes.md
-          # Versions below 1.0.0 are published as pre-releases.
-          prerelease: ${{ startsWith(github.ref_name, 'v0.') }}
+          # Only tags with a semver suffix (v1.2.0-rc.1, v1.2.0-beta) are pre-releases.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ !contains(github.ref_name, '-') }}

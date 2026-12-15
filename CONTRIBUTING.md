@@ -112,7 +112,7 @@ Write commit messages in the imperative mood ("Add tweak to disable Foo"). By co
    git push origin v0.2.0
    ```
 
-3. The **Release** workflow builds the binary, attaches the `.exe` directly (no zip) with a SHA-256 checksum and publishes a GitHub release. The release notes are built from the commit messages since the previous tag, grouped by type, so write them as [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `ci:`, `chore:`; add `!` (for example `feat!:`) for a breaking change. It fails if the tag and the `Cargo.toml` version differ. Versions below `1.0.0` are marked as pre-releases.
+3. The **Release** workflow builds the binary, attaches the `.exe` directly (no zip) with a SHA-256 checksum and publishes a GitHub release. The release notes are built from the commit messages since the previous tag, grouped by type, so write them as [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `ci:`, `chore:`; add `!` (for example `feat!:`) for a breaking change. It fails if the tag and the `Cargo.toml` version differ. Only tags with a suffix such as `v1.2.0-rc.1` are marked as pre-releases; plain versions (including `0.x`) are published as normal releases.
 
 The binary is not code-signed, so Windows SmartScreen may warn about it.
 
