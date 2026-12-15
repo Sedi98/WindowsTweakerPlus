@@ -22,11 +22,17 @@ pub struct Snapshot {
 }
 
 fn row(label: &str, value: impl Into<String>) -> Row {
-    Row { label: label.into(), value: value.into() }
+    Row {
+        label: label.into(),
+        value: value.into(),
+    }
 }
 
 fn gib(bytes: u64) -> String {
-    tf("fmt.gb", &[("v", &format!("{:.1}", bytes as f64 / 1_073_741_824.0))])
+    tf(
+        "fmt.gb",
+        &[("v", &format!("{:.1}", bytes as f64 / 1_073_741_824.0))],
+    )
 }
 
 fn items(v: &Value) -> Vec<&Value> {
@@ -38,7 +44,11 @@ fn items(v: &Value) -> Vec<&Value> {
 }
 
 fn s(v: &Value, key: &str) -> String {
-    v.get(key).and_then(Value::as_str).unwrap_or("").trim().to_string()
+    v.get(key)
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .trim()
+        .to_string()
 }
 
 pub fn collect() -> Snapshot {
@@ -54,15 +64,28 @@ pub fn collect() -> Snapshot {
          ram=@(Get-CimInstance Win32_PhysicalMemory | ForEach-Object { @{ cap=[string]$_.Capacity; speed=[string]$_.Speed; man=$_.Manufacturer } }) \
          } | ConvertTo-Json -Depth 4 -Compress",
     );
-    let j: Value = if cim.ok { serde_json::from_str(&cim.text).unwrap_or(Value::Null) } else { Value::Null };
+    let j: Value = if cim.ok {
+        serde_json::from_str(&cim.text).unwrap_or(Value::Null)
+    } else {
+        Value::Null
+    };
 
     let os_name = System::long_os_version().unwrap_or_else(|| "Windows".into());
     let host = System::host_name().unwrap_or_default();
     let cs = &j["cs"];
-    let machine = format!("{} {}", s(cs, "Manufacturer"), s(cs, "Model")).trim().to_string();
+    let machine = format!("{} {}", s(cs, "Manufacturer"), s(cs, "Model"))
+        .trim()
+        .to_string();
 
     let mut system = vec![
-        row(t("row.device"), if machine.is_empty() { host.clone() } else { machine }),
+        row(
+            t("row.device"),
+            if machine.is_empty() {
+                host.clone()
+            } else {
+                machine
+            },
+        ),
         row(t("row.name"), host),
         row(t("row.os"), os_name),
         row(t("row.build"), super::tweaks::windows_build().to_string()),
@@ -71,15 +94,38 @@ pub fn collect() -> Snapshot {
     let up = System::uptime();
     system.push(row(
         t("row.uptime"),
-        tf("fmt.uptime", &[("d", &(up / 86400).to_string()), ("h", &(up % 86400 / 3600).to_string()), ("m", &(up % 3600 / 60).to_string())]),
+        tf(
+            "fmt.uptime",
+            &[
+                ("d", &(up / 86400).to_string()),
+                ("h", &(up % 86400 / 3600).to_string()),
+                ("m", &(up % 3600 / 60).to_string()),
+            ],
+        ),
     ));
 
     let cpu = sys.cpus().first();
     let processor = vec![
-        row(t("row.model"), cpu.map(|c| c.brand().trim().to_string()).unwrap_or_default()),
-        row(t("row.cores"), sys.physical_core_count().map_or("?".into(), |n| n.to_string())),
+        row(
+            t("row.model"),
+            cpu.map(|c| c.brand().trim().to_string())
+                .unwrap_or_default(),
+        ),
+        row(
+            t("row.cores"),
+            sys.physical_core_count()
+                .map_or("?".into(), |n| n.to_string()),
+        ),
         row(t("row.threads"), sys.cpus().len().to_string()),
-        row(t("row.base_freq"), cpu.map_or("?".into(), |c| tf("fmt.ghz", &[("v", &format!("{:.2}", c.frequency() as f64 / 1000.0))]))),
+        row(
+            t("row.base_freq"),
+            cpu.map_or("?".into(), |c| {
+                tf(
+                    "fmt.ghz",
+                    &[("v", &format!("{:.2}", c.frequency() as f64 / 1000.0))],
+                )
+            }),
+        ),
     ];
 
     let mut memory = vec![
@@ -91,7 +137,14 @@ pub fn collect() -> Snapshot {
         let speed = s(m, "speed");
         memory.push(row(
             &tf("row.module", &[("n", &(i + 1).to_string())]),
-            tf("fmt.module", &[("cap", &gib(cap)), ("speed", &speed), ("maker", &s(m, "man"))]),
+            tf(
+                "fmt.module",
+                &[
+                    ("cap", &gib(cap)),
+                    ("speed", &speed),
+                    ("maker", &s(m, "man")),
+                ],
+            ),
         ));
     }
 
@@ -100,7 +153,10 @@ pub fn collect() -> Snapshot {
         .enumerate()
         .flat_map(|(i, g)| {
             let vram: u64 = s(g, "vram").parse().unwrap_or(0);
-            let mut v = vec![row(&tf("row.gpu", &[("n", &(i + 1).to_string())]), s(g, "name"))];
+            let mut v = vec![row(
+                &tf("row.gpu", &[("n", &(i + 1).to_string())]),
+                s(g, "name"),
+            )];
             if vram > 0 {
                 v.push(row(t("row.vram"), gib(vram)));
             }
@@ -124,19 +180,49 @@ pub fn collect() -> Snapshot {
             let name = d.mount_point().to_string_lossy().to_string();
             let total = d.total_space();
             let free = d.available_space();
-            row(&name, tf("fmt.disk_free", &[("free", &gib(free)), ("total", &gib(total)), ("fs", &d.file_system().to_string_lossy())]))
+            row(
+                &name,
+                tf(
+                    "fmt.disk_free",
+                    &[
+                        ("free", &gib(free)),
+                        ("total", &gib(total)),
+                        ("fs", &d.file_system().to_string_lossy()),
+                    ],
+                ),
+            )
         })
         .collect();
 
     Snapshot {
-        headline: cpu.map(|c| c.brand().trim().to_string()).unwrap_or_default(),
+        headline: cpu
+            .map(|c| c.brand().trim().to_string())
+            .unwrap_or_default(),
         sections: vec![
-            Section { title: t("sec.system"), rows: system },
-            Section { title: t("sec.processor"), rows: processor },
-            Section { title: t("sec.memory"), rows: memory },
-            Section { title: t("sec.graphics"), rows: graphics },
-            Section { title: t("sec.mainboard"), rows: mainboard },
-            Section { title: t("sec.storage"), rows: storage },
+            Section {
+                title: t("sec.system"),
+                rows: system,
+            },
+            Section {
+                title: t("sec.processor"),
+                rows: processor,
+            },
+            Section {
+                title: t("sec.memory"),
+                rows: memory,
+            },
+            Section {
+                title: t("sec.graphics"),
+                rows: graphics,
+            },
+            Section {
+                title: t("sec.mainboard"),
+                rows: mainboard,
+            },
+            Section {
+                title: t("sec.storage"),
+                rows: storage,
+            },
         ],
     }
 }

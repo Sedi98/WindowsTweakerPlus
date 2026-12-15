@@ -16,7 +16,10 @@ pub struct Prefs {
 impl Prefs {
     pub fn new() -> Self {
         let others = || {
-            target::profiles().into_iter().map(|p| p.name).filter(|n| !n.eq_ignore_ascii_case(&target::current_user()))
+            target::profiles()
+                .into_iter()
+                .map(|p| p.name)
+                .filter(|n| !n.eq_ignore_ascii_case(&target::current_user()))
         };
         let mut targets = vec![Target::CurrentUser, Target::DefaultProfile];
         targets.extend(others().map(Target::User));

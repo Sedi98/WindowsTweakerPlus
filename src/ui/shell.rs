@@ -4,8 +4,8 @@ use super::settings::{LanguageChosen, SettingsPage};
 use super::system::SystemPage;
 use super::tweaks::TweaksPage;
 use super::widgets::page_tint;
-use gpui_kit::component::sidebar::{Sidebar, SidebarMenu, SidebarMenuItem};
 use crate::i18n::{self, t};
+use gpui_kit::component::sidebar::{Sidebar, SidebarMenu, SidebarMenuItem};
 use gpui_kit::component::{h_flex, v_flex, ActiveTheme as _, IconName, TitleBar, WindowExt as _};
 use gpui_kit::*;
 
@@ -70,7 +70,7 @@ impl Shell {
         let (settings, subscription) = Self::build_settings(&prefs, window, cx);
         Self {
             page,
-            system: cx.new(|cx| SystemPage::new(cx)),
+            system: cx.new(SystemPage::new),
             tweaks: cx.new(|cx| TweaksPage::new(prefs.clone(), window, cx)),
             debloat: cx.new(|cx| DebloatPage::new(prefs.clone(), window, cx)),
             prefs,
@@ -79,11 +79,17 @@ impl Shell {
         }
     }
 
-    fn build_settings(prefs: &Entity<Prefs>, window: &mut Window, cx: &mut Context<Self>) -> (Entity<SettingsPage>, Subscription) {
+    fn build_settings(
+        prefs: &Entity<Prefs>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> (Entity<SettingsPage>, Subscription) {
         let settings = cx.new(|cx| SettingsPage::new(prefs.clone(), window, cx));
-        let subscription = cx.subscribe_in(&settings, window, |this, _, event: &LanguageChosen, window, cx| {
-            this.change_language(event.0, window, cx)
-        });
+        let subscription = cx.subscribe_in(
+            &settings,
+            window,
+            |this, _, event: &LanguageChosen, window, cx| this.change_language(event.0, window, cx),
+        );
         (settings, subscription)
     }
 
@@ -134,6 +140,20 @@ impl Render for Shell {
             .bg(cx.theme().background)
             .text_color(cx.theme().foreground)
             .child(TitleBar::new().child("Windows Tweaker Plus"))
-            .child(h_flex().flex_1().min_h_0().items_stretch().child(rail).child(div().flex_1().min_w_0().h_full().bg(page_tint(cx)).child(content)))
+            .child(
+                h_flex()
+                    .flex_1()
+                    .min_h_0()
+                    .items_stretch()
+                    .child(rail)
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .h_full()
+                            .bg(page_tint(cx))
+                            .child(content),
+                    ),
+            )
     }
 }

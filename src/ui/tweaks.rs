@@ -1,7 +1,7 @@
 use super::apply_dialog::{ApplyDialog, Op};
+use super::prefs::{self, Prefs};
 use super::widgets::{card, page_header};
 use crate::core::catalog::{self, Group, Tweak};
-use super::prefs::{self, Prefs};
 use crate::core::target::Target;
 use crate::core::tweaks;
 use crate::i18n::{self, t, tf};
@@ -11,7 +11,10 @@ use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::select::{Select, SelectEvent, SelectState};
 use gpui_kit::component::switch::Switch;
-use gpui_kit::component::{h_flex, v_flex, ActiveTheme as _, Disableable as _, IconName, IndexPath, Sizable as _, WindowExt as _};
+use gpui_kit::component::{
+    h_flex, v_flex, ActiveTheme as _, Disableable as _, IconName, IndexPath, Sizable as _,
+    WindowExt as _,
+};
 use std::collections::HashMap;
 
 use gpui_kit::*;
@@ -38,7 +41,12 @@ pub struct TweaksPage {
 
 fn group_labels(group: &'static Group) -> Vec<SharedString> {
     std::iter::once(t("tweaks.no_change").into())
-        .chain(group.options.iter().map(|o| SharedString::from(i18n::option_label(group, o))))
+        .chain(
+            group
+                .options
+                .iter()
+                .map(|o| SharedString::from(i18n::option_label(group, o))),
+        )
         .collect()
 }
 
@@ -48,20 +56,27 @@ impl TweaksPage {
         let mut subscriptions = vec![cx.observe(&search, |_, _, cx| cx.notify())];
         let mut group_selects = HashMap::new();
         for group in &catalog::catalog().groups {
-            let select = cx.new(|cx| SelectState::new(group_labels(group), Some(IndexPath::default()), window, cx));
+            let select = cx.new(|cx| {
+                SelectState::new(group_labels(group), Some(IndexPath::default()), window, cx)
+            });
             let gid: &'static str = &group.id;
-            subscriptions.push(cx.subscribe(&select, move |this, _, event: &SelectEvent<Vec<SharedString>>, cx| {
-                let SelectEvent::Confirm(value) = event;
-                let group = catalog::catalog().groups.iter().find(|g| g.id == gid);
-                let chosen = group
-                    .and_then(|g| {
-                        let v = value.as_ref()?;
-                        g.options.iter().find(|o| i18n::option_label(g, o) == v.as_ref())
-                    })
-                    .map(|o| o.tweak.as_str());
-                this.group_want.insert(gid, chosen);
-                cx.notify();
-            }));
+            subscriptions.push(cx.subscribe(
+                &select,
+                move |this, _, event: &SelectEvent<Vec<SharedString>>, cx| {
+                    let SelectEvent::Confirm(value) = event;
+                    let group = catalog::catalog().groups.iter().find(|g| g.id == gid);
+                    let chosen = group
+                        .and_then(|g| {
+                            let v = value.as_ref()?;
+                            g.options
+                                .iter()
+                                .find(|o| i18n::option_label(g, o) == v.as_ref())
+                        })
+                        .map(|o| o.tweak.as_str());
+                    this.group_want.insert(gid, chosen);
+                    cx.notify();
+                },
+            ));
             group_selects.insert(gid, select);
         }
         let (targets, target) = {
@@ -76,25 +91,32 @@ impl TweaksPage {
             if wanted != this.target {
                 this.target = wanted.clone();
                 let index = prefs::index_of(&this.targets, &wanted);
-                this.target_select.update(cx, |s, cx| s.set_selected_index(Some(index), window, cx));
+                this.target_select
+                    .update(cx, |s, cx| s.set_selected_index(Some(index), window, cx));
                 this.detect(window, cx);
             }
             cx.notify();
         }));
-        subscriptions.push(cx.subscribe_in(&target_select, window, |this, _, event: &SelectEvent<Vec<SharedString>>, window, cx| {
-            let SelectEvent::Confirm(Some(value)) = event else { return };
-            if let Some(t) = this.targets.iter().find(|t| t.label() == value.as_ref()) {
-                if *t != this.target {
-                    this.target = t.clone();
-                    let chosen = t.clone();
-                    this.prefs.update(cx, |p, cx| {
-                        p.target = chosen;
-                        cx.notify();
-                    });
-                    this.detect(window, cx);
+        subscriptions.push(cx.subscribe_in(
+            &target_select,
+            window,
+            |this, _, event: &SelectEvent<Vec<SharedString>>, window, cx| {
+                let SelectEvent::Confirm(Some(value)) = event else {
+                    return;
+                };
+                if let Some(t) = this.targets.iter().find(|t| t.label() == value.as_ref()) {
+                    if *t != this.target {
+                        this.target = t.clone();
+                        let chosen = t.clone();
+                        this.prefs.update(cx, |p, cx| {
+                            p.target = chosen;
+                            cx.notify();
+                        });
+                        this.detect(window, cx);
+                    }
                 }
-            }
-        }));
+            },
+        ));
         let mut page = Self {
             target,
             prefs,
@@ -121,22 +143,38 @@ impl TweaksPage {
         cx.notify();
         let target = self.target.clone();
         cx.spawn_in(window, async move |this, cx| {
-            let result = cx.background_spawn(async move { tweaks::detect_all(&target) }).await;
+            let result = cx
+                .background_spawn(async move { tweaks::detect_all(&target) })
+                .await;
             this.update_in(cx, |page, window, cx| {
                 page.detected.clear();
                 page.want.clear();
                 match result {
                     Ok(states) => page.detected.extend(states),
-                    Err(e) => window.push_notification(tf("tweaks.read_error", &[("target", &page.target.label()), ("error", &e.to_string())]), cx),
+                    Err(e) => window.push_notification(
+                        tf(
+                            "tweaks.read_error",
+                            &[("target", &page.target.label()), ("error", &e.to_string())],
+                        ),
+                        cx,
+                    ),
                 }
                 for t in &catalog::catalog().tweaks {
-                    page.want.insert(t.id.as_str(), page.detected.get(t.id.as_str()).copied().unwrap_or(false));
+                    page.want.insert(
+                        t.id.as_str(),
+                        page.detected.get(t.id.as_str()).copied().unwrap_or(false),
+                    );
                 }
                 for group in &catalog::catalog().groups {
                     let current = group
                         .options
                         .iter()
-                        .find(|o| page.detected.get(o.tweak.as_str()).copied().unwrap_or(false))
+                        .find(|o| {
+                            page.detected
+                                .get(o.tweak.as_str())
+                                .copied()
+                                .unwrap_or(false)
+                        })
                         .map(|o| o.tweak.as_str());
                     page.group_detected.insert(group.id.as_str(), current);
                     page.group_want.insert(group.id.as_str(), current);
@@ -144,7 +182,9 @@ impl TweaksPage {
                         .and_then(|c| group.options.iter().position(|o| o.tweak == c))
                         .map_or(0, |i| i + 1);
                     if let Some(select) = page.group_selects.get(group.id.as_str()) {
-                        select.update(cx, |s, cx| s.set_selected_index(Some(IndexPath::default().row(index)), window, cx));
+                        select.update(cx, |s, cx| {
+                            s.set_selected_index(Some(IndexPath::default().row(index)), window, cx)
+                        });
                     }
                 }
                 page.detecting = false;
@@ -186,7 +226,11 @@ impl TweaksPage {
 
     fn select_recommended(&mut self, cx: &mut Context<Self>) {
         let build = self.build;
-        for t in catalog::catalog().tweaks.iter().filter(|t| t.recommended && tweaks::is_supported(t, build)) {
+        for t in catalog::catalog()
+            .tweaks
+            .iter()
+            .filter(|t| t.recommended && tweaks::is_supported(t, build))
+        {
             self.want.insert(t.id.as_str(), true);
         }
         cx.notify();
@@ -198,11 +242,19 @@ impl TweaksPage {
             self.want.insert(t.id.as_str(), was);
         }
         for group in &catalog::catalog().groups {
-            let current = self.group_detected.get(group.id.as_str()).copied().flatten();
+            let current = self
+                .group_detected
+                .get(group.id.as_str())
+                .copied()
+                .flatten();
             self.group_want.insert(group.id.as_str(), current);
-            let index = current.and_then(|c| group.options.iter().position(|o| o.tweak == c)).map_or(0, |i| i + 1);
+            let index = current
+                .and_then(|c| group.options.iter().position(|o| o.tweak == c))
+                .map_or(0, |i| i + 1);
             if let Some(select) = self.group_selects.get(group.id.as_str()) {
-                select.update(cx, |s, cx| s.set_selected_index(Some(IndexPath::default().row(index)), window, cx));
+                select.update(cx, |s, cx| {
+                    s.set_selected_index(Some(IndexPath::default().row(index)), window, cx)
+                });
             }
         }
         cx.notify();
@@ -213,7 +265,15 @@ impl TweaksPage {
         if ops.is_empty() || self.busy {
             return;
         }
-        ApplyDialog::open(ops, self.prefs.read(cx).restore_point, self.prefs.read(cx).restart_explorer, self.target.clone(), cx.entity().downgrade(), window, cx);
+        ApplyDialog::open(
+            ops,
+            self.prefs.read(cx).restore_point,
+            self.prefs.read(cx).restart_explorer,
+            self.target.clone(),
+            cx.entity().downgrade(),
+            window,
+            cx,
+        );
     }
 
     fn matches(&self, query: &str, t: &'static Tweak) -> bool {
@@ -232,7 +292,12 @@ impl Render for TweaksPage {
         let undoing = pending.len() - applying;
 
         let mut cards: Vec<(usize, AnyElement)> = Vec::new();
-        let accents = [cx.theme().blue, cx.theme().magenta, cx.theme().cyan, cx.theme().green];
+        let accents = [
+            cx.theme().blue,
+            cx.theme().magenta,
+            cx.theme().cyan,
+            cx.theme().green,
+        ];
         let mut categories: Vec<_> = cat.categories.iter().collect();
         categories.sort_by_cached_key(|c| i18n::category_name(c).to_lowercase());
         for (n, category) in categories.into_iter().enumerate() {
@@ -241,23 +306,35 @@ impl Render for TweaksPage {
             for group in cat.groups.iter().filter(|g| g.category == category.id) {
                 let visible = query.is_empty()
                     || i18n::group_label(group).to_lowercase().contains(&query)
-                    || group.options.iter().any(|o| i18n::option_label(group, o).to_lowercase().contains(&query));
+                    || group
+                        .options
+                        .iter()
+                        .any(|o| i18n::option_label(group, o).to_lowercase().contains(&query));
                 if !visible {
                     continue;
                 }
-                let select = self.group_selects.get(group.id.as_str()).expect("group select");
+                let select = self
+                    .group_selects
+                    .get(group.id.as_str())
+                    .expect("group select");
                 body.push((
                     i18n::group_label(group).to_lowercase(),
                     v_flex()
                         .id(SharedString::from(format!("group-{}", group.id)))
                         .gap_1()
                         .child(div().text_sm().child(i18n::group_label(group)))
-                        .child(Select::new(select).small().disabled(self.busy || self.detecting))
+                        .child(
+                            Select::new(select)
+                                .small()
+                                .disabled(self.busy || self.detecting),
+                        )
                         .into_any_element(),
                 ));
                 weight += 2;
             }
-            for t in cat.tweaks.iter().filter(|t| t.category == category.id && self.supported(t) && self.matches(&query, t)) {
+            for t in cat.tweaks.iter().filter(|t| {
+                t.category == category.id && self.supported(t) && self.matches(&query, t)
+            }) {
                 let id: &'static str = &t.id;
                 let checked = self.want.get(id).copied().unwrap_or(false);
                 let mut label = i18n::tweak_label(t).to_string();
@@ -271,7 +348,9 @@ impl Render for TweaksPage {
                         .tooltip({
                             let text = SharedString::from(i18n::tweak_tooltip(t));
                             move |window, cx| {
-                                gpui_kit::component::tooltip::Tooltip::new(text.clone()).max_w(px(360.)).build(window, cx)
+                                gpui_kit::component::tooltip::Tooltip::new(text.clone())
+                                    .max_w(px(360.))
+                                    .build(window, cx)
                             }
                         })
                         .child(
@@ -290,22 +369,33 @@ impl Render for TweaksPage {
             body.sort_by(|a, b| a.0.cmp(&b.0));
             let body: Vec<AnyElement> = body.into_iter().map(|(_, e)| e).collect();
             if !body.is_empty() {
-                cards.push((weight + 2, card(i18n::category_name(category), accents[n % accents.len()], cx).children(body).into_any_element()));
+                cards.push((
+                    weight + 2,
+                    card(
+                        i18n::category_name(category),
+                        accents[n % accents.len()],
+                        cx,
+                    )
+                    .children(body)
+                    .into_any_element(),
+                ));
             }
         }
 
         let width: f32 = window.viewport_size().width.into();
         let columns = (((width - 48.0 - 48.0) / 360.0).floor() as usize).clamp(1, 3);
-        let mut lanes: Vec<(usize, Vec<AnyElement>)> = (0..columns).map(|_| (0, Vec::new())).collect();
+        let mut lanes: Vec<(usize, Vec<AnyElement>)> =
+            (0..columns).map(|_| (0, Vec::new())).collect();
         for (weight, element) in cards {
             let lane = lanes.iter_mut().min_by_key(|(w, _)| *w).expect("lane");
             lane.0 += weight;
             lane.1.push(element);
         }
-        let grid = h_flex()
-            .items_start()
-            .gap_4()
-            .children(lanes.into_iter().map(|(_, items)| v_flex().flex_1().min_w_0().gap_4().children(items)));
+        let grid = h_flex().items_start().gap_4().children(
+            lanes
+                .into_iter()
+                .map(|(_, items)| v_flex().flex_1().min_w_0().gap_4().children(items)),
+        );
 
         let toolbar = h_flex()
             .gap_2()
@@ -332,7 +422,13 @@ impl Render for TweaksPage {
                     .on_click(cx.listener(|this, _, window, cx| this.detect(window, cx))),
             )
             .child(div().flex_1())
-            .child(div().w(px(240.)).child(Input::new(&self.search).cleanable(true).prefix(gpui_kit::component::Icon::new(IconName::Search).small())));
+            .child(
+                div().w(px(240.)).child(
+                    Input::new(&self.search)
+                        .cleanable(true)
+                        .prefix(gpui_kit::component::Icon::new(IconName::Search).small()),
+                ),
+            );
 
         let (restart_explorer, restore_point) = {
             let p = self.prefs.read(cx);
@@ -340,7 +436,14 @@ impl Render for TweaksPage {
         };
         let summary: SharedString = match pending.len() {
             0 => t("tweaks.no_pending").into(),
-            _ => tf("tweaks.pending", &[("apply", &applying.to_string()), ("undo", &undoing.to_string())]).into(),
+            _ => tf(
+                "tweaks.pending",
+                &[
+                    ("apply", &applying.to_string()),
+                    ("undo", &undoing.to_string()),
+                ],
+            )
+            .into(),
         };
 
         // Wraps onto a second row instead of clipping when a longer language fills the bar.
@@ -353,8 +456,23 @@ impl Render for TweaksPage {
             .items_center()
             .border_t_1()
             .border_color(cx.theme().border)
-            .child(div().flex_1().min_w(px(160.)).overflow_hidden().truncate().text_sm().text_color(cx.theme().muted_foreground).child(summary))
-            .child(div().w(px(250.)).flex_none().child(Select::new(&self.target_select).disabled(self.busy || self.detecting).accessibility_label(t("tweaks.target_label"))))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w(px(160.))
+                    .overflow_hidden()
+                    .truncate()
+                    .text_sm()
+                    .text_color(cx.theme().muted_foreground)
+                    .child(summary),
+            )
+            .child(
+                div().w(px(250.)).flex_none().child(
+                    Select::new(&self.target_select)
+                        .disabled(self.busy || self.detecting)
+                        .accessibility_label(t("tweaks.target_label")),
+                ),
+            )
             .child(
                 Switch::new("restart-explorer")
                     .label(t("tweaks.restart_explorer"))
@@ -397,7 +515,14 @@ impl Render for TweaksPage {
                     .gap_4()
                     .child(page_header(t("tweaks.title"), t("tweaks.subtitle"), cx))
                     .child(toolbar)
-                    .child(div().id("tweaks-scroll").flex_1().min_h_0().overflow_y_scrollbar().child(grid)),
+                    .child(
+                        div()
+                            .id("tweaks-scroll")
+                            .flex_1()
+                            .min_h_0()
+                            .overflow_y_scrollbar()
+                            .child(grid),
+                    ),
             )
             .child(footer)
     }

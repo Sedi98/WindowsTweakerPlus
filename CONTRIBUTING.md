@@ -32,10 +32,10 @@ Catalogs and translations are embedded into the binary at compile time (`include
 
 ```powershell
 cargo fmt
-cargo clippy --all-targets
+cargo clippy --all-targets -- -D warnings
 ```
 
-Please do not add new warnings in the files you touch. (The existing code still has some formatting and clippy findings, so CI reports them without failing the build for now.)
+CI runs `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings`, and a pull request cannot be merged while either fails.
 
 ## Adding a tweak
 
@@ -101,6 +101,20 @@ Add an entry to `assets/data/apps.json`:
 5. A maintainer reviews it. Please respond to comments by pushing more commits to the same branch.
 
 Write commit messages in the imperative mood ("Add tweak to disable Foo"). By contributing you agree that your work is released under the project's [MIT license](LICENSE).
+
+## Releasing (maintainers)
+
+1. Set the new `version` in `Cargo.toml`, commit and merge it to `main`.
+2. Tag and push:
+
+   ```powershell
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+
+3. The **Release** workflow builds the binary, zips it with the README and license, adds a SHA-256 checksum and publishes a GitHub release. The release notes are built from the commit messages since the previous tag, grouped by type, so write them as [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `ci:`, `chore:`; add `!` (for example `feat!:`) for a breaking change. It fails if the tag and the `Cargo.toml` version differ. Versions below `1.0.0` are marked as pre-releases.
+
+The binary is not code-signed, so Windows SmartScreen may warn about it.
 
 ## Security
 
