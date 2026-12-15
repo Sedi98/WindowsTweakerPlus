@@ -16,6 +16,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history and tags, needed for the release notes
 
       - uses: Swatinem/rust-cache@v2
 
@@ -44,12 +46,16 @@ jobs:
           "$hash  $name.zip" | Out-File -Encoding ascii "$name.zip.sha256"
           "ASSET=$name.zip" >> $env:GITHUB_ENV
 
+      - name: Generate release notes
+        shell: pwsh
+        run: ./.github/scripts/release-notes.ps1 -Tag "${{ github.ref_name }}" -OutFile release-notes.md -Repo "${{ github.repository }}"
+
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             ${{ env.ASSET }}
             ${{ env.ASSET }}.sha256
-          generate_release_notes: true
+          body_path: release-notes.md
           # Versions below 1.0.0 are published as pre-releases.
           prerelease: ${{ startsWith(github.ref_name, 'v0.') }}
