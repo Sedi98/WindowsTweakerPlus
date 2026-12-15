@@ -38,13 +38,11 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          $name = "WindowsTweakerPlus-${{ github.ref_name }}-win-x64"
-          New-Item -ItemType Directory -Path $name | Out-Null
-          Copy-Item target/release/windows-tweaker-plus.exe, README.md, LICENSE $name
-          Compress-Archive -Path $name -DestinationPath "$name.zip"
-          $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
-          "$hash  $name.zip" | Out-File -Encoding ascii "$name.zip.sha256"
-          "ASSET=$name.zip" >> $env:GITHUB_ENV
+          $name = "WindowsTweakerPlus-${{ github.ref_name }}-win-x64.exe"
+          Copy-Item target/release/windows-tweaker-plus.exe $name
+          $hash = (Get-FileHash $name -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name" | Out-File -Encoding ascii "$name.sha256"
+          "ASSET=$name" >> $env:GITHUB_ENV
 
       - name: Generate release notes
         shell: pwsh
