@@ -14,7 +14,10 @@ pub enum Value {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Action {
-    Set { name: String, value: Value },
+    Set {
+        name: String,
+        value: Value,
+    },
     DeleteKey,
     /// A header without values: the key itself is created.
     CreateKey,
@@ -77,7 +80,9 @@ fn parse_value(raw: &str) -> Value {
     if raw == "-" {
         Value::Delete
     } else if let Some(hex) = raw.strip_prefix("dword:") {
-        u32::from_str_radix(hex.trim(), 16).map(Value::Dword).unwrap_or(Value::Opaque)
+        u32::from_str_radix(hex.trim(), 16)
+            .map(Value::Dword)
+            .unwrap_or(Value::Opaque)
     } else if let Some(s) = unquote(raw) {
         Value::Str(s)
     } else {
@@ -114,12 +119,20 @@ pub fn parse(text: &str) -> Vec<Entry> {
             };
             let (hive, path) = header.split_once('\\').unwrap_or((header, ""));
             if let (Some((h, p)), false) = (&current, has_values) {
-                out.push(Entry { hive: h.clone(), path: p.clone(), action: Action::CreateKey });
+                out.push(Entry {
+                    hive: h.clone(),
+                    path: p.clone(),
+                    action: Action::CreateKey,
+                });
             }
             has_values = false;
             current = Some((hive.to_string(), path.to_string()));
             if delete {
-                out.push(Entry { hive: hive.into(), path: path.into(), action: Action::DeleteKey });
+                out.push(Entry {
+                    hive: hive.into(),
+                    path: path.into(),
+                    action: Action::DeleteKey,
+                });
                 current = None;
             }
         } else if let (Some((hive, path)), Some((name, raw))) = (&current, split_assignment(line)) {
@@ -127,12 +140,19 @@ pub fn parse(text: &str) -> Vec<Entry> {
             out.push(Entry {
                 hive: hive.clone(),
                 path: path.clone(),
-                action: Action::Set { name, value: parse_value(raw) },
+                action: Action::Set {
+                    name,
+                    value: parse_value(raw),
+                },
             });
         }
     }
     if let (Some((h, p)), false) = (&current, has_values) {
-        out.push(Entry { hive: h.clone(), path: p.clone(), action: Action::CreateKey });
+        out.push(Entry {
+            hive: h.clone(),
+            path: p.clone(),
+            action: Action::CreateKey,
+        });
     }
     out
 }
@@ -193,14 +213,22 @@ pub fn detect_in(entries: &[Entry], hkcu_mount: Option<&str>) -> State {
         let matches = match &e.action {
             Action::DeleteKey => key.is_none(),
             Action::CreateKey => key.is_some(),
-            Action::Set { value: Value::Opaque, .. } => continue,
-            Action::Set { name, value: Value::Delete } => {
-                key.map_or(true, |k| k.get_raw_value(name).is_err())
-            }
-            Action::Set { name, value: Value::Dword(want) } => {
-                key.and_then(|k| k.get_value::<u32, _>(name).ok()) == Some(*want)
-            }
-            Action::Set { name, value: Value::Str(want) } => key
+            Action::Set {
+                value: Value::Opaque,
+                ..
+            } => continue,
+            Action::Set {
+                name,
+                value: Value::Delete,
+            } => key.is_none_or(|k| k.get_raw_value(name).is_err()),
+            Action::Set {
+                name,
+                value: Value::Dword(want),
+            } => key.and_then(|k| k.get_value::<u32, _>(name).ok()) == Some(*want),
+            Action::Set {
+                name,
+                value: Value::Str(want),
+            } => key
                 .and_then(|k| k.get_value::<String, _>(name).ok())
                 .is_some_and(|got| got.eq_ignore_ascii_case(want)),
         };
@@ -209,20 +237,32 @@ pub fn detect_in(entries: &[Entry], hkcu_mount: Option<&str>) -> State {
             return State::NotApplied;
         }
     }
-    if compared == 0 { State::Unknown } else { State::Applied }
+    if compared == 0 {
+        State::Unknown
+    } else {
+        State::Applied
+    }
 }
 
 /// Imports a `.reg` document with `reg import` (UTF-16LE + BOM, as regedit expects).
 pub fn import(text: &str) -> Result<(), String> {
     let path = std::env::temp_dir().join(format!("wtp_{}.reg", std::process::id()));
     let mut bytes = vec![0xFF, 0xFE];
-    for unit in text.replace("\r\n", "\n").replace('\n', "\r\n").encode_utf16() {
+    for unit in text
+        .replace("\r\n", "\n")
+        .replace('\n', "\r\n")
+        .encode_utf16()
+    {
         bytes.extend_from_slice(&unit.to_le_bytes());
     }
     std::fs::write(&path, bytes).map_err(|e| e.to_string())?;
     let result = ps::run_program("reg.exe", &["import", &path.to_string_lossy()]);
     let _ = std::fs::remove_file(&path);
-    if result.ok { Ok(()) } else { Err(result.text) }
+    if result.ok {
+        Ok(())
+    } else {
+        Err(result.text)
+    }
 }
 
 #[cfg(test)]
@@ -235,11 +275,41 @@ mod tests {
     fn parses_all_forms() {
         let e = parse(SAMPLE);
         assert_eq!(e.len(), 6);
-        assert_eq!(e[0].action, Action::Set { name: "One".into(), value: Value::Dword(1) });
-        assert_eq!(e[1].action, Action::Set { name: "Two".into(), value: Value::Str("x\\y".into()) });
-        assert_eq!(e[2].action, Action::Set { name: "Gone".into(), value: Value::Delete });
-        assert_eq!(e[3].action, Action::Set { name: String::new(), value: Value::Str("def".into()) });
-        assert_eq!(e[4].action, Action::Set { name: "Bin".into(), value: Value::Opaque });
+        assert_eq!(
+            e[0].action,
+            Action::Set {
+                name: "One".into(),
+                value: Value::Dword(1)
+            }
+        );
+        assert_eq!(
+            e[1].action,
+            Action::Set {
+                name: "Two".into(),
+                value: Value::Str("x\\y".into())
+            }
+        );
+        assert_eq!(
+            e[2].action,
+            Action::Set {
+                name: "Gone".into(),
+                value: Value::Delete
+            }
+        );
+        assert_eq!(
+            e[3].action,
+            Action::Set {
+                name: String::new(),
+                value: Value::Str("def".into())
+            }
+        );
+        assert_eq!(
+            e[4].action,
+            Action::Set {
+                name: "Bin".into(),
+                value: Value::Opaque
+            }
+        );
         assert_eq!(e[5].action, Action::DeleteKey);
         assert_eq!(e[5].path, "Software\\B");
     }
@@ -261,7 +331,8 @@ mod tests {
     #[test]
     fn import_roundtrip_in_private_hkcu_key() {
         let on = "Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\WtpTestKey]\n\"A\"=dword:00000001\n\"S\"=\"héllo\"\n";
-        let off = "Windows Registry Editor Version 5.00\n\n[-HKEY_CURRENT_USER\\Software\\WtpTestKey]\n";
+        let off =
+            "Windows Registry Editor Version 5.00\n\n[-HKEY_CURRENT_USER\\Software\\WtpTestKey]\n";
         import(on).expect("import on");
         assert_eq!(detect(&parse(on)), State::Applied);
         assert_eq!(detect(&parse(off)), State::NotApplied);

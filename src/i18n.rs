@@ -41,7 +41,9 @@ impl Lang {
     }
 
     pub fn from_code(code: &str) -> Option<Lang> {
-        Lang::ALL.into_iter().find(|l| l.code().eq_ignore_ascii_case(code.trim()))
+        Lang::ALL
+            .into_iter()
+            .find(|l| l.code().eq_ignore_ascii_case(code.trim()))
     }
 
     fn index(self) -> usize {
@@ -95,18 +97,42 @@ fn bundles() -> &'static [Bundle; 4] {
     static B: OnceLock<[Bundle; 4]> = OnceLock::new();
     B.get_or_init(|| {
         [
-            Bundle { ui: parse("en-US/ui.json", include_str!("../assets/lang/en-US/ui.json")), data: Data::default() },
             Bundle {
-                ui: parse("az-AZ/ui.json", include_str!("../assets/lang/az-AZ/ui.json")),
-                data: parse("az-AZ/data.json", include_str!("../assets/lang/az-AZ/data.json")),
+                ui: parse(
+                    "en-US/ui.json",
+                    include_str!("../assets/lang/en-US/ui.json"),
+                ),
+                data: Data::default(),
             },
             Bundle {
-                ui: parse("ru-RU/ui.json", include_str!("../assets/lang/ru-RU/ui.json")),
-                data: parse("ru-RU/data.json", include_str!("../assets/lang/ru-RU/data.json")),
+                ui: parse(
+                    "az-AZ/ui.json",
+                    include_str!("../assets/lang/az-AZ/ui.json"),
+                ),
+                data: parse(
+                    "az-AZ/data.json",
+                    include_str!("../assets/lang/az-AZ/data.json"),
+                ),
             },
             Bundle {
-                ui: parse("tr-TR/ui.json", include_str!("../assets/lang/tr-TR/ui.json")),
-                data: parse("tr-TR/data.json", include_str!("../assets/lang/tr-TR/data.json")),
+                ui: parse(
+                    "ru-RU/ui.json",
+                    include_str!("../assets/lang/ru-RU/ui.json"),
+                ),
+                data: parse(
+                    "ru-RU/data.json",
+                    include_str!("../assets/lang/ru-RU/data.json"),
+                ),
+            },
+            Bundle {
+                ui: parse(
+                    "tr-TR/ui.json",
+                    include_str!("../assets/lang/tr-TR/ui.json"),
+                ),
+                data: parse(
+                    "tr-TR/data.json",
+                    include_str!("../assets/lang/tr-TR/data.json"),
+                ),
             },
         ]
     })
@@ -128,7 +154,11 @@ fn bundle() -> &'static Bundle {
 
 /// Looks `key` up in the current language, then in English.
 fn lookup(key: &str) -> Option<&'static str> {
-    bundle().ui.get(key).or_else(|| bundles()[0].ui.get(key)).map(String::as_str)
+    bundle()
+        .ui
+        .get(key)
+        .or_else(|| bundles()[0].ui.get(key))
+        .map(String::as_str)
 }
 
 /// UI string for `key`; an unknown key is returned as is (and caught by the key test).
@@ -144,10 +174,14 @@ pub fn tf(key: &'static str, args: &[(&str, &str)]) -> String {
 /// Plural-aware `tf`: picks `key.one` / `key.few` / `key.many` / `key.other` for `n`.
 pub fn tn(key: &'static str, n: usize, args: &[(&str, &str)]) -> String {
     let form = plural_form(lang(), n);
-    let template = [format!("{key}.{form}"), format!("{key}.other"), key.to_string()]
-        .iter()
-        .find_map(|k| lookup(k))
-        .unwrap_or(key);
+    let template = [
+        format!("{key}.{form}"),
+        format!("{key}.other"),
+        key.to_string(),
+    ]
+    .iter()
+    .find_map(|k| lookup(k))
+    .unwrap_or(key);
     fill(template, args)
 }
 
@@ -206,7 +240,11 @@ fn fill(template: &str, args: &[(&str, &str)]) -> String {
 // ---- Localized catalog text ------------------------------------------------------------------
 
 pub fn category_name(c: &'static Category) -> &'static str {
-    bundle().data.categories.get(&c.id).map_or(c.name.as_str(), String::as_str)
+    bundle()
+        .data
+        .categories
+        .get(&c.id)
+        .map_or(c.name.as_str(), String::as_str)
 }
 
 fn tweak_text(t: &Tweak) -> Option<&'static TweakText> {
@@ -214,23 +252,39 @@ fn tweak_text(t: &Tweak) -> Option<&'static TweakText> {
 }
 
 pub fn tweak_label(t: &'static Tweak) -> &'static str {
-    tweak_text(t).and_then(|x| x.label.as_deref()).unwrap_or(&t.label)
+    tweak_text(t)
+        .and_then(|x| x.label.as_deref())
+        .unwrap_or(&t.label)
 }
 
 pub fn tweak_undo_label(t: &'static Tweak) -> Option<&'static str> {
-    tweak_text(t).and_then(|x| x.undo_label.as_deref()).or(t.undo_label.as_deref())
+    tweak_text(t)
+        .and_then(|x| x.undo_label.as_deref())
+        .or(t.undo_label.as_deref())
 }
 
 pub fn tweak_tooltip(t: &'static Tweak) -> &'static str {
-    tweak_text(t).and_then(|x| x.tooltip.as_deref()).unwrap_or(&t.tooltip)
+    tweak_text(t)
+        .and_then(|x| x.tooltip.as_deref())
+        .unwrap_or(&t.tooltip)
 }
 
 pub fn group_label(g: &'static Group) -> &'static str {
-    bundle().data.groups.get(&g.id).and_then(|x| x.label.as_deref()).unwrap_or(&g.label)
+    bundle()
+        .data
+        .groups
+        .get(&g.id)
+        .and_then(|x| x.label.as_deref())
+        .unwrap_or(&g.label)
 }
 
 pub fn option_label(g: &'static Group, o: &'static GroupOption) -> &'static str {
-    bundle().data.groups.get(&g.id).and_then(|x| x.options.get(&o.tweak)).map_or(o.label.as_str(), String::as_str)
+    bundle()
+        .data
+        .groups
+        .get(&g.id)
+        .and_then(|x| x.options.get(&o.tweak))
+        .map_or(o.label.as_str(), String::as_str)
 }
 
 fn app_text(a: &AppEntry) -> Option<&'static AppText> {
@@ -238,11 +292,15 @@ fn app_text(a: &AppEntry) -> Option<&'static AppText> {
 }
 
 pub fn app_name(a: &'static AppEntry) -> &'static str {
-    app_text(a).and_then(|x| x.name.as_deref()).unwrap_or(&a.name)
+    app_text(a)
+        .and_then(|x| x.name.as_deref())
+        .unwrap_or(&a.name)
 }
 
 pub fn app_desc(a: &'static AppEntry) -> &'static str {
-    app_text(a).and_then(|x| x.desc.as_deref()).unwrap_or(&a.desc)
+    app_text(a)
+        .and_then(|x| x.desc.as_deref())
+        .unwrap_or(&a.desc)
 }
 
 // ---- Saved choice ------------------------------------------------------------------------------
@@ -273,7 +331,10 @@ mod tests {
     const FORMS: [&str; 4] = [".one", ".few", ".many", ".other"];
 
     fn base(key: &str) -> &str {
-        FORMS.iter().find_map(|f| key.strip_suffix(f)).unwrap_or(key)
+        FORMS
+            .iter()
+            .find_map(|f| key.strip_suffix(f))
+            .unwrap_or(key)
     }
 
     fn placeholders(s: &str) -> BTreeSet<String> {
@@ -294,17 +355,34 @@ mod tests {
         for lang in Lang::ALL {
             let ui = &bundles()[lang.index()].ui;
             let bases: BTreeSet<&str> = ui.keys().map(|k| base(k)).collect();
-            assert_eq!(bases, en_bases, "{}: key set differs from en-US", lang.code());
+            assert_eq!(
+                bases,
+                en_bases,
+                "{}: key set differs from en-US",
+                lang.code()
+            );
             for (key, text) in ui {
                 // Plural forms are compared with en-US's `.other`, plain keys with themselves.
-                let reference = en.get(key).or_else(|| en.get(&format!("{}.other", base(key)))).expect(key);
-                assert_eq!(placeholders(text), placeholders(reference), "{}: {key}", lang.code());
+                let reference = en
+                    .get(key)
+                    .or_else(|| en.get(&format!("{}.other", base(key))))
+                    .expect(key);
+                assert_eq!(
+                    placeholders(text),
+                    placeholders(reference),
+                    "{}: {key}",
+                    lang.code()
+                );
                 assert!(!text.trim().is_empty(), "{}: {key} is empty", lang.code());
             }
             // Every plural family needs the form its language actually selects.
             for key in ui.keys().filter(|k| k.ends_with(".other")) {
                 for form in ["one", "other"] {
-                    assert!(ui.contains_key(&format!("{}.{form}", base(key))), "{}: {key}", lang.code());
+                    assert!(
+                        ui.contains_key(&format!("{}.{form}", base(key))),
+                        "{}: {key}",
+                        lang.code()
+                    );
                 }
             }
         }
@@ -313,13 +391,19 @@ mod tests {
     #[test]
     fn plural_forms_follow_each_language() {
         assert_eq!([1, 2].map(|n| plural_form(Lang::EnUs, n)), ["one", "other"]);
-        assert_eq!([1, 2, 5, 11, 12, 21, 22, 25].map(|n| plural_form(Lang::RuRu, n)), ["one", "few", "many", "many", "many", "one", "few", "many"]);
+        assert_eq!(
+            [1, 2, 5, 11, 12, 21, 22, 25].map(|n| plural_form(Lang::RuRu, n)),
+            ["one", "few", "many", "many", "many", "one", "few", "many"]
+        );
         assert_eq!(plural_form(Lang::AzAz, 1), "other");
     }
 
     #[test]
     fn placeholders_are_filled_once() {
-        assert_eq!(fill("{a} and {b} {c}", &[("a", "{b}"), ("b", "x")]), "{b} and x {c}");
+        assert_eq!(
+            fill("{a} and {b} {c}", &[("a", "{b}"), ("b", "x")]),
+            "{b} and x {c}"
+        );
         assert_eq!(fill("no braces } {", &[]), "no braces } {");
     }
 
@@ -337,7 +421,10 @@ mod tests {
             }
         }
         let mut files = Vec::new();
-        walk(&PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("src"), &mut files);
+        walk(
+            &PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("src"),
+            &mut files,
+        );
         let en = &bundles()[0].ui;
         let mut checked = 0;
         for file in files.into_iter().filter(|f| !f.ends_with("i18n.rs")) {
@@ -366,28 +453,64 @@ mod tests {
             let data = &bundles()[lang.index()].data;
             let name = lang.code();
             for c in &cat.categories {
-                assert!(data.categories.contains_key(&c.id), "{name}: category {}", c.id);
+                assert!(
+                    data.categories.contains_key(&c.id),
+                    "{name}: category {}",
+                    c.id
+                );
             }
             for t in &cat.all_tweaks {
-                let x = data.tweaks.get(&t.id).unwrap_or_else(|| panic!("{name}: tweak {}", t.id));
+                let x = data
+                    .tweaks
+                    .get(&t.id)
+                    .unwrap_or_else(|| panic!("{name}: tweak {}", t.id));
                 assert!(x.label.is_some(), "{name}: {} label", t.id);
-                assert_eq!(x.undo_label.is_some(), t.undo_label.is_some(), "{name}: {} undo", t.id);
-                assert_eq!(x.tooltip.is_some(), !t.tooltip.is_empty(), "{name}: {} tooltip", t.id);
+                assert_eq!(
+                    x.undo_label.is_some(),
+                    t.undo_label.is_some(),
+                    "{name}: {} undo",
+                    t.id
+                );
+                assert_eq!(
+                    x.tooltip.is_some(),
+                    !t.tooltip.is_empty(),
+                    "{name}: {} tooltip",
+                    t.id
+                );
             }
             for g in &cat.groups {
-                let x = data.groups.get(&g.id).unwrap_or_else(|| panic!("{name}: group {}", g.id));
+                let x = data
+                    .groups
+                    .get(&g.id)
+                    .unwrap_or_else(|| panic!("{name}: group {}", g.id));
                 assert!(x.label.is_some());
                 for o in &g.options {
-                    assert!(x.options.contains_key(&o.tweak), "{name}: {} / {}", g.id, o.tweak);
+                    assert!(
+                        x.options.contains_key(&o.tweak),
+                        "{name}: {} / {}",
+                        g.id,
+                        o.tweak
+                    );
                 }
             }
             for a in apps() {
-                let x = data.apps.get(&a.ids[0]).unwrap_or_else(|| panic!("{name}: app {}", a.ids[0]));
+                let x = data
+                    .apps
+                    .get(&a.ids[0])
+                    .unwrap_or_else(|| panic!("{name}: app {}", a.ids[0]));
                 assert!(x.name.is_some() && x.desc.is_some(), "{name}: {}", a.ids[0]);
             }
             let known = |id: &str| cat.all_tweaks.iter().any(|t| t.id == id);
-            assert!(data.tweaks.keys().all(|k| known(k)), "{name}: unknown tweak id");
-            assert!(data.apps.keys().all(|k| apps().iter().any(|a| a.ids[0] == *k)), "{name}: unknown app id");
+            assert!(
+                data.tweaks.keys().all(|k| known(k)),
+                "{name}: unknown tweak id"
+            );
+            assert!(
+                data.apps
+                    .keys()
+                    .all(|k| apps().iter().any(|a| a.ids[0] == *k)),
+                "{name}: unknown app id"
+            );
         }
     }
 }

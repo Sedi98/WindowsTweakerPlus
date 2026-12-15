@@ -1,16 +1,19 @@
+use super::prefs::{self, Prefs};
 use super::widgets::page_header;
 use crate::core::apps::{self, AppScope};
-use super::prefs::{self, Prefs};
 use crate::core::catalog::{self, AppEntry, Recommendation};
 use crate::i18n::{self, t, tf, tn};
 use gpui_kit::component::button::{Button, ButtonVariant, ButtonVariants as _};
 use gpui_kit::component::checkbox::Checkbox;
+use gpui_kit::component::input::{Input, InputState};
+use gpui_kit::component::scroll::ScrollableElement as _;
+use gpui_kit::component::select::{Select, SelectEvent, SelectState};
 use gpui_kit::component::switch::Switch;
 use gpui_kit::component::tag::Tag;
-use gpui_kit::component::input::{Input, InputState};
-use gpui_kit::component::select::{Select, SelectEvent, SelectState};
-use gpui_kit::component::scroll::ScrollableElement as _;
-use gpui_kit::component::{h_flex, v_flex, ActiveTheme as _, Disableable as _, Icon, IconName, Sizable as _, WindowExt as _};
+use gpui_kit::component::{
+    h_flex, v_flex, ActiveTheme as _, Disableable as _, Icon, IconName, Sizable as _,
+    WindowExt as _,
+};
 use std::collections::HashSet;
 
 use gpui_kit::prelude::FluentBuilder as _;
@@ -54,25 +57,31 @@ impl DebloatPage {
                 this.scope = wanted.clone();
                 this.selected.clear();
                 let index = prefs::index_of(&this.scopes, &wanted);
-                this.scope_select.update(cx, |s, cx| s.set_selected_index(Some(index), window, cx));
+                this.scope_select
+                    .update(cx, |s, cx| s.set_selected_index(Some(index), window, cx));
                 this.refresh(cx);
             }
         }));
-        subscriptions.push(cx.subscribe(&scope_select, |this, _, event: &SelectEvent<Vec<SharedString>>, cx| {
-            let SelectEvent::Confirm(Some(value)) = event else { return };
-            if let Some(s) = this.scopes.iter().find(|s| s.label() == value.as_ref()) {
-                if *s != this.scope {
-                    this.scope = s.clone();
-                    let chosen = s.clone();
-                    this.prefs.update(cx, |p, cx| {
-                        p.scope = chosen;
-                        cx.notify();
-                    });
-                    this.selected.clear();
-                    this.refresh(cx);
+        subscriptions.push(cx.subscribe(
+            &scope_select,
+            |this, _, event: &SelectEvent<Vec<SharedString>>, cx| {
+                let SelectEvent::Confirm(Some(value)) = event else {
+                    return;
+                };
+                if let Some(s) = this.scopes.iter().find(|s| s.label() == value.as_ref()) {
+                    if *s != this.scope {
+                        this.scope = s.clone();
+                        let chosen = s.clone();
+                        this.prefs.update(cx, |p, cx| {
+                            p.scope = chosen;
+                            cx.notify();
+                        });
+                        this.selected.clear();
+                        this.refresh(cx);
+                    }
                 }
-            }
-        }));
+            },
+        ));
         let mut order: Vec<usize> = (0..catalog::apps().len()).collect();
         order.sort_by_cached_key(|&i| i18n::app_name(&catalog::apps()[i]).to_lowercase());
         let mut page = Self {
@@ -107,7 +116,9 @@ impl DebloatPage {
         cx.notify();
         let scope = self.scope.clone();
         cx.spawn(async move |this, cx| {
-            let installed = cx.background_spawn(async move { apps::installed_packages(&scope) }).await;
+            let installed = cx
+                .background_spawn(async move { apps::installed_packages(&scope) })
+                .await;
             this.update(cx, |page, cx| {
                 page.installed = Some(installed);
                 page.loading = false;
@@ -119,7 +130,9 @@ impl DebloatPage {
     }
 
     fn is_installed(&self, app: &AppEntry) -> bool {
-        self.installed.as_ref().map_or(true, |set| apps::is_installed(app, set))
+        self.installed
+            .as_ref()
+            .is_none_or(|set| apps::is_installed(app, set))
     }
 
     fn select_recommended(&mut self, cx: &mut Context<Self>) {
@@ -138,8 +151,14 @@ impl DebloatPage {
             return;
         }
         let count = self.selected.len();
-        let risky = self.selected.iter().any(|&i| catalog::apps()[i].rec == Recommendation::Unsafe);
-        let edge = self.selected.iter().any(|&i| apps::is_edge(&catalog::apps()[i]));
+        let risky = self
+            .selected
+            .iter()
+            .any(|&i| catalog::apps()[i].rec == Recommendation::Unsafe);
+        let edge = self
+            .selected
+            .iter()
+            .any(|&i| apps::is_edge(&catalog::apps()[i]));
         let this = cx.entity();
         window.open_alert_dialog(cx, move |alert, _, _| {
             let this = this.clone();
@@ -151,7 +170,11 @@ impl DebloatPage {
                 t("debloat.confirm_plain")
             };
             alert
-                .title(tn("debloat.confirm_title", count, &[("count", &count.to_string())]))
+                .title(tn(
+                    "debloat.confirm_title",
+                    count,
+                    &[("count", &count.to_string())],
+                ))
                 .description(description)
                 .confirm()
                 .ok_text(t("debloat.confirm_ok"))
@@ -166,7 +189,8 @@ impl DebloatPage {
     fn remove_selected(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let mut indices: Vec<usize> = self.selected.iter().copied().collect();
         indices.sort_unstable();
-        let queue: Vec<&'static AppEntry> = indices.into_iter().map(|i| &catalog::apps()[i]).collect();
+        let queue: Vec<&'static AppEntry> =
+            indices.into_iter().map(|i| &catalog::apps()[i]).collect();
         let total = queue.len();
         let scope = self.scope.clone();
         self.removing = true;
@@ -175,14 +199,25 @@ impl DebloatPage {
             let mut failed: Vec<String> = Vec::new();
             for (n, app) in queue.into_iter().enumerate() {
                 this.update(cx, |p, cx| {
-                    let args = [("name", i18n::app_name(app)), ("n", &(n + 1).to_string()), ("total", &total.to_string())];
+                    let args = [
+                        ("name", i18n::app_name(app)),
+                        ("n", &(n + 1).to_string()),
+                        ("total", &total.to_string()),
+                    ];
                     p.status = Some(tf("debloat.removing", &args).into());
                     cx.notify();
                 })
                 .ok();
                 let scope = scope.clone();
-                if let Err(e) = cx.background_spawn(async move { apps::remove(app, &scope) }).await {
-                    failed.push(format!("{}: {}", i18n::app_name(app), e.lines().next().unwrap_or(t("common.failed"))));
+                if let Err(e) = cx
+                    .background_spawn(async move { apps::remove(app, &scope) })
+                    .await
+                {
+                    failed.push(format!(
+                        "{}: {}",
+                        i18n::app_name(app),
+                        e.lines().next().unwrap_or(t("common.failed"))
+                    ));
                 }
             }
             this.update_in(cx, |page, window, cx| {
@@ -192,8 +227,15 @@ impl DebloatPage {
                 let message = if failed.is_empty() {
                     tn("debloat.removed", total, &[("total", &total.to_string())])
                 } else {
-                    let args = [("ok", (total - failed.len()).to_string()), ("total", total.to_string()), ("failed", failed.join("; "))];
-                    tf("debloat.partial", &args.each_ref().map(|(k, v)| (*k, v.as_str())))
+                    let args = [
+                        ("ok", (total - failed.len()).to_string()),
+                        ("total", total.to_string()),
+                        ("failed", failed.join("; ")),
+                    ];
+                    tf(
+                        "debloat.partial",
+                        &args.each_ref().map(|(k, v)| (*k, v.as_str())),
+                    )
                 };
                 window.push_notification(message, cx);
                 page.refresh(cx);
@@ -204,7 +246,11 @@ impl DebloatPage {
     }
 }
 
-const GROUPS: [Recommendation; 3] = [Recommendation::Safe, Recommendation::Optional, Recommendation::Unsafe];
+const GROUPS: [Recommendation; 3] = [
+    Recommendation::Safe,
+    Recommendation::Optional,
+    Recommendation::Unsafe,
+];
 
 fn group_title(rec: Recommendation) -> &'static str {
     match rec {
@@ -239,7 +285,11 @@ impl Render for DebloatPage {
         let all = catalog::apps();
 
         // Per-group totals for the summary tiles and the action bar.
-        let installed_in = |rec| all.iter().filter(|a| a.rec == rec && self.is_installed(a)).count();
+        let installed_in = |rec| {
+            all.iter()
+                .filter(|a| a.rec == rec && self.is_installed(a))
+                .count()
+        };
         let selected_in = |rec| self.selected.iter().filter(|&&i| all[i].rec == rec).count();
 
         let tiles = GROUPS.map(|rec| {
@@ -254,10 +304,16 @@ impl Render for DebloatPage {
                 .rounded(theme.radius_lg)
                 .border_1()
                 .border_color(if active { color } else { color.opacity(0.28) })
-                .bg(theme.background.blend(color.opacity(if active { 0.12 } else { 0.07 })))
+                .bg(theme
+                    .background
+                    .blend(color.opacity(if active { 0.12 } else { 0.07 })))
                 .cursor_pointer()
                 .on_click(cx.listener(move |this, _, _, cx| {
-                    this.filter = if this.filter == Some(rec) { None } else { Some(rec) };
+                    this.filter = if this.filter == Some(rec) {
+                        None
+                    } else {
+                        Some(rec)
+                    };
                     cx.notify();
                 }))
                 .child(
@@ -265,15 +321,23 @@ impl Render for DebloatPage {
                         .gap_2()
                         .items_center()
                         .child(div().size_2().rounded_full().bg(color))
-                        .child(div().text_sm().text_color(theme.muted_foreground).child(group_title(rec))),
+                        .child(
+                            div()
+                                .text_sm()
+                                .text_color(theme.muted_foreground)
+                                .child(group_title(rec)),
+                        ),
                 )
-                .child(div().text_2xl().font_weight(FontWeight::SEMIBOLD).child(installed_in(rec).to_string()))
                 .child(
                     div()
-                        .text_xs()
-                        .text_color(theme.muted_foreground)
-                        .child(tf("debloat.tile_stats", &[("selected", &selected_in(rec).to_string())])),
+                        .text_2xl()
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(installed_in(rec).to_string()),
                 )
+                .child(div().text_xs().text_color(theme.muted_foreground).child(tf(
+                    "debloat.tile_stats",
+                    &[("selected", &selected_in(rec).to_string())],
+                )))
         });
 
         let toolbar = h_flex()
@@ -306,7 +370,13 @@ impl Render for DebloatPage {
                     })),
             )
             .child(div().flex_1())
-            .child(div().w(px(240.)).child(Input::new(&self.search).cleanable(true).prefix(Icon::new(IconName::Search).small())));
+            .child(
+                div().w(px(240.)).child(
+                    Input::new(&self.search)
+                        .cleanable(true)
+                        .prefix(Icon::new(IconName::Search).small()),
+                ),
+            );
 
         // Visible apps per group, honouring the filters.
         let visible = |rec: Recommendation| -> Vec<usize> {
@@ -326,15 +396,23 @@ impl Render for DebloatPage {
         };
 
         let mut sections: Vec<AnyElement> = Vec::new();
-        for rec in GROUPS.into_iter().filter(|r| self.filter.map_or(true, |f| f == *r)) {
+        for rec in GROUPS
+            .into_iter()
+            .filter(|r| self.filter.is_none_or(|f| f == *r))
+        {
             let rows = visible(rec);
             if rows.is_empty() {
                 continue;
             }
             let color = group_color(rec, cx);
             let open = self.filter.is_some() || !self.collapsed.contains(&rec);
-            let selectable: Vec<usize> = rows.iter().copied().filter(|&i| self.is_installed(&all[i])).collect();
-            let all_selected = !selectable.is_empty() && selectable.iter().all(|i| self.selected.contains(i));
+            let selectable: Vec<usize> = rows
+                .iter()
+                .copied()
+                .filter(|&i| self.is_installed(&all[i]))
+                .collect();
+            let all_selected =
+                !selectable.is_empty() && selectable.iter().all(|i| self.selected.contains(i));
 
             let header = h_flex()
                 .id(SharedString::from(format!("group-{}", group_id(rec))))
@@ -349,7 +427,11 @@ impl Render for DebloatPage {
                     Button::new(SharedString::from(format!("fold-{}", group_id(rec))))
                         .ghost()
                         .xsmall()
-                        .icon(if open { IconName::ChevronDown } else { IconName::ChevronRight })
+                        .icon(if open {
+                            IconName::ChevronDown
+                        } else {
+                            IconName::ChevronRight
+                        })
                         .on_click(cx.listener(move |this, _, _, cx| {
                             if !this.collapsed.remove(&rec) {
                                 this.collapsed.insert(rec);
@@ -358,10 +440,25 @@ impl Render for DebloatPage {
                         })),
                 )
                 .child(div().w(px(3.)).h(px(16.)).rounded_full().bg(color))
-                .child(div().text_sm().font_weight(FontWeight::SEMIBOLD).child(group_title(rec)))
-                .child(div().text_xs().text_color(theme.muted_foreground).child(format!("{}", rows.len())))
+                .child(
+                    div()
+                        .text_sm()
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(group_title(rec)),
+                )
+                .child(
+                    div()
+                        .text_xs()
+                        .text_color(theme.muted_foreground)
+                        .child(format!("{}", rows.len())),
+                )
                 .when(rec == Recommendation::Unsafe, |h| {
-                    h.child(div().text_xs().text_color(theme.muted_foreground).child(t("debloat.unsafe_hint")))
+                    h.child(
+                        div()
+                            .text_xs()
+                            .text_color(theme.muted_foreground)
+                            .child(t("debloat.unsafe_hint")),
+                    )
                 })
                 .child(div().flex_1())
                 .child(
@@ -419,9 +516,17 @@ impl Render for DebloatPage {
                                     .when(!installed, |d| d.text_color(theme.muted_foreground))
                                     .child(i18n::app_name(app)),
                             )
-                            .child(div().truncate().text_xs().text_color(theme.muted_foreground).child(i18n::app_desc(app))),
+                            .child(
+                                div()
+                                    .truncate()
+                                    .text_xs()
+                                    .text_color(theme.muted_foreground)
+                                    .child(i18n::app_desc(app)),
+                            ),
                     )
-                    .when(!installed, |row| row.child(Tag::secondary().small().child(t("debloat.not_installed"))))
+                    .when(!installed, |row| {
+                        row.child(Tag::secondary().small().child(t("debloat.not_installed")))
+                    })
                     .child(
                         div()
                             .id(SharedString::from(format!("ids-{}", app.ids[0])))
@@ -430,7 +535,11 @@ impl Render for DebloatPage {
                             .truncate()
                             .text_xs()
                             .text_color(theme.muted_foreground)
-                            .tooltip(move |window, cx| gpui_kit::component::tooltip::Tooltip::new(all_ids.clone()).max_w(px(360.)).build(window, cx))
+                            .tooltip(move |window, cx| {
+                                gpui_kit::component::tooltip::Tooltip::new(all_ids.clone())
+                                    .max_w(px(360.))
+                                    .build(window, cx)
+                            })
                             .child(app.ids[0].clone()),
                     )
             });
@@ -452,11 +561,30 @@ impl Render for DebloatPage {
             .bg(theme.background)
             .overflow_hidden()
             .child(if self.loading && self.installed.is_none() {
-                h_flex().flex_1().justify_center().items_center().gap_2().text_color(theme.muted_foreground).child(t("debloat.scanning")).into_any_element()
+                h_flex()
+                    .flex_1()
+                    .justify_center()
+                    .items_center()
+                    .gap_2()
+                    .text_color(theme.muted_foreground)
+                    .child(t("debloat.scanning"))
+                    .into_any_element()
             } else if sections.is_empty() {
-                h_flex().flex_1().justify_center().items_center().text_color(theme.muted_foreground).child(t("debloat.no_match")).into_any_element()
+                h_flex()
+                    .flex_1()
+                    .justify_center()
+                    .items_center()
+                    .text_color(theme.muted_foreground)
+                    .child(t("debloat.no_match"))
+                    .into_any_element()
             } else {
-                div().id("apps-scroll").flex_1().min_h_0().overflow_y_scrollbar().child(v_flex().children(sections)).into_any_element()
+                div()
+                    .id("apps-scroll")
+                    .flex_1()
+                    .min_h_0()
+                    .overflow_y_scrollbar()
+                    .child(v_flex().children(sections))
+                    .into_any_element()
             });
 
         let count = self.selected.len();
@@ -468,7 +596,10 @@ impl Render for DebloatPage {
                 &[
                     ("count", &count.to_string()),
                     ("safe", &selected_in(Recommendation::Safe).to_string()),
-                    ("optional", &selected_in(Recommendation::Optional).to_string()),
+                    (
+                        "optional",
+                        &selected_in(Recommendation::Optional).to_string(),
+                    ),
                     ("unsafe", &selected_in(Recommendation::Unsafe).to_string()),
                 ],
             )
@@ -483,13 +614,30 @@ impl Render for DebloatPage {
             .items_center()
             .border_t_1()
             .border_color(theme.border)
-            .child(div().flex_1().min_w(px(160.)).text_sm().text_color(theme.muted_foreground).child(summary))
-            .child(div().w(px(290.)).flex_none().child(Select::new(&self.scope_select).disabled(busy).accessibility_label(t("debloat.scope_label"))))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w(px(160.))
+                    .text_sm()
+                    .text_color(theme.muted_foreground)
+                    .child(summary),
+            )
+            .child(
+                div().w(px(290.)).flex_none().child(
+                    Select::new(&self.scope_select)
+                        .disabled(busy)
+                        .accessibility_label(t("debloat.scope_label")),
+                ),
+            )
             .child(
                 Button::new("remove")
                     .danger()
                     .icon(IconName::Delete)
-                    .label(if count == 0 { t("debloat.remove_selected").to_string() } else { tn("debloat.remove_n", count, &[("count", &count.to_string())]) })
+                    .label(if count == 0 {
+                        t("debloat.remove_selected").to_string()
+                    } else {
+                        tn("debloat.remove_n", count, &[("count", &count.to_string())])
+                    })
                     .loading(busy)
                     .disabled(count == 0)
                     .on_click(cx.listener(|this, _, window, cx| this.confirm_removal(window, cx))),

@@ -14,22 +14,49 @@ pub fn windows_build() -> u32 {
 }
 
 pub fn is_supported(t: &Tweak, build: u32) -> bool {
-    t.min_build.map_or(true, |min| build >= min)
+    t.min_build.is_none_or(|min| build >= min)
 }
 
 /// Whether the tweak can be reverted from the app.
 pub fn can_undo(t: &Tweak) -> bool {
-    t.undo_reg.is_some() || matches!(t.id.as_str(), "EnableWindowsSandbox" | "EnableWindowsSubsystemForLinux" | "DisableStoreSearchSuggestions")
+    t.undo_reg.is_some()
+        || matches!(
+            t.id.as_str(),
+            "EnableWindowsSandbox"
+                | "EnableWindowsSubsystemForLinux"
+                | "DisableStoreSearchSuggestions"
+        )
 }
 
 const TELEMETRY_TASKS: &[(&str, &str)] = &[
-    ("\\Microsoft\\Windows\\Application Experience\\", "Microsoft Compatibility Appraiser"),
-    ("\\Microsoft\\Windows\\Application Experience\\", "Microsoft Compatibility Appraiser Exp"),
-    ("\\Microsoft\\Windows\\Application Experience\\", "ProgramDataUpdater"),
-    ("\\Microsoft\\Windows\\Application Experience\\", "StartupAppTask"),
-    ("\\Microsoft\\Windows\\Customer Experience Improvement Program\\", "Consolidator"),
-    ("\\Microsoft\\Windows\\Customer Experience Improvement Program\\", "UsbCeip"),
-    ("\\Microsoft\\Windows\\DiskDiagnostic\\", "Microsoft-Windows-DiskDiagnosticDataCollector"),
+    (
+        "\\Microsoft\\Windows\\Application Experience\\",
+        "Microsoft Compatibility Appraiser",
+    ),
+    (
+        "\\Microsoft\\Windows\\Application Experience\\",
+        "Microsoft Compatibility Appraiser Exp",
+    ),
+    (
+        "\\Microsoft\\Windows\\Application Experience\\",
+        "ProgramDataUpdater",
+    ),
+    (
+        "\\Microsoft\\Windows\\Application Experience\\",
+        "StartupAppTask",
+    ),
+    (
+        "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "Consolidator",
+    ),
+    (
+        "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "UsbCeip",
+    ),
+    (
+        "\\Microsoft\\Windows\\DiskDiagnostic\\",
+        "Microsoft-Windows-DiskDiagnosticDataCollector",
+    ),
     ("\\Microsoft\\Windows\\Autochk\\", "Proxy"),
 ];
 
@@ -47,7 +74,11 @@ fn telemetry_tasks(enable: bool) -> Result<(), String> {
 }
 
 fn check(o: ps::Output) -> Result<(), String> {
-    if o.ok { Ok(()) } else { Err(o.text) }
+    if o.ok {
+        Ok(())
+    } else {
+        Err(o.text)
+    }
 }
 
 pub fn remove_appx(names: &[&str], scope: &super::apps::AppScope) -> Result<(), String> {
@@ -56,7 +87,9 @@ pub fn remove_appx(names: &[&str], scope: &super::apps::AppScope) -> Result<(), 
         AppScope::AllUsers => ("-AllUsers".to_string(), "-AllUsers".to_string(), true),
         AppScope::CurrentUser => (String::new(), String::new(), false),
         AppScope::User(name) => {
-            let sid = target::profile(name).map(|p| p.sid).ok_or_else(|| format!("profile '{name}' not found"))?;
+            let sid = target::profile(name)
+                .map(|p| p.sid)
+                .ok_or_else(|| format!("profile '{name}' not found"))?;
             (format!("-User {sid}"), format!("-User {sid}"), false)
         }
     };
@@ -78,14 +111,26 @@ pub fn remove_appx(names: &[&str], scope: &super::apps::AppScope) -> Result<(), 
 fn winget_uninstall(id: &str) -> Result<(), String> {
     let o = ps::run_program(
         "winget.exe",
-        &["uninstall", "--accept-source-agreements", "--disable-interactivity", "--id", id],
+        &[
+            "uninstall",
+            "--accept-source-agreements",
+            "--disable-interactivity",
+            "--id",
+            id,
+        ],
     );
-    if o.ok { Ok(()) } else { Err(o.text) }
+    if o.ok {
+        Ok(())
+    } else {
+        Err(o.text)
+    }
 }
 
 fn optional_feature(name: &str, enable: bool) -> Result<(), String> {
     let cmd = if enable {
-        format!("Enable-WindowsOptionalFeature -Online -FeatureName {name} -All -NoRestart | Out-Null")
+        format!(
+            "Enable-WindowsOptionalFeature -Online -FeatureName {name} -All -NoRestart | Out-Null"
+        )
     } else {
         format!("Disable-WindowsOptionalFeature -Online -FeatureName {name} -NoRestart | Out-Null")
     };
@@ -105,7 +150,14 @@ fn special(id: &str, apply: bool, target: &Target) -> Result<(), String> {
         }
         ("DisableWidgets", true) => {
             let _ = ps::run("Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue");
-            remove_appx(&["Microsoft.StartExperiencesApp", "MicrosoftWindows.Client.WebExperience", "Microsoft.WidgetsPlatformRuntime"], &AppScope::AllUsers)
+            remove_appx(
+                &[
+                    "Microsoft.StartExperiencesApp",
+                    "MicrosoftWindows.Client.WebExperience",
+                    "Microsoft.WidgetsPlatformRuntime",
+                ],
+                &AppScope::AllUsers,
+            )
         }
         ("DisableStoreSearchSuggestions", a) => store_suggestions(target, !a),
         ("EnableWindowsSandbox", a) => optional_feature("Containers-DisposableClientVM", a),
@@ -119,7 +171,9 @@ fn special(id: &str, apply: bool, target: &Target) -> Result<(), String> {
 
 fn import_for(text: &str, target: &Target) -> Result<(), String> {
     // Only documents that touch HKCU need the target's hive.
-    if target::normalize(target) == Target::CurrentUser || !text.to_lowercase().contains("hkey_current_user") {
+    if target::normalize(target) == Target::CurrentUser
+        || !text.to_lowercase().contains("hkey_current_user")
+    {
         return regfile::import(text);
     }
     target::with_hkcu(target, |mount| match mount {
@@ -150,7 +204,9 @@ pub fn detect(t: &Tweak, hkcu_mount: Option<&str>) -> State {
     t.reg
         .as_deref()
         .and_then(|f| catalog::reg_text(f, false))
-        .map_or(State::Unknown, |text| regfile::detect_in(&regfile::parse(text), hkcu_mount))
+        .map_or(State::Unknown, |text| {
+            regfile::detect_in(&regfile::parse(text), hkcu_mount)
+        })
 }
 
 /// Detects every tweak for a target, loading its hive once.
@@ -224,7 +280,10 @@ fn special_states(target: &Target) -> Vec<(&'static str, bool)> {
     let has = |n: &str| o.ok && o.text.split(',').any(|f| f.trim().eq_ignore_ascii_case(n));
     vec![
         ("EnableWindowsSandbox", has("Containers-DisposableClientVM")),
-        ("EnableWindowsSubsystemForLinux", has("Microsoft-Windows-Subsystem-Linux")),
+        (
+            "EnableWindowsSubsystemForLinux",
+            has("Microsoft-Windows-Subsystem-Linux"),
+        ),
         ("DisableStoreSearchSuggestions", store_disabled(target)),
     ]
 }
