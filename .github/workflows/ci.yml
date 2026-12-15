@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    # The app uses winreg and gpui, so it only builds on Windows.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # rust-toolchain.toml pins the (nightly) channel; rustup installs it on first use.
+      - name: Install toolchain components
+        run: rustup component add rustfmt clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --locked
+
+      - name: Test
+        run: cargo test --locked
+
+      # TODO: the codebase does not pass these yet. Fix the warnings, then remove continue-on-error.
+      - name: Format check
+        run: cargo fmt --check
+        continue-on-error: true
+
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+        continue-on-error: true
+
+      # Never run the binary here: it asks for administrator rights (UAC).

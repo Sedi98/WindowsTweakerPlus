@@ -1,0 +1,30 @@
+# Rust build output
+/target/
+**/*.rs.bk
+*.pdb
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+*.swp
+*~
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*
+
+# Logs and temp
+*.log
+*.tmp
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Agent workflow notes
+/tasks/

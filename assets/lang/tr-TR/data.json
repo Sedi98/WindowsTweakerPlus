@@ -1,0 +1,1348 @@
+{
+ "categories": {
+  "PrivacySuggestedContent": "Gizlilik ve önerilen içerik",
+  "System": "Sistem",
+  "StartMenuSearch": "Başlat menüsü ve arama",
+  "AI": "Yapay zeka",
+  "WindowsUpdate": "Windows Update",
+  "Taskbar": "Görev çubuğu",
+  "Appearance": "Görünüm",
+  "FileExplorer": "Dosya Gezgini",
+  "Gaming": "Oyun",
+  "MultiTasking": "Çoklu görev",
+  "OptionalWindowsFeatures": "İsteğe bağlı özellikler",
+  "Other": "Diğer"
+ },
+ "tweaks": {
+  "DisableTelemetry": {
+   "label": "Telemetri, izleme ve hedefli reklamları kapat",
+   "undo_label": "Telemetri, izleme ve hedefli reklamları aç",
+   "tooltip": "Telemetriyi, tanılama verisi toplamayı, etkinlik geçmişini, uygulama başlatma izlemesini, hedefli reklamları ve benzerlerini kapatır. Cihazınız ve kullanımınız hakkında Microsoft'a giden veriyi sınırlar. Windows Insider kullanıyorsanız isteğe bağlı tanılama verisi yeniden açılana kadar güncelleştirmeler engellenebilir."
+  },
+  "DisableSuggestions": {
+   "label": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği kapat",
+   "undo_label": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği aç",
+   "tooltip": "Windows'taki birçok dikkat dağıtıcı öğeyi kaldırır. Bildirimler, anımsatıcılar, reklamlar ve diğer kesintiler buna dahildir. Önerilen uygulamaların kendiliğinden yüklenmesini de engeller."
+  },
+  "DisableNotifications": {
+   "label": "Windows sistem ve uygulama bildirimlerini kapat",
+   "undo_label": "Windows bildirimlerini ve anımsatıcıları aç",
+   "tooltip": "Windows sisteminin ve uygulamaların yerel bildirimlerini kapatır. Discord, WhatsApp, Teams ve Slack gibi uygulamaların bildirimleri de buna dahildir."
+  },
+  "DisableLocationServices": {
+   "label": "Windows konum hizmetlerini ve uygulamaların konuma erişimini kapat",
+   "undo_label": "Windows konum hizmetlerini ve uygulamaların konuma erişimini aç",
+   "tooltip": "Windows konum hizmetlerini kapatır ve uygulamaların konumunuza erişmesini engeller. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "DisableFindMyDevice": {
+   "label": "Cihazımı Bul özelliğini kapat",
+   "undo_label": "Cihazımı Bul özelliğini aç",
+   "tooltip": "Cihazınızın konumunu belirli aralıklarla Microsoft'a gönderen Cihazımı Bul özelliğini kapatır. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "DisableLockscreenTips": {
+   "label": "Kilit ekranındaki ipuçlarını ve püf noktalarını kapat",
+   "undo_label": "Kilit ekranındaki ipuçlarını ve püf noktalarını aç",
+   "tooltip": "Kilit ekranında Windows spot ışığı (Spotlight) ile gösterilen ipuçlarını, püf noktalarını ve ilginç bilgileri kapatır."
+  },
+  "EnableDesktopSpotlight": {
+   "label": "Masaüstünde Windows spot ışığını (Spotlight) aç",
+   "tooltip": "Windows spot ışığının masaüstü arka planını ve 'Bu resim hakkında bilgi edinin' kısayolunu geri getirir."
+  },
+  "DisableDesktopSpotlight": {
+   "label": "Masaüstünde Windows spot ışığını (Spotlight) kapat",
+   "undo_label": "Masaüstünde Windows spot ışığını (Spotlight) aç",
+   "tooltip": "Düzenli olarak değişen resimler, ipuçları ve bilgiler sunan Windows spot ışığının masaüstü arka planını kapatır. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "HideDesktopSpotlightIcon": {
+   "label": "'Bu resim hakkında bilgi edinin' masaüstü kısayolunu gizle",
+   "undo_label": "'Bu resim hakkında bilgi edinin' masaüstü kısayolunu göster",
+   "tooltip": "Windows spot ışığının arka planını değiştirmeden yalnızca 'Bu resim hakkında bilgi edinin' masaüstü kısayolunu gizler."
+  },
+  "DisableEdgeAds": {
+   "label": "Edge'deki reklamları, önerileri ve haber akışını kapat",
+   "undo_label": "Edge'deki reklamları, önerileri ve haber akışını aç",
+   "tooltip": "Microsoft Edge'deki reklamlar, öneriler ve MSN haber akışı gibi dikkat dağıtıcı öğeleri kapatır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler."
+  },
+  "DisableCopilot": {
+   "label": "Microsoft Copilot'u kapat",
+   "undo_label": "Microsoft Copilot'u aç",
+   "tooltip": "Windows'un yerleşik yapay zeka asistanı Microsoft Copilot'u kapatır ve kaldırır."
+  },
+  "DisableRecall": {
+   "label": "Hatırlama (Recall) özelliğini kapat",
+   "undo_label": "Hatırlama (Recall) özelliğini aç",
+   "tooltip": "Yakın zamanda kullanılan dosyalara, uygulamalara ve etkinliklere hızlı erişim veren yapay zeka özelliği Hatırlama'yı (Recall) kapatır. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "DisableAISvcAutoStart": {
+   "label": "Yapay zeka hizmetinin otomatik başlatılmasını engelle",
+   "undo_label": "Yapay zeka hizmetinin otomatik başlatılmasına izin ver",
+   "tooltip": "WSAIFabricSvc hizmetinin başlangıç türünü El ile olarak ayarlar. Hizmet, Windows ile birlikte otomatik olarak başlatılmaz."
+  },
+  "DisableDVR": {
+   "label": "Xbox oyun ve ekran kaydını kapat",
+   "undo_label": "Xbox oyun ve ekran kaydını aç",
+   "tooltip": "Oyun Çubuğu (Game Bar) ile gelen Xbox oyun ve ekran kaydı özelliklerini kapatır. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "DisableGameBarIntegration": {
+   "label": "Oyun Çubuğu (Game Bar) tümleştirmesini kapat",
+   "undo_label": "Oyun Çubuğu (Game Bar) tümleştirmesini aç",
+   "tooltip": "Oyun Çubuğu'nun oyunlar ve denetleyicilerle tümleştirmesini kapatır. Oyun açılırken veya denetleyici bağlanırken çıkan ms-gamebar pencerelerini durdurur."
+  },
+  "DisableStartRecommended": {
+   "label": "Başlat menüsündeki 'Önerilen' bölümünü gizle",
+   "undo_label": "Başlat menüsündeki 'Önerilen' bölümünü göster",
+   "tooltip": "Yeni eklenen uygulamaları, son açılan dosyaları ve uygulama önerilerini gösteren Başlat menüsündeki 'Önerilen' bölümünü gizler. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "DisableStartAllApps": {
+   "label": "Başlat menüsündeki 'Tüm uygulamalar' bölümünü gizle",
+   "undo_label": "Başlat menüsündeki 'Tüm uygulamalar' bölümünü göster",
+   "tooltip": "Yüklü uygulamaların tümünü gösteren 'Tüm uygulamalar' bölümünü Başlat menüsünden gizler. Uyarı: Bu bölüm gizlenirse yüklü uygulamaları bulmak zorlaşabilir. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "DisableStartPhoneLink": {
+   "label": "Başlat menüsündeki Telefon Bağlantısı tümleştirmesini kapat",
+   "undo_label": "Başlat menüsündeki Telefon Bağlantısı tümleştirmesini aç",
+   "tooltip": "Bilgisayara bağlı bir telefon varken Başlat menüsünde görünen Telefon Bağlantısı tümleştirmesini kaldırır."
+  },
+  "DisableBing": {
+   "label": "Aramadaki Bing web aramasını ve Copilot tümleştirmesini kapat",
+   "undo_label": "Aramadaki Bing web aramasını ve Copilot tümleştirmesini aç",
+   "tooltip": "Windows aramasındaki Bing web sonuçlarını ve Copilot tümleştirmesini kapatır. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler."
+  },
+  "DisableStoreSearchSuggestions": {
+   "label": "Aramadaki Microsoft Store uygulama önerilerini kapat",
+   "undo_label": "Aramadaki Microsoft Store uygulama önerilerini aç",
+   "tooltip": "Windows aramasında çıkan Microsoft Store uygulama önerilerini kapatır."
+  },
+  "DisableStartWebView2": {
+   "label": "WebView2’yi devre dışı bırakarak Windows aramasının bellek kullanımını optimize et",
+   "undo_label": "Windows aramasının varsayılan davranışını geri yükle",
+   "tooltip": "Windows aramasının WebView2 kullanmasını engelleyerek bellek kullanımını azaltır. Bu ayar tüm kullanıcılar için geçerlidir."
+  },
+  "DisableSettings365Ads": {
+   "label": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamlarını gizle",
+   "undo_label": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamlarını göster",
+   "tooltip": "Ayarlar uygulamasının giriş sayfasında görünen Microsoft 365 Copilot reklamlarını kapatır."
+  },
+  "DisableSettingsHome": {
+   "label": "Ayarlar uygulamasının 'Giriş' sayfasını gizle",
+   "undo_label": "Ayarlar uygulamasının 'Giriş' sayfasını göster",
+   "tooltip": "Ayarlar uygulamasındaki 'Giriş' sayfasını kaldırır."
+  },
+  "DisableEdgeAI": {
+   "label": "Microsoft Edge'deki yapay zeka özelliklerini kapat",
+   "undo_label": "Microsoft Edge'deki yapay zeka özelliklerini aç",
+   "tooltip": "Microsoft Edge'deki yapay zeka kenar çubuğu ve Copilot özellikleri gibi yapay zeka özelliklerini kapatır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler."
+  },
+  "DisableChromeAI": {
+   "label": "Google Chrome'daki yapay zeka özelliklerini kapat",
+   "undo_label": "Google Chrome'daki yapay zeka özelliklerini aç",
+   "tooltip": "Gemini, yapay zeka araması ve önerileri, yazma yardımı, otomatik doldurma ve benzerleri dahil Google Chrome'un yerleşik yapay zeka araçlarını kapatır. Yerel yapay zeka modellerini de kaldırır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler."
+  },
+  "DisablePaintAI": {
+   "label": "Paint'teki yapay zeka özelliklerini kapat",
+   "undo_label": "Paint'teki yapay zeka özelliklerini aç",
+   "tooltip": "Paint'teki yapay zeka görüntü oluşturma ve düzenleme araçlarını kapatır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler."
+  },
+  "DisableNotepadAI": {
+   "label": "Not Defteri'ndeki yapay zeka özelliklerini kapat",
+   "undo_label": "Not Defteri'ndeki yapay zeka özelliklerini aç",
+   "tooltip": "Not Defteri'ndeki yapay zeka yazma önerilerini kapatır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler."
+  },
+  "EnableDarkMode": {
+   "label": "Windows ve uygulamalar için koyu modu aç",
+   "undo_label": "Windows ve uygulamalar için açık modu kullan",
+   "tooltip": "Windows ve uygulamaların renk modunu Koyu olarak ayarlar."
+  },
+  "RevertContextMenu": {
+   "label": "Klasik Windows 10 sağ tıklama menüsünü kullan",
+   "undo_label": "Windows 11 sağ tıklama menüsünü kullan",
+   "tooltip": "Windows 11 sağ tıklama menüsünde 'Daha fazla seçenek göster' arkasında kalan klasik Windows 10 sağ tıklama menüsünü geri getirir."
+  },
+  "DisableMouseAcceleration": {
+   "label": "'İşaretçi hassasiyetini geliştir' seçeneğini kapat (fare ivmesi)",
+   "undo_label": "'İşaretçi hassasiyetini geliştir' seçeneğini aç (fare ivmesi)",
+   "tooltip": "Windows'ta varsayılan olarak açık olan fare ivmesini kapatır. Fare hareketi daha tutarlı ve öngörülebilir olur."
+  },
+  "DisableStickyKeys": {
+   "label": "Yapışkan Tuşlar kısayolunu kapat (5 kez Shift)",
+   "undo_label": "Yapışkan Tuşlar kısayolunu aç (5 kez Shift)",
+   "tooltip": "Shift tuşuna art arda 5 kez basınca Yapışkan Tuşlar penceresinin açılmasını engeller."
+  },
+  "DisableWindowSnapping": {
+   "label": "Pencere tutturmayı kapat",
+   "undo_label": "Pencere tutturmayı aç",
+   "tooltip": "Pencerelerin ekranın kenarlarına veya köşelerine tutturulmasını kapatır."
+  },
+  "DisableSnapAssist": {
+   "label": "Pencere tuttururken uygulama önerilerini kapat",
+   "undo_label": "Pencere tuttururken uygulama önerilerini aç",
+   "tooltip": "Pencereleri ekranın kenarlarına veya köşelerine tuttururken çıkan uygulama önerilerini kapatır."
+  },
+  "DisableSnapLayouts": {
+   "label": "Ekranın üstündeki ve ekranı kapla düğmesindeki tutturma düzeni menüsünü gizle",
+   "undo_label": "Ekranın üstündeki ve ekranı kapla düğmesindeki tutturma düzeni menüsünü göster",
+   "tooltip": "Ekranı kapla düğmesinin üzerine gelince veya pencereyi ekranın üstüne sürükleyince çıkan tutturma düzeni menüsünü kapatır."
+  },
+  "HideTabsInAltTab": {
+   "label": "Pencere tuttururken veya Alt+Tab'a basınca uygulama sekmelerini gizle"
+  },
+  "Show3TabsInAltTab": {
+   "label": "Pencere tuttururken veya Alt+Tab'a basınca uygulamalardan 3 sekme göster"
+  },
+  "Show5TabsInAltTab": {
+   "label": "Pencere tuttururken veya Alt+Tab'a basınca uygulamalardan 5 sekme göster"
+  },
+  "Show20TabsInAltTab": {
+   "label": "Pencere tuttururken veya Alt+Tab'a basınca uygulamalardan 20 sekme göster"
+  },
+  "TaskbarAlignLeft": {
+   "label": "Görev çubuğunu sola hizala",
+   "undo_label": "Görev çubuğunu ortaya hizala",
+   "tooltip": "Windows 11'de görev çubuğu düğmeleri varsayılan olarak ortadadır. Bu ayar, düğmeleri önceki Windows sürümlerindeki gibi sola alır."
+  },
+  "HideSearchTb": {
+   "label": "Görev çubuğunda aramayı gizle",
+   "undo_label": "Görev çubuğunda arama kutusunu göster"
+  },
+  "ShowSearchIconTb": {
+   "label": "Görev çubuğunda arama simgesini göster",
+   "undo_label": "Görev çubuğunda arama kutusunu göster"
+  },
+  "ShowSearchLabelTb": {
+   "label": "Görev çubuğunda arama simgesini ve etiketini göster",
+   "undo_label": "Görev çubuğunda arama kutusunu göster"
+  },
+  "ShowSearchBoxTb": {
+   "label": "Görev çubuğunda arama kutusunu göster"
+  },
+  "HideTaskview": {
+   "label": "Görev çubuğundaki 'Görev görünümü' düğmesini gizle",
+   "undo_label": "Görev çubuğundaki 'Görev görünümü' düğmesini göster",
+   "tooltip": "Açık pencereleri ve sanal masaüstlerini gösteren 'Görev görünümü' düğmesini görev çubuğundan kaldırır."
+  },
+  "DisableWidgets": {
+   "label": "Görev çubuğu ve kilit ekranındaki pencere öğelerini kapat",
+   "tooltip": "Görev çubuğundaki pencere öğeleri düğmesi ve kilit ekranında görünebilen pencere öğeleri dahil Windows pencere öğelerini kapatır."
+  },
+  "HideChat": {
+   "label": "Görev çubuğundaki Sohbet (Meet Now) simgesini gizle",
+   "undo_label": "Görev çubuğundaki Sohbet (Meet Now) simgesini göster",
+   "tooltip": "Görev çubuğundaki Sohbet (Meet Now) simgesini kapatır."
+  },
+  "DisableStorageSense": {
+   "label": "Akıllı Depolama özelliğini kapat",
+   "undo_label": "Akıllı Depolama özelliğini aç",
+   "tooltip": "Geçici dosyaları silerek, Geri Dönüşüm Kutusu'nu boşaltarak ve İndirilenler klasöründeki dosyaları temizleyerek otomatik olarak disk alanı açan Akıllı Depolama özelliğini kapatır."
+  },
+  "DisableStartupDelay": {
+   "label": "Başlangıç uygulamalarının gecikmeli başlatılmasını kapat",
+   "undo_label": "Başlangıç uygulamalarının varsayılan başlatılma gecikmesini geri yükle",
+   "tooltip": "Windows ile birlikte otomatik olarak başlayan uygulamaların bekleme süresini kaldırarak daha erken başlamalarını sağlar. Bu durum, eski veya daha az güçlü cihazlarda oturum açtıktan sonra Windows'un daha yavaş yanıt vermesine neden olabilir."
+  },
+  "DisableFastStartup": {
+   "label": "Hızlı başlatmayı kapat",
+   "undo_label": "Hızlı başlatmayı aç",
+   "tooltip": "Hızlı başlatma, kapatma sırasında bir sistem görüntüsü kaydederek bilgisayarın daha çabuk açılmasını sağlar. Kapatmak bazı sorunları giderebilir ancak açılış biraz uzayabilir."
+  },
+  "DisableLockScreen": {
+   "label": "Kilit ekranını devre dışı bırak",
+   "undo_label": "Kilit ekranını etkinleştir",
+   "tooltip": "Bilgisayarınızı başlattığınızda, uyku modundan çıkardığınızda veya kilitlediğinizde kilit ekranını atlayın ve doğrudan oturum açma ekranına geçin. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler."
+  },
+  "DisableBitlockerAutoEncryption": {
+   "label": "BitLocker otomatik cihaz şifrelemesini kapat",
+   "undo_label": "BitLocker otomatik cihaz şifrelemesini aç",
+   "tooltip": "Destekleyen cihazlarda Windows 11, BitLocker cihaz şifrelemesini kendiliğinden açar. Bu ayar otomatik şifrelemeyi kapatır; isterseniz BitLocker'ı elle açmaya devam edebilirsiniz. Zaten BitLocker ile şifrelenmiş sürücüler şifreli kalır."
+  },
+  "DisableModernStandbyNetworking": {
+   "label": "Modern Bekleme ağ bağlantısını kapat",
+   "undo_label": "Modern Bekleme ağ bağlantısını aç",
+   "tooltip": "Modern Bekleme'yi destekleyen cihazlar, uyku modundayken varsayılan olarak ağa bağlı kalır. Bu bağlantıyı kapatmak pil ömrünü uzatabilir."
+  },
+  "EnableEndTask": {
+   "label": "Görev çubuğu sağ tıklama menüsünde 'Görevi sonlandır' seçeneğini göster",
+   "undo_label": "Görev çubuğu sağ tıklama menüsündeki 'Görevi sonlandır' seçeneğini gizle",
+   "tooltip": "Açıkken, görev çubuğundaki uygulamaların sağ tıklama menüsüne 'Görevi sonlandır' ekler. Uygulamaları buradan zorla kapatabilirsiniz."
+  },
+  "EnableLastActiveClick": {
+   "label": "Görev çubuğu uygulamalarında son etkin pencereye geçişi aç",
+   "undo_label": "Görev çubuğu uygulamalarında son etkin pencereye geçişi kapat",
+   "tooltip": "Açıkken, görev çubuğundaki bir uygulamaya tıklamak küçük resim önizlemesi göstermek yerine o uygulamanın son etkin penceresine geçer."
+  },
+  "CombineTaskbarAlways": {
+   "label": "Ana ekranda görev çubuğu düğmelerini her zaman birleştir ve etiketleri gizle"
+  },
+  "CombineMMTaskbarAlways": {
+   "label": "İkincil ekranlarda görev çubuğu düğmelerini her zaman birleştir ve etiketleri gizle"
+  },
+  "CombineTaskbarWhenFull": {
+   "label": "Ana ekranda görev çubuğu doluyken düğmeleri birleştir ve etiketleri gizle",
+   "undo_label": "Ana ekranda görev çubuğu düğmelerini her zaman birleştir ve etiketleri gizle"
+  },
+  "CombineMMTaskbarWhenFull": {
+   "label": "İkincil ekranlarda görev çubuğu doluyken düğmeleri birleştir ve etiketleri gizle",
+   "undo_label": "İkincil ekranlarda görev çubuğu düğmelerini her zaman birleştir ve etiketleri gizle"
+  },
+  "CombineTaskbarNever": {
+   "label": "Ana ekranda görev çubuğu düğmelerini hiçbir zaman birleştirme ve etiketleri göster",
+   "undo_label": "Ana ekranda görev çubuğu düğmelerini her zaman birleştir ve etiketleri gizle"
+  },
+  "CombineMMTaskbarNever": {
+   "label": "İkincil ekranlarda görev çubuğu düğmelerini hiçbir zaman birleştirme ve etiketleri göster",
+   "undo_label": "İkincil ekranlarda görev çubuğu düğmelerini her zaman birleştir ve etiketleri gizle"
+  },
+  "MMTaskbarModeAll": {
+   "label": "Uygulama simgelerini tüm görev çubuklarında göster"
+  },
+  "MMTaskbarModeMainActive": {
+   "label": "Uygulama simgelerini ana görev çubuğunda ve pencerenin açık olduğu görev çubuğunda göster",
+   "undo_label": "Uygulama simgelerini tüm görev çubuklarında göster"
+  },
+  "MMTaskbarModeActive": {
+   "label": "Uygulama simgelerini yalnızca pencerenin açık olduğu görev çubuğunda göster",
+   "undo_label": "Uygulama simgelerini tüm görev çubuklarında göster"
+  },
+  "ExplorerToHome": {
+   "label": "Dosya Gezgini'nin açıldığı varsayılan konumu 'Giriş' yap"
+  },
+  "ExplorerToThisPC": {
+   "label": "Dosya Gezgini'nin açıldığı varsayılan konumu 'Bu Bilgisayar' yap",
+   "undo_label": "Dosya Gezgini'nin açıldığı varsayılan konumu 'Giriş' yap"
+  },
+  "ExplorerToDownloads": {
+   "label": "Dosya Gezgini'nin açıldığı varsayılan konumu 'İndirilenler' yap",
+   "undo_label": "Dosya Gezgini'nin açıldığı varsayılan konumu 'Giriş' yap"
+  },
+  "ExplorerToOneDrive": {
+   "label": "Dosya Gezgini'nin açıldığı varsayılan konumu 'OneDrive' yap",
+   "undo_label": "Dosya Gezgini'nin açıldığı varsayılan konumu 'Giriş' yap"
+  },
+  "ShowKnownFileExt": {
+   "label": "Bilinen dosya türlerinin uzantılarını göster",
+   "undo_label": "Bilinen dosya türlerinin uzantılarını gizle",
+   "tooltip": "Bilinen dosya türlerinin uzantılarını gösterir. Windows bunları varsayılan olarak gizler; bu da karışıklığa ve güvenlik riskine yol açabilir."
+  },
+  "ShowHiddenFolders": {
+   "label": "Gizli dosyaları, klasörleri ve sürücüleri göster",
+   "undo_label": "Gizli dosyaları, klasörleri ve sürücüleri gizle",
+   "tooltip": "Windows, yanlışlıkla değiştirilmesin veya silinmesin diye bazı dosya, klasör ve sürücüleri gizler. Dosya Gezgini'nde hepsini görmek için bunu açın."
+  },
+  "HideDupliDrive": {
+   "label": "Yinelenen çıkarılabilir sürücüleri gezinti bölmesinde gizle",
+   "undo_label": "Yinelenen çıkarılabilir sürücüleri gezinti bölmesinde göster",
+   "tooltip": "Windows, çıkarılabilir sürücüleri hem 'Bu Bilgisayar' altında hem de gezinti bölmesinde ayrı bir girdi olarak gösterir. Bu ayar, onları yalnızca 'Bu Bilgisayar' altında gösterir."
+  },
+  "HideHome": {
+   "label": "Gezinti bölmesinden 'Giriş'i gizle",
+   "undo_label": "Gezinti bölmesinde 'Giriş'i göster",
+   "tooltip": "Dosya Gezgini gezinti bölmesindeki 'Giriş' bölümünü gizler. Uyarı: Bilgisayarı veya Windows Gezgini'ni yeniden başlatana kadar Hızlı erişim bağlantıları güncellenmeyebilir."
+  },
+  "HideGallery": {
+   "label": "Gezinti bölmesinden 'Galeri'yi gizle",
+   "undo_label": "Gezinti bölmesinde 'Galeri'yi göster",
+   "tooltip": "Dosya Gezgini gezinti bölmesindeki 'Galeri' bölümünü gizler."
+  },
+  "DisableTransparency": {
+   "label": "Saydamlık efektlerini kapat",
+   "undo_label": "Saydamlık efektlerini aç",
+   "tooltip": "Windows ve arabirimlerdeki saydamlık efektlerini kapatır. Eski donanımda performansı artırabilir."
+  },
+  "DisableAnimations": {
+   "label": "Animasyonları ve görsel efektleri kapat",
+   "undo_label": "Animasyonları ve görsel efektleri aç",
+   "tooltip": "Windows'taki animasyonları ve bazı görsel efektleri kapatır. Arabirim, özellikle eski donanımda daha akıcı hissedilir."
+  },
+  "DisableUpdateASAP": {
+   "label": "Güncelleştirmelerin hazır olur olmaz alınmasını engelle",
+   "undo_label": "Güncelleştirmelerin hazır olur olmaz alınmasına izin ver",
+   "tooltip": "Bilgisayarınızın güvenlikle ilgili olmayan yeni güncelleştirmeleri ilk alanlar arasında olmasını engeller. Bu güncelleştirmeler yine de zamanı gelince yüklenir."
+  },
+  "PreventUpdateAutoReboot": {
+   "label": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmayı engelle",
+   "undo_label": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmaya izin ver",
+   "tooltip": "Bir kullanıcı oturum açmışken Windows’un güncelleştirmelerden sonra otomatik olarak yeniden başlatılmasını engeller. Bir güncelleştirme için belirlenen süre dolduğunda Windows yine de otomatik olarak yeniden başlatılabilir."
+  },
+  "DisableDriverUpdates": {
+   "label": "Windows Update üzerinden sürücü güncelleştirmelerini devre dışı bırak",
+   "undo_label": "Windows Update üzerinden sürücü güncelleştirmelerini etkinleştir",
+   "tooltip": "Windows'un normal Windows kalite güncelleştirmeleri aracılığıyla sürücü güncelleştirmelerini otomatik olarak indirip yüklemesini engeller. Windows, yeni cihazlar için sürücüleri otomatik olarak yüklemeye devam edebilir. Güvenlik güncelleştirmeleri, kritik güncelleştirmeler veya özellik güncelleştirmeleriyle birlikte sunulan sürücüler yine de yüklenebilir."
+  },
+  "DisableDeliveryOptimization": {
+   "label": "Teslim İyileştirme ile paylaşımı kapat",
+   "undo_label": "Teslim İyileştirme ile paylaşımı aç",
+   "tooltip": "Teslim İyileştirme üzerinden yerel ağdaki veya internetteki diğer cihazlardan güncelleştirme indirmeyi ve bu cihazlarla güncelleştirme paylaşmayı kapatır."
+  },
+  "DisableDeviceAutoAppDownload": {
+   "label": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesini engelle",
+   "undo_label": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesine izin ver",
+   "tooltip": "Monitör veya fare gibi bazı cihazları bağladığınızda Windows'un yardımcı uygulamaları sessizce yüklemesini durdurur ve bilgisayar üreticilerinin Armoury Crate veya Lenovo Vantage gibi kendi yazılımlarını otomatik olarak yüklemesini engeller. Cihazlarınız çalışmaya devam eder ve zaten yüklü olan uygulamalar kaldırılmaz. Bazı eski cihazların yazılımını elle yüklemeniz gerekebilir ve bazı dizüstü bilgisayarlara yerleşik hırsızlık önleme yazılımları artık çalışmaz."
+  },
+  "HideOnedrive": {
+   "label": "Gezinti bölmesinden 'OneDrive'ı gizle",
+   "undo_label": "Gezinti bölmesinde 'OneDrive'ı göster",
+   "tooltip": "Dosya Gezgini gezinti bölmesindeki 'OneDrive' bölümünü gizler."
+  },
+  "Hide3dObjects": {
+   "label": "'Bu Bilgisayar' altındaki '3B Nesneler' klasörünü gizle",
+   "undo_label": "'Bu Bilgisayar' altındaki '3B Nesneler' klasörünü göster",
+   "tooltip": "Dosya Gezgini gezinti bölmesindeki '3B Nesneler' klasörünü gizler."
+  },
+  "HideMusic": {
+   "label": "'Bu Bilgisayar' altındaki 'Müzik' klasörünü gizle",
+   "undo_label": "'Bu Bilgisayar' altındaki 'Müzik' klasörünü göster",
+   "tooltip": "Dosya Gezgini gezinti bölmesindeki 'Müzik' klasörünü gizler."
+  },
+  "AddFoldersToThisPC": {
+   "label": "Sık kullanılan klasörleri 'Bu Bilgisayar' sayfasına geri ekle",
+   "undo_label": "Sık kullanılan klasörleri 'Bu Bilgisayar' sayfasından kaldır",
+   "tooltip": "Masaüstü, Belgeler, İndirilenler, Müzik, Resimler ve Videolar gibi sık kullanılan klasörleri Dosya Gezgini'ndeki 'Bu Bilgisayar' sayfasına geri ekler."
+  },
+  "HideIncludeInLibrary": {
+   "label": "Sağ tık menüsündeki 'Kitaplığa ekle' seçeneğini gizle",
+   "undo_label": "Sağ tık menüsündeki 'Kitaplığa ekle' seçeneğini göster",
+   "tooltip": "Dosya Gezgini sağ tıklama menüsündeki 'Kitaplığa ekle' seçeneğini gizler."
+  },
+  "HideGiveAccessTo": {
+   "label": "Sağ tık menüsündeki 'Erişim ver' seçeneğini gizle",
+   "undo_label": "Sağ tık menüsündeki 'Erişim ver' seçeneğini göster",
+   "tooltip": "Dosya Gezgini sağ tıklama menüsündeki 'Erişim ver' seçeneğini gizler."
+  },
+  "HideShare": {
+   "label": "Sağ tık menüsündeki 'Paylaş' seçeneğini gizle",
+   "undo_label": "Sağ tık menüsündeki 'Paylaş' seçeneğini göster",
+   "tooltip": "Dosya Gezgini sağ tıklama menüsündeki 'Paylaş' seçeneğini gizler."
+  },
+  "DisableBraveBloat": {
+   "label": "Brave tarayıcısındaki gereksiz özellikleri kapat (yapay zeka, kripto vb.)",
+   "undo_label": "Brave tarayıcı özelliklerini aç (yapay zeka, kripto vb.)",
+   "tooltip": "Brave'in yerleşik yapay zeka özelliklerini, kripto cüzdanını, Haberler, Ödüller, Talk ve VPN'i kapatır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler."
+  },
+  "EnableWindowsSandbox": {
+   "label": "Windows Korumalı Alanı'nı etkinleştir",
+   "undo_label": "Windows Korumalı Alanı'nı devre dışı bırak",
+   "tooltip": "Windows Korumalı Alanı (Windows Sandbox), uygulamaları yalıtılmış ortamda güvenle çalıştırmak için hafif bir masaüstüdür. İçine yüklenen yazılım ana bilgisayardan ayrı çalışır. Yalnızca Windows 11 Pro, Workstation, Enterprise ve Education sürümlerinde desteklenir."
+  },
+  "EnableWindowsSubsystemForLinux": {
+   "label": "Linux için Windows Alt Sistemi'ni etkinleştir",
+   "undo_label": "Linux için Windows Alt Sistemi'ni devre dışı bırak",
+   "tooltip": "Windows üzerinde Linux ortamlarını ve komut satırı araçlarını çalıştırmayı sağlayan Linux için Windows Alt Sistemi (WSL) özelliğini etkinleştirir."
+  },
+  "ShowDriveLettersFirst": {
+   "label": "Sürücü harflerini sürücü etiketinden önce göster",
+   "undo_label": "Sürücü harflerini sürücü etiketinden sonra göster",
+   "tooltip": "Dosya Gezgini'nde sürücü harflerini sürücü etiketinden önce gösterir."
+  },
+  "ShowDriveLettersLast": {
+   "label": "Sürücü harflerini sürücü etiketinden sonra göster",
+   "tooltip": "Dosya Gezgini'nde sürücü harflerini sürücü etiketinden sonra gösterir (Windows varsayılanı)."
+  },
+  "ShowNetworkDriveLettersFirst": {
+   "label": "Ağ sürücüsü harflerini sürücü etiketinden önce göster",
+   "undo_label": "Sürücü harflerini sürücü etiketinden sonra göster",
+   "tooltip": "Dosya Gezgini'nde yalnızca ağ sürücüsü harflerini sürücü etiketinden önce gösterir."
+  },
+  "HideDriveLetters": {
+   "label": "Tüm sürücü harflerini gizle",
+   "undo_label": "Sürücü harflerini sürücü etiketinden sonra göster",
+   "tooltip": "Dosya Gezgini gezinti bölmesindeki ve 'Bu Bilgisayar'daki tüm sürücü harflerini gizler."
+  },
+  "StartAllAppsCategory": {
+   "label": "Tüm uygulamaları kategori görünümünde göster (Varsayılan)",
+   "tooltip": "Başlat menüsündeki Tüm uygulamalar bölümünü, uygulamaları kategoriye göre gruplayacak şekilde ayarlar."
+  },
+  "StartAllAppsGrid": {
+   "label": "Tüm uygulamaları ızgara görünümünde göster",
+   "undo_label": "Tüm uygulamaları kategori görünümünde göster",
+   "tooltip": "Başlat menüsündeki Tüm uygulamalar bölümünü alfabetik ızgara düzeninde gösterir."
+  },
+  "StartAllAppsList": {
+   "label": "Tüm uygulamaları liste görünümünde göster",
+   "undo_label": "Tüm uygulamaları kategori görünümünde göster",
+   "tooltip": "Başlat menüsündeki Tüm uygulamalar bölümünü alfabetik liste düzeninde gösterir."
+  },
+  "DisableBackgroundApps": {
+   "label": "Microsoft Store uygulamalarının arka planda çalışmasını engelle",
+   "undo_label": "Microsoft Store uygulamalarının arka planda çalışmasına izin ver",
+   "tooltip": "Store uygulamalarının siz kullanmazken sessizce çalışmasını engeller. Mail veya Phone Link gibi uygulamalar bildirimleri geç gösterebilir. Masaüstü programları etkilenmez."
+  },
+  "DisableSearchHighlights": {
+   "label": "Arama öne çıkanlarını devre dışı bırak",
+   "undo_label": "Arama öne çıkanlarını etkinleştir",
+   "tooltip": "Arama kutusundan trend arama önerilerini ve web içeriğini kaldırır."
+  },
+  "DisableClipboardCloudSync": {
+   "label": "Pano bulut eşitlemesini devre dışı bırak",
+   "undo_label": "Pano bulut eşitlemesini etkinleştir",
+   "tooltip": "Pano verilerinin bulut üzerinden cihazlarınız arasında eşitlenmesini engeller. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "DisableClipboardHistory": {
+   "label": "Pano geçmişini devre dışı bırak",
+   "undo_label": "Pano geçmişini etkinleştir",
+   "tooltip": "Daha önce kopyalanan metin ve görüntüleri saklayan pano geçmişini (Win+V) kapatır."
+  },
+  "DisableSettingsSync": {
+   "label": "Windows ayarları eşitlemesini devre dışı bırak",
+   "undo_label": "Windows ayarları eşitlemesini etkinleştir",
+   "tooltip": "Windows ayarlarının, temaların ve parolaların Microsoft hesabınıza eşitlenmesini durdurur. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "DisableChromeUsageStatistics": {
+   "label": "Chrome kullanım istatistiklerini ve çökme raporlarını devre dışı bırak",
+   "undo_label": "Chrome kullanım istatistiklerini ve çökme raporlarını etkinleştir",
+   "tooltip": "Google Chrome'un Google'a kullanım istatistikleri ve çökme raporları göndermesini durdurur. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "DisableChromeFeedbackReports": {
+   "label": "Chrome geri bildirim raporlarını devre dışı bırak",
+   "undo_label": "Chrome geri bildirim raporlarını etkinleştir",
+   "tooltip": "Chrome'dan Google'a geri bildirim gönderme seçeneğini kaldırır; geri bildirim sayfa ekran görüntülerini ve sistem verilerini içerebilir. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "DisableChromeSafeBrowsingReporting": {
+   "label": "Chrome genişletilmiş Safe Browsing raporlamasını devre dışı bırak",
+   "undo_label": "Chrome genişletilmiş Safe Browsing raporlamasını etkinleştir",
+   "tooltip": "Chrome'un Safe Browsing'e sayfa örnekleri ve sistem verileri göndermesini durdurur. Standart Safe Browsing koruması açık kalır. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "DisableFirefoxTelemetry": {
+   "label": "Firefox telemetrisini devre dışı bırak",
+   "undo_label": "Firefox telemetrisini etkinleştir",
+   "tooltip": "Firefox'un Mozilla'ya kullanım ve performans verileri göndermesini durdurur. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "DisableFirefoxDefaultBrowserAgent": {
+   "label": "Firefox varsayılan tarayıcı aracısını devre dışı bırak",
+   "undo_label": "Firefox varsayılan tarayıcı aracısını etkinleştir",
+   "tooltip": "Varsayılan tarayıcı seçiminizi Mozilla'ya bildiren zamanlanmış görevi durdurur. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "PrioritizeForegroundCpuTime": {
+   "label": "Kısa CPU zaman dilimleri kullan (Win32PrioritySeparation 42)",
+   "undo_label": "Varsayılan CPU zaman dilimlerini geri yükle",
+   "tooltip": "Win32PrioritySeparation değerini 42 yapar: tüm programlar için kısa CPU zaman dilimleri. Ön ve arka plan programları eşit dilim alabilir, sonucu ölçün. Geri alma Windows varsayılanını (2) geri yükler."
+  },
+  "SetSystemResponsivenessZero": {
+   "label": "Çoklu ortam sistem yanıt verebilirliğini 0 yap",
+   "undo_label": "Çoklu ortam sistem yanıt verebilirliğini geri yükle (20)",
+   "tooltip": "SystemResponsiveness değerini 0 yapar; bu, çoklu ortam zamanlayıcısının (MMCSS) düşük öncelikli görevler için ayırdığı CPU payıdır. Windows 10'un altındaki değerleri 20 sayar, bu yüzden etki küçük olabilir."
+  },
+  "KeepDriversInRam": {
+   "label": "Sürücüleri ve sistem kodunu RAM'de tut",
+   "undo_label": "Sürücülerin ve sistem kodunun diske aktarılmasına izin ver",
+   "tooltip": "DisablePagingExecutive ayarını yapar: çekirdek modu sürücüleri ve sistem kodu diske aktarılmak yerine RAM'de kalır. Sayfa dosyasını kapatmaz. Yeniden başlatma gerekir."
+  },
+  "DisableXhciInterruptModeration": {
+   "label": "USB (xHCI) kesme düzenlemesini devre dışı bırak",
+   "undo_label": "USB (xHCI) kesme düzenlemesini etkinleştir",
+   "tooltip": "USB ana denetleyicisinin kesme sinyallerini toplu işlemesini durdurur; bu, giriş aygıtı gecikmesini azaltabilir. Yeniden başlatma gerekir; USB aygıtlarınızın çalıştığını kontrol edin."
+  },
+  "ReduceInputQueueSize": {
+   "label": "Fare ve klavye giriş kuyruğu boyutunu azalt",
+   "undo_label": "Fare ve klavye giriş kuyruğu boyutunu varsayılana döndür",
+   "tooltip": "Fare ve klavye veri kuyruğu derinliğini 100'den 20'ye düşürür, böylece giriş olayları daha erken işlenir. Giriş aygıtlarınızın normal çalıştığını kontrol edin."
+  },
+  "ReduceMouseThrottleForBackgroundApps": {
+   "label": "Arka plan uygulamaları için ham fare girişi kısıtlamasını azalt",
+   "undo_label": "Arka plan uygulamaları için ham fare girişi kısıtlamasını geri yükle",
+   "tooltip": "RawMouseThrottleDuration değerini 3 yapar (topluluk rehberlerinde bildirilen en düşük değer); böylece Windows 11 arka plan uygulamalarına fare girişini daha az kısıtlar."
+  },
+  "OptimizeNtfsPerformance": {
+   "label": "NTFS 8.3 kısa adlarını ve son erişim zaman damgalarını devre dışı bırak",
+   "undo_label": "NTFS 8.3 kısa adlarını ve son erişim zaman damgalarını etkinleştir",
+   "tooltip": "NTFS 8.3 kısa ad oluşturmayı ve son erişim zaman damgası güncellemelerini kapatarak disk yazma yükünü azaltır. Bazı çok eski yazılımlar kısa adlara dayanır. Yeniden başlatma gerekir."
+  },
+  "SetNtfsMemoryUsageMax": {
+   "label": "Önbellekleme için NTFS bellek kullanımını artır",
+   "undo_label": "NTFS bellek kullanımını varsayılana döndür",
+   "tooltip": "NtfsMemoryUsage değerini 2 yapar; böylece dosya sistemi sürücüsü önbellekleme için daha fazla RAM kullanabilir. Yeniden başlatma gerekir."
+  },
+  "IgnoreBriefNetworkLinkDrops": {
+   "label": "Kısa ağ bağlantısı kesintilerini yoksay",
+   "undo_label": "Ağ bağlantısı kesildiğinde bağlantıyı kes (varsayılan)",
+   "tooltip": "Kablo veya bağlantı bir an kesildiğinde Windows bağlantıyı kesip yeniden kurmak yerine ağ bağlantısını korur."
+  },
+  "DisableFaultTolerantHeap": {
+   "label": "Fault Tolerant Heap'i devre dışı bırak",
+   "undo_label": "Fault Tolerant Heap'i etkinleştir",
+   "tooltip": "Windows'un bir uygulama birkaç kez çöktükten sonra ona sessizce daha yavaş uyumluluk bellek yönetimi uygulamasını durdurur."
+  },
+  "DisableSuggestedActions": {
+   "label": "Pano önerilen eylemlerini devre dışı bırak",
+   "undo_label": "Pano önerilen eylemlerini etkinleştir",
+   "tooltip": "Telefon numaraları, URL'ler veya tarihler kopyalanırken önerilen eylemleri kapatır."
+  },
+  "ShowDetailedStartupStatus": {
+   "label": "Ayrıntılı başlangıç ve kapanış durum iletilerini göster",
+   "undo_label": "Ayrıntılı başlangıç ve kapanış durum iletilerini gizle",
+   "tooltip": "Oturum açma, kapatma ve sistem kapanışı sırasında Windows'un ne yaptığını (örneğin \"Bilgisayar ayarları uygulanıyor\") gösterir. Başlangıcı hızlandırmaz."
+  },
+  "DisableFullscreenOptimizations": {
+   "label": "Tam ekran iyileştirmelerini devre dışı bırak",
+   "undo_label": "Tam ekran iyileştirmelerini etkinleştir",
+   "tooltip": "Windows tam ekran iyileştirme geçersiz kılmasını kapatır; böylece oyunlar gerçek ayrıcalıklı tam ekranı kullanabilir. Sonuçlar GPU'ya ve oyuna göre değişir."
+  },
+  "DisableMultiPlaneOverlay": {
+   "label": "Multi-Plane Overlay'i (MPO) devre dışı bırak",
+   "undo_label": "Multi-Plane Overlay'i (MPO) etkinleştir",
+   "tooltip": "Bazı GPU ve ekran yapılandırmalarında ekran titremesine ve takılmaya neden olan MPO'yu kapatır. Yeniden başlatma gerekir."
+  },
+  "EnableHardwareGpuScheduling": {
+   "label": "Donanım hızlandırmalı GPU zamanlamasını (HAGS) etkinleştir",
+   "undo_label": "Donanım hızlandırmalı GPU zamanlamasını (HAGS) devre dışı bırak",
+   "tooltip": "Desteklenen bir ekran kartının işini CPU yerine kendisinin zamanlamasını sağlar. RTX 40 kartlarında DLSS Frame Generation bunu gerektirir. Yeniden başlatma gerekir."
+  },
+  "DisableDirectXMaximizedWindowedMode": {
+   "label": "DirectX büyütülmüş pencere modunu devre dışı bırak",
+   "undo_label": "DirectX büyütülmüş pencere modunu geri yükle",
+   "tooltip": "DirectX MaximizedWindowedMode bayrağını 0 yapar. Geri alma değeri yeniden kaldırır."
+  },
+  "RemoveExplorerMultiSelectLimit": {
+   "label": "Dosya Gezgini çoklu açma sınırını kaldır",
+   "undo_label": "Dosya Gezgini çoklu açma sınırını geri yükle",
+   "tooltip": "Dosya Gezgini'nde onay istenmeden aynı anda açılabilecek öğe sayısını artırır (varsayılan yaklaşık 15'tir)."
+  },
+  "UseCompactViewInExplorer": {
+   "label": "Dosya Gezgini'nde kompakt görünümü kullan",
+   "undo_label": "Dosya Gezgini'nde standart aralığı kullan",
+   "tooltip": "Dosya ve klasörler arasındaki boşluğu azaltır; ekrana daha fazla öğe sığar. Yalnızca Windows 11."
+  },
+  "SetFullWallpaperQuality": {
+   "label": "Tam duvar kağıdı kalitesini kullan",
+   "undo_label": "Varsayılan duvar kağıdı kalitesini geri yükle",
+   "tooltip": "Duvar kağıdı JPEG kalitesini 100 yapar; Windows masaüstü arka planlarını sıkıştırmaz. Değişikliği görmek için duvar kağıdını yeniden uygulayın."
+  },
+  "DisableSafeSearchInWindowsSearch": {
+   "label": "Windows Arama'da SafeSearch'ü kapat",
+   "undo_label": "Windows Arama'da SafeSearch'ü varsayılana döndür",
+   "tooltip": "Windows Arama SafeSearch ayarını Kapalı yapar; uygunsuz sonuçlar artık filtrelenmez."
+  },
+  "DisableLockScreenBlur": {
+   "label": "Oturum açma ekranı arka plan bulanıklığını kaldır",
+   "undo_label": "Oturum açma ekranı arka plan bulanıklığını geri yükle",
+   "tooltip": "Oturum açma ekranı resmi üzerindeki akrilik bulanıklığı kapatır. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  }
+ },
+ "groups": {
+  "DesktopSpotlight": {
+   "label": "Masaüstünde Windows spot ışığı (Spotlight)",
+   "options": {
+    "EnableDesktopSpotlight": "'Bu resim hakkında bilgi edinin' kısayolunu göster (Varsayılan)",
+    "HideDesktopSpotlightIcon": "'Bu resim hakkında bilgi edinin' kısayolunu gizle",
+    "DisableDesktopSpotlight": "Windows spot ışığının masaüstü arka planını kapat"
+   }
+  },
+  "SearchIcon": {
+   "label": "Görev çubuğunda arama",
+   "options": {
+    "ShowSearchBoxTb": "Arama kutusu (Varsayılan)",
+    "ShowSearchLabelTb": "Arama simgesi ve etiketi",
+    "ShowSearchIconTb": "Yalnızca arama simgesi",
+    "HideSearchTb": "Gizle"
+   }
+  },
+  "MultiMon": {
+   "label": "Görev çubuğu uygulamalarını şurada göster",
+   "options": {
+    "MMTaskbarModeAll": "Tüm görev çubukları (Varsayılan)",
+    "MMTaskbarModeMainActive": "Ana görev çubuğu ve pencerenin açık olduğu görev çubuğu",
+    "MMTaskbarModeActive": "Pencerenin açık olduğu görev çubuğu"
+   }
+  },
+  "CombineButtons": {
+   "label": "Ana ekranda görev çubuğu düğmelerini birleştir",
+   "options": {
+    "CombineTaskbarAlways": "Her zaman (Varsayılan)",
+    "CombineTaskbarWhenFull": "Görev çubuğu doluyken",
+    "CombineTaskbarNever": "Hiçbir zaman"
+   }
+  },
+  "CombineMMButtons": {
+   "label": "İkincil ekranlarda görev çubuğu düğmelerini birleştir",
+   "options": {
+    "CombineMMTaskbarAlways": "Her zaman (Varsayılan)",
+    "CombineMMTaskbarWhenFull": "Görev çubuğu doluyken",
+    "CombineMMTaskbarNever": "Hiçbir zaman"
+   }
+  },
+  "ExplorerLocation": {
+   "label": "Dosya Gezgini'nin açılacağı konum",
+   "options": {
+    "ExplorerToHome": "Giriş (Varsayılan)",
+    "ExplorerToThisPC": "Bu Bilgisayar",
+    "ExplorerToDownloads": "İndirilenler",
+    "ExplorerToOneDrive": "OneDrive"
+   }
+  },
+  "DriveLetterPosition": {
+   "label": "Sürücü harfi konumu",
+   "options": {
+    "ShowDriveLettersLast": "Sürücü harflerini etiketten sonra göster (Varsayılan)",
+    "ShowDriveLettersFirst": "Sürücü harflerini etiketten önce göster",
+    "ShowNetworkDriveLettersFirst": "Ağ sürücüsü harflerini etiketten önce göster",
+    "HideDriveLetters": "Tüm sürücü harflerini gizle"
+   }
+  },
+  "ShowTabsInAltTab": {
+   "label": "Pencere tuttururken veya Alt+Tab'a basınca uygulama sekmelerini göster",
+   "options": {
+    "HideTabsInAltTab": "Sekmeleri gösterme",
+    "Show3TabsInAltTab": "En son 3 sekmeyi göster (Varsayılan)",
+    "Show5TabsInAltTab": "En son 5 sekmeyi göster",
+    "Show20TabsInAltTab": "En son 20 sekmeyi göster"
+   }
+  },
+  "StartAllAppsView": {
+   "label": "Başlat menüsü 'Tüm uygulamalar' görünümü",
+   "options": {
+    "DisableStartAllApps": "Gizle",
+    "StartAllAppsCategory": "Kategori (Varsayılan)",
+    "StartAllAppsGrid": "Izgara",
+    "StartAllAppsList": "Liste"
+   }
+  }
+ },
+ "apps": {
+  "Clipchamp.Clipchamp": {
+   "name": "Microsoft Clipchamp",
+   "desc": "Kırpma, altyazı ve ses araçları içeren video düzenleyicisi"
+  },
+  "Microsoft.3DBuilder": {
+   "name": "3D Builder",
+   "desc": "Temel 3B modelleme uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.549981C3F5F10": {
+   "name": "Cortana",
+   "desc": "Microsoft Cortana sesli asistanı (artık desteklenmiyor)"
+  },
+  "Microsoft.BingFinance": {
+   "name": "Finans",
+   "desc": "Microsoft finans haberleri ve takip uygulaması"
+  },
+  "Microsoft.BingFoodAndDrink": {
+   "name": "MSN Yeme - İçme",
+   "desc": "Tarifler ve yemek haberleri (artık desteklenmiyor)"
+  },
+  "Microsoft.BingHealthAndFitness": {
+   "name": "MSN Sağlık ve Fitness",
+   "desc": "Sağlık ve fitness takibi ile haberler (artık desteklenmiyor)"
+  },
+  "Microsoft.BingNews": {
+   "name": "Haberler",
+   "desc": "Kişisel haber akışları ve son dakika uyarıları"
+  },
+  "Microsoft.BingSports": {
+   "name": "MSN Spor",
+   "desc": "Spor haberleri ve skorlar (artık desteklenmiyor)"
+  },
+  "Microsoft.BingTranslator": {
+   "name": "Microsoft Translator",
+   "desc": "Microsoft çeviri uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.BingTravel": {
+   "name": "MSN Seyahat",
+   "desc": "Seyahat planlama ve haberler (artık desteklenmiyor)"
+  },
+  "Microsoft.BingWeather": {
+   "name": "Hava Durumu",
+   "desc": "Microsoft hava durumu uygulaması"
+  },
+  "XP9CXNGPPJ97XX": {
+   "name": "Microsoft Copilot",
+   "desc": "Soruları yanıtlayan, metin yazan ve görüntü oluşturan yapay zeka asistanı"
+  },
+  "Microsoft.Windows.AIHub": {
+   "name": "Copilot+ AI Hub",
+   "desc": "Copilot+ bilgisayarlarda yapay zeka özelliklerini ve uygulamalarını keşfetme merkezi"
+  },
+  "Microsoft.PCManager": {
+   "name": "PC Manager",
+   "desc": "Microsoft sistem temizleme ve iyileştirme aracı (çoğu zaman önceden yüklü gelir)"
+  },
+  "Microsoft.Getstarted": {
+   "name": "İpuçları",
+   "desc": "Windows özelliklerini kullanmaya yönelik ipuçları ve kılavuzlar (kullanımdan kaldırıldı)"
+  },
+  "Microsoft.Messaging": {
+   "name": "Operatör mesajları",
+   "desc": "Hücresel bağlantılı bilgisayarlarda veri paketi ve fatura SMS'lerini alır; mesaj gönderemez"
+  },
+  "Microsoft.Microsoft3DViewer": {
+   "name": "3B Görüntüleyici",
+   "desc": "3B modelleri görüntüleme uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.MicrosoftJournal": {
+   "name": "Journal",
+   "desc": "Dijital kalemle el yazısı not alma ve çizim uygulaması"
+  },
+  "Microsoft.MicrosoftOfficeHub": {
+   "name": "Microsoft 365 Copilot",
+   "desc": "Yapay zeka sohbeti, içerik oluşturma, dosya arama ve Microsoft 365 uygulamalarına erişim"
+  },
+  "Microsoft.MicrosoftPowerBIForWindows": {
+   "name": "Power BI",
+   "desc": "İş verilerini çözümleme uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.MicrosoftSolitaireCollection": {
+   "name": "Solitaire & Casual Games",
+   "desc": "Solitaire kart oyunları derlemesi"
+  },
+  "Microsoft.MicrosoftStickyNotes": {
+   "name": "Yapışkan Notlar",
+   "desc": "Masaüstü notları oluşturma ve cihazlar arasında eşitleme uygulaması"
+  },
+  "Microsoft.MixedReality.Portal": {
+   "name": "Mixed Reality Portal",
+   "desc": "Windows Karma Gerçeklik başlıkları için portal (kullanımdan kaldırıldı)"
+  },
+  "Microsoft.NetworkSpeedTest": {
+   "name": "Network Speed Test",
+   "desc": "İndirme ve yükleme hızını, ağ gecikmesini ölçme aracı"
+  },
+  "Microsoft.Office.OneNote": {
+   "name": "OneNote for Windows 10 (eski)",
+   "desc": "Dijital not uygulaması (Evrensel Windows Platformu sürümü, artık desteklenmiyor)"
+  },
+  "Microsoft.Office.Sway": {
+   "name": "Sway",
+   "desc": "Etkileşimli sunum, rapor ve hikaye oluşturma ve paylaşma uygulaması"
+  },
+  "Microsoft.OneConnect": {
+   "name": "Mobil Tarifeler",
+   "desc": "SIM kart destekli uyumlu bilgisayarlar için hücresel veri planı seçme uygulaması"
+  },
+  "Microsoft.Print3D": {
+   "name": "Print 3D",
+   "desc": "3B modelleri yazdırmaya hazırlama uygulaması (kullanımdan kaldırıldı)"
+  },
+  "Microsoft.PowerAutomateDesktop": {
+   "name": "Power Automate",
+   "desc": "Yinelenen masaüstü görevlerini otomatikleştirme aracı"
+  },
+  "Microsoft.SkypeApp": {
+   "name": "Skype",
+   "desc": "Skype iletişim uygulaması, Evrensel Windows Platformu sürümü (artık desteklenmiyor)"
+  },
+  "Microsoft.Todos": {
+   "name": "Microsoft To Do",
+   "desc": "Yapılacaklar listesi ve görev yönetimi uygulaması"
+  },
+  "Microsoft.Windows.DevHome": {
+   "name": "Dev Home",
+   "desc": "Geliştirici panosu ve araç yapılandırma uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.WindowsAlarms": {
+   "name": "Saat",
+   "desc": "Alarm, zamanlayıcı, kronometre ve odak oturumları uygulaması"
+  },
+  "Microsoft.WindowsFeedbackHub": {
+   "name": "Geri Bildirim Merkezi",
+   "desc": "Windows hakkında Microsoft'a geri bildirim gönderme uygulaması"
+  },
+  "Microsoft.WindowsMaps": {
+   "name": "Haritalar",
+   "desc": "Harita ve yol tarifi uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.WindowsSoundRecorder": {
+   "name": "Ses Kaydedici",
+   "desc": "Mikrofonla ses kaydetme ve kayıtları oynatma uygulaması"
+  },
+  "Microsoft.XboxApp": {
+   "name": "Xbox Konsolu Yardımcısı",
+   "desc": "Eski Xbox Konsolu Yardımcısı uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.ZuneVideo": {
+   "name": "Filmler ve TV",
+   "desc": "Satın alınmış video içeriğini oynatma uygulaması (yeni kiralama ve satın almalar durduruldu)"
+  },
+  "MicrosoftCorporationII.MicrosoftFamily": {
+   "name": "Family",
+   "desc": "Aile ekran süresi, içerik filtreleri ve etkinlik raporlarını yönetme uygulaması"
+  },
+  "MicrosoftCorporationII.QuickAssist": {
+   "name": "Hızlı Yardım",
+   "desc": "Bilgisayar sorunlarını gidermek için ekran paylaşımı ve uzaktan denetim"
+  },
+  "MicrosoftTeams": {
+   "name": "Microsoft Teams (eski)",
+   "desc": "Kişisel sohbet ve aramalar için eski Teams istemcisi"
+  },
+  "MSTeams": {
+   "name": "Microsoft Teams (yeni)",
+   "desc": "İş, okul ve kişisel hesaplar için sohbet, arama ve toplantılar"
+  },
+  "ACGMediaPlayer": {
+   "name": "ACG Player",
+   "desc": "Altyazı ve DLNA desteğiyle ses ve video oynatıcı"
+  },
+  "ActiproSoftwareLLC": {
+   "name": "Actipro uygulamaları (Code Writer)",
+   "desc": "Code Writer metin ve kod düzenleyicisi dahil Actipro uygulamaları"
+  },
+  "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
+   "name": "Adobe Express Photos",
+   "desc": "Fotoğraf düzenleme, nesne ve arka plan kaldırma, ekran görüntülerine açıklama ekleme uygulaması"
+  },
+  "Amazon.com.Amazon": {
+   "name": "Amazon",
+   "desc": "Amazon alışveriş uygulaması"
+  },
+  "AmazonVideo.PrimeVideo": {
+   "name": "Prime Video",
+   "desc": "Amazon Prime Video yayın uygulaması"
+  },
+  "Asphalt8Airborne": {
+   "name": "Asphalt 8: Airborne",
+   "desc": "Arabalar, motosikletler ve çok oyunculu yarışlarla arcade yarış"
+  },
+  "AutodeskSketchBook": {
+   "name": "Autodesk SketchBook",
+   "desc": "Eski Autodesk çizim ve eskiz uygulaması (artık desteklenmiyor)"
+  },
+  "CaesarsSlotsFreeCasino": {
+   "name": "Caesars Casino - Casino Slots Game",
+   "desc": "Kumarhane slot oyunu"
+  },
+  "COOKINGFEVER": {
+   "name": "Cooking Fever",
+   "desc": "Yemek pişirme ve restoran zaman yönetimi oyunu"
+  },
+  "CyberLinkMediaSuiteEssentials": {
+   "name": "CyberLink Media Suite",
+   "desc": "Çoklu ortam yazılım paketi (genellikle bilgisayarla birlikte önceden yüklenir)"
+  },
+  "DisneyMagicKingdoms": {
+   "name": "Disney Magic Kingdoms",
+   "desc": "Disney tema parkı kurma oyunu"
+  },
+  "Disney.37853FC22B2CE": {
+   "name": "Disney+",
+   "desc": "Disney+ yayın uygulaması"
+  },
+  "DrawboardPDF": {
+   "name": "Drawboard PDF",
+   "desc": "Kalem, dokunma veya fareyle PDF görüntüleme, düzenleme ve açıklama ekleme uygulaması"
+  },
+  "Duolingo-LearnLanguagesforFree": {
+   "name": "Duolingo",
+   "desc": "Dil öğrenme uygulaması"
+  },
+  "FACEBOOK.FACEBOOK": {
+   "name": "Facebook",
+   "desc": "Facebook sosyal medya uygulaması"
+  },
+  "FarmVille2CountryEscape": {
+   "name": "FarmVille 2: Country Escape",
+   "desc": "Çiftlik simülasyon oyunu"
+  },
+  "Flipboard": {
+   "name": "Flipboard",
+   "desc": "Dergi düzeninde haber ve sosyal ağ derleyicisi"
+  },
+  "HiddenCity": {
+   "name": "Hidden City: Hidden Object Adventure",
+   "desc": "Gizli nesne bulmaca macerası"
+  },
+  "HULULLC.HULUPLUS": {
+   "name": "Hulu",
+   "desc": "Hulu yayın uygulaması"
+  },
+  "iHeartRadio": {
+   "name": "iHeart: Radio, Music, Podcasts",
+   "desc": "Canlı radyo, müzik ve podcast dinleme uygulaması"
+  },
+  "Facebook.Instagram": {
+   "name": "Instagram",
+   "desc": "Instagram sosyal medya uygulaması"
+  },
+  "king.com.BubbleWitch3Saga": {
+   "name": "Bubble Witch 3 Saga",
+   "desc": "Sihirli görevler içeren balon patlatma bulmaca oyunu"
+  },
+  "king.com.CandyCrushSaga": {
+   "name": "Candy Crush Saga",
+   "desc": "Üçlü eşleştirme şeker bulmaca oyunu"
+  },
+  "king.com.CandyCrushSodaSaga": {
+   "name": "Candy Crush Soda Saga",
+   "desc": "Gazoz temalı bölümler ve oyun modları içeren üçlü eşleştirme bulmaca oyunu"
+  },
+  "LinkedInforWindows": {
+   "name": "LinkedIn",
+   "desc": "LinkedIn profesyonel ağ uygulaması"
+  },
+  "MarchofEmpires": {
+   "name": "March of Empires",
+   "desc": "Strateji oyunu"
+  },
+  "4DF9E0F8.Netflix": {
+   "name": "Netflix",
+   "desc": "Netflix yayın uygulaması"
+  },
+  "NYTCrossword": {
+   "name": "NYT Crossword",
+   "desc": "New York Times çapraz bulmaca uygulaması"
+  },
+  "OneCalendar": {
+   "name": "One Calendar",
+   "desc": "Birden çok hesaptaki takvimleri tek yerde görüntüleme ve yönetme uygulaması"
+  },
+  "PandoraMediaInc": {
+   "name": "Pandora",
+   "desc": "Pandora müzik yayını uygulaması"
+  },
+  "PhototasticCollage": {
+   "name": "Phototastic Collage",
+   "desc": "Fotoğraf kolajı oluşturma uygulaması"
+  },
+  "PicsArt-PhotoStudio": {
+   "name": "Picsart - Photo Studio",
+   "desc": "Fotoğraf düzenleme ve tasarım uygulaması"
+  },
+  "PolarrPhotoEditorAcademicEdition": {
+   "name": "Polarr Pro Photo Editor",
+   "desc": "Filtre, renk ayarı ve seçici maskeleme araçları içeren fotoğraf düzenleyicisi"
+  },
+  "flaregamesGmbH.RoyalRevolt": {
+   "name": "Royal Revolt! / Royal Revolt 2",
+   "desc": "Birlik yönetimi ve kale kuşatmaları içeren aksiyon ve strateji oyunu"
+  },
+  "Sidia.LiveWallpaper": {
+   "name": "Samsung Live Wallpaper",
+   "desc": "Samsung Galaxy Book için sabit ve hareketli duvar kağıtları"
+  },
+  "SlingTV": {
+   "name": "Sling TV",
+   "desc": "Canlı TV yayın uygulaması"
+  },
+  "SpotifyAB.SpotifyMusic": {
+   "name": "Spotify",
+   "desc": "Müzik ve podcast dinleme, çalma listesi oluşturma uygulaması"
+  },
+  "BytedancePte.Ltd.TikTok": {
+   "name": "TikTok",
+   "desc": "TikTok kısa video uygulaması"
+  },
+  "TuneInRadio": {
+   "name": "TuneIn Radio",
+   "desc": "Canlı radyo, spor, haber ve podcast dinleme uygulaması"
+  },
+  "WinZipUniversal": {
+   "name": "WinZip Universal",
+   "desc": "Dosya sıkıştırma ve ayıklama aracı (Evrensel Windows Platformu sürümü)"
+  },
+  "Microsoft.BingSearch": {
+   "name": "Microsoft Bing",
+   "desc": "Bing web aramasını Windows Arama ile tümleştiren uygulama"
+  },
+  "Microsoft.Edge": {
+   "name": "Microsoft Edge",
+   "desc": "Windows'un varsayılan web tarayıcısı. Uyarı: Kaldırılması Windows Korumalı Alanı'ndaki tek tarayıcıyı da kaldırır ve diğer uygulamaları etkileyebilir"
+  },
+  "Microsoft.GamingApp": {
+   "name": "XBOX",
+   "desc": "Windows için Xbox oyun uygulaması. Bazı bilgisayar oyunlarını yüklemek için gereklidir"
+  },
+  "Microsoft.GetHelp": {
+   "name": "Yardım Alın",
+   "desc": "Bazı Windows 11 sorun gidericileri ve destek işlemleri için gereklidir"
+  },
+  "Microsoft.M365Companions": {
+   "name": "Microsoft 365 Companions",
+   "desc": "Microsoft 365 takvim, kişiler ve dosyalar için görev çubuğu yardımcıları (kullanımdan kaldırılıyor)"
+  },
+  "Microsoft.MSPaint": {
+   "name": "Paint 3D",
+   "desc": "3B çizim uygulaması (artık desteklenmiyor)"
+  },
+  "Microsoft.OneDrive": {
+   "name": "OneDrive",
+   "desc": "Dosyaları OneDrive bulut depolama alanıyla eşitleme ve yedekleme uygulaması"
+  },
+  "Microsoft.OutlookForWindows": {
+   "name": "Outlook",
+   "desc": "Microsoft ve desteklenen diğer hesaplar için e-posta ve takvim uygulaması"
+  },
+  "Microsoft.Paint": {
+   "name": "Paint",
+   "desc": "Çizim, kırpma, yeniden boyutlandırma ve resim düzenleme uygulaması"
+  },
+  "Microsoft.People": {
+   "name": "Kişiler",
+   "desc": "Posta ve Takvim için kişi yönetimi uygulaması (artık desteklenmiyor)"
+  },
+  "MicrosoftCorporationII.Windows365": {
+   "name": "Windows App",
+   "desc": "Uzak masaüstü ve bulut bilgisayar istemcisi (Uzak Masaüstü uygulamasının yerini alır)"
+  },
+  "Microsoft.RemoteDesktop": {
+   "name": "Microsoft Remote Desktop",
+   "desc": "Uzak Masaüstü istemci uygulaması (Microsoft Store sürümü, artık desteklenmiyor)"
+  },
+  "Microsoft.ScreenSketch": {
+   "name": "Ekran Alıntısı Aracı",
+   "desc": "Ekran görüntüsü alma, açıklama ekleme, kaydetme ve paylaşma"
+  },
+  "Microsoft.StartExperiencesApp": {
+   "name": "Başlangıç Deneyimleri Uygulaması",
+   "desc": "Windows pencere öğelerindeki kişiselleştirilmiş akışı sağlayan uygulama"
+  },
+  "Microsoft.SurfaceHub": {
+   "name": "Surface",
+   "desc": "Desteklenen modellerde akıllı şarj denetimleri dahil Surface cihaz ayarları ve desteği"
+  },
+  "Microsoft.Whiteboard": {
+   "name": "Microsoft Whiteboard",
+   "desc": "Birlikte kullanılan dijital beyaz tahta uygulaması"
+  },
+  "Microsoft.Windows.Photos": {
+   "name": "Fotoğraflar",
+   "desc": "Fotoğraf ve videoları görüntüleme, fotoğrafları düzenleme uygulaması"
+  },
+  "Microsoft.WindowsCalculator": {
+   "name": "Hesap Makinesi",
+   "desc": "Temel, bilimsel ve grafik hesaplamalar ile birim dönüştürme"
+  },
+  "Microsoft.WindowsCamera": {
+   "name": "Kamera",
+   "desc": "Yerleşik veya bağlı kamerayla fotoğraf çekme ve video kaydetme uygulaması"
+  },
+  "Microsoft.windowscommunicationsapps": {
+   "name": "Posta ve Takvim",
+   "desc": "Posta ve Takvim uygulama paketi (artık desteklenmiyor)"
+  },
+  "Microsoft.WindowsNotepad": {
+   "name": "Not Defteri",
+   "desc": "Düz metin dosyası, not ve betik düzenleyicisi"
+  },
+  "Microsoft.WindowsStore": {
+   "name": "Microsoft Store",
+   "desc": "Windows uygulamalarını ve oyunlarını yükleme ve güncelleştirme uygulaması. Uyarı: Kaldırılması uygulamaların yüklenmesini ve yeniden yüklenmesini zorlaştırabilir"
+  },
+  "Microsoft.WindowsTerminal": {
+   "name": "Terminal",
+   "desc": "Windows 11'in varsayılan terminal uygulaması (Komut İstemi, PowerShell, WSL)"
+  },
+  "Microsoft.Xbox.TCUI": {
+   "name": "Xbox Live (TCUI)",
+   "desc": "Xbox profil kartları, davetler ve oyun içi Xbox arabirimlerini sağlayan bileşen"
+  },
+  "Microsoft.XboxGameOverlay": {
+   "name": "Xbox Game Overlay",
+   "desc": "Xbox Game Bar'ın bir parçası olan oyun içi arabirim. Bu uygulama bazı oyunlar için gereklidir. Uyarı: Bu uygulamayı kaldırmak, belirli modern işlemcilere sahip bilgisayarlarda oyun performansını düşürebilir."
+  },
+  "Microsoft.XboxGamingOverlay": {
+   "name": "Game Bar",
+   "desc": "Bu uygulama oyun içi arabirim ve Xbox hizmetleriyle bütünleştirme sağlar. Bu uygulama bazı oyunlar için gereklidir. Uyarı: Bu uygulamayı kaldırmak, belirli modern işlemcilere sahip bilgisayarlarda oyun performansını düşürebilir."
+  },
+  "Microsoft.XboxIdentityProvider": {
+   "name": "Xbox Identity Provider",
+   "desc": "Xbox oturum açma çerçevesi. Bazı oyunlar ve Xbox hizmetleri için gereklidir"
+  },
+  "Microsoft.XboxSpeechToTextOverlay": {
+   "name": "Game Speech Window",
+   "desc": "Desteklenen oyunlarda sohbet için konuşmadan metne ve metinden konuşmaya dönüştürme. Uyarı: Bu Windows bileşeni kaldırıldıktan sonra yeniden yüklenmesi zor olabilir"
+  },
+  "Microsoft.YourPhone": {
+   "name": "Telefon Bağlantısı",
+   "desc": "Android telefon veya iPhone ile bildirim, mesaj ve arama tümleştirmesi"
+  },
+  "Microsoft.ZuneMusic": {
+   "name": "Medya Oynatıcı",
+   "desc": "Ses ve video oynatma, müzik kitaplığı yönetimi uygulaması"
+  },
+  "MicrosoftWindows.CrossDevice": {
+   "name": "Mobil cihazlar",
+   "desc": "Dosya Gezgini ve kamera özellikleriyle mobil cihaz tümleştirmesi"
+  },
+  "MicrosoftWindows.Client.WebExperience": {
+   "name": "Windows Widget’ları (Web Deneyimi Paketi)",
+   "desc": "Pencere öğeleri gibi Windows özelliklerinin Microsoft Store üzerinden sunulmasını ve güncelleştirilmesini sağlayan bileşen"
+  },
+  "Microsoft.WidgetsPlatformRuntime": {
+   "name": "Widgets Platform Runtime",
+   "desc": "Windows pencere öğelerinin çalışması için gerekli çalışma zamanı"
+  },
+  "AD2F1837.OMENCommandCenter": {
+   "name": "HP OMEN Gaming Hub",
+   "desc": "Performans izleme ve cihaz ayarları için HP oyun merkezi"
+  },
+  "AcerIncorporated.AcerCareCenterS": {
+   "name": "Acer Care Center",
+   "desc": "Acer cihaz bilgisi, tanılama ve bakım araçları"
+  },
+  "B9ECED6F.ASUSPCAssistant": {
+   "name": "MyASUS",
+   "desc": "Desteklenen modellerde pil ve fan denetimleri dahil ASUS cihaz ayarları, tanılama ve destek"
+  },
+  "B9ECED6F.Glidex": {
+   "name": "ASUS GlideX",
+   "desc": "Cihazlar arasında ekran paylaşımı ve dosya aktarımı için ASUS uygulaması"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare": {
+   "name": "Samsung Quick Share",
+   "desc": "Yakındaki cihazlar arasında dosya paylaşımı için Samsung uygulaması"
+  },
+  "9426MICRO-STARINTERNATION.MSICenter": {
+   "name": "MSI Center",
+   "desc": "MSI cihaz ayarları ve performans izleme"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PCGallery": {
+   "name": "Samsung Galeri",
+   "desc": "Samsung fotoğraf ve video galerisi"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungFlux": {
+   "name": "Samsung Flow",
+   "desc": "Samsung telefon-bilgisayar bağlantısı, dosya paylaşımı ve bildirim eşitleme"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungNotes": {
+   "name": "Samsung Notes",
+   "desc": "Desteklenen Galaxy Book cihazlarında notlar, el yazısı ve PDF açıklamaları"
+  },
+  "B9ECED6F.ScreenPadMaster": {
+   "name": "ASUS ScreenXpert",
+   "desc": "Desteklenen modellerde ASUS pencere yönetimi ve ScreenPad denetimleri"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungStudio": {
+   "name": "Samsung Studio",
+   "desc": "Samsung video düzenleme uygulaması"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording": {
+   "name": "Samsung Screen recorder",
+   "desc": "Desteklenen Galaxy Book cihazlarında ekran ve web kamerası kaydı uygulaması"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.Bixby": {
+   "name": "Samsung Bixby",
+   "desc": "Desteklenen Galaxy Book cihazlarında uygulamalar, dosyalar ve ayarlar için sesli komutlar"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome": {
+   "name": "Samsung Galaxy Book Experience",
+   "desc": "Galaxy Book için Samsung uygulama başlatıcısı ve özellik kılavuzları"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows": {
+   "name": "Samsung SmartThings",
+   "desc": "Akıllı ev cihazlarını bağlamak, izlemek ve denetlemek için Samsung uygulaması"
+  },
+  "SAMSUNGELECTRONICSCoLtd.MultiControl": {
+   "name": "Samsung Çoklu kontrol",
+   "desc": "Uyumlu Galaxy cihazları arasında klavye ve fare paylaşımı için Samsung uygulaması"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SecondScreen": {
+   "name": "Samsung İkinci ekran",
+   "desc": "Uyumlu bir Galaxy tableti ek bilgisayar ekranı olarak kullanmak için Samsung uygulaması"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PENUP": {
+   "name": "Samsung PENUP",
+   "desc": "Samsung çizim ve boyama uygulaması"
+  },
+  "9426MICRO-STARINTERNATION.BusinessCenter": {
+   "name": "MSI Center Pro",
+   "desc": "MSI cihaz ayarları, tanılama ve performans iyileştirme"
+  },
+  "AcerIncorporated.AcerRegistration": {
+   "name": "Acer Product Registration",
+   "desc": "Acer ürün kaydı uygulaması"
+  },
+  "E0469640.SmartAppearance": {
+   "name": "Lenovo Smart Appearance",
+   "desc": "Lenovo kamera efektleri ve görüntülü arama iyileştirmeleri"
+  },
+  "LGElectronics.LGMonitorApp": {
+   "name": "LG Monitor App Installer",
+   "desc": "Uyumlu LG monitör yardımcılarını yükler. Bir LG monitör bağlıyken Windows Update bunu yeniden yükleyebilir"
+  },
+  "AD2F1837.HPAIExperienceCenter": {
+   "name": "HP AI Experience Center",
+   "desc": "Bazı HP yapay zeka bilgisayarlarında önceden yüklü HP uygulaması"
+  },
+  "AD2F1837.HPConnectedMusic": {
+   "name": "HP Connected Music",
+   "desc": "Yerel müzik, iTunes kitaplıkları ve yayın hizmetleri için eski HP uygulaması"
+  },
+  "AD2F1837.HPConnectedPhotopoweredbySnapfish": {
+   "name": "HP Connected Photo",
+   "desc": "Fotoğraf eşitleme, Snapfish paylaşımı ve baskı siparişleri için eski HP uygulaması"
+  },
+  "AD2F1837.HPDesktopSupportUtilities": {
+   "name": "HP Desktop Support Utilities",
+   "desc": "HP bilgisayar modelini, seri numarasını ve BIOS bilgilerini gösterir"
+  },
+  "AD2F1837.HPEasyClean": {
+   "name": "HP Easy Clean",
+   "desc": "Temizlik sırasında giriş cihazlarını geçici olarak devre dışı bırakma aracı"
+  },
+  "AD2F1837.HPFileViewer": {
+   "name": "HP File Viewer",
+   "desc": "HP dosya görüntüleyici; desteklenen biçimler doğrulanmamıştır"
+  },
+  "AD2F1837.HPJumpStarts": {
+   "name": "HP JumpStarts",
+   "desc": "HP bilgisayar kurulumu, ürün kaydı ve uygulama önerileri"
+  },
+  "AD2F1837.HPPCHardwareDiagnosticsWindows": {
+   "name": "HP PC Hardware Diagnostics Windows",
+   "desc": "Bellek ve depolama gibi bilgisayar donanımlarındaki arızaları belirlemeye yönelik tanılama aracı"
+  },
+  "AD2F1837.HPPowerManager": {
+   "name": "HP Power Manager",
+   "desc": "Desteklenen HP dizüstü bilgisayarlarda pil sağlığı izleme ve şarj yönetimi aracı"
+  },
+  "AD2F1837.HPPrinterControl": {
+   "name": "HP Smart",
+   "desc": "Desteklenen HP yazıcılarda yazdırma, tarama ve yazıcı yönetimi uygulaması"
+  },
+  "AD2F1837.HPPrivacySettings": {
+   "name": "HP PC Privacy Settings",
+   "desc": "HP uygulamalarında gizlilik ve veri paylaşımı tercihlerini yönetme aracı"
+  },
+  "AD2F1837.HPQuickDrop": {
+   "name": "HP QuickDrop",
+   "desc": "Cihazlar arasında hızlı dosya aktarımı için HP yazılımı (artık desteklenmiyor)"
+  },
+  "AD2F1837.HPQuickTouch": {
+   "name": "HP QuickTouch",
+   "desc": "HP QuickTouch bileşeni; tam işlevi doğrulanmamıştır"
+  },
+  "AD2F1837.HPRegistration": {
+   "name": "HP Registration",
+   "desc": "Ürün kaydı için HP yazılımı"
+  },
+  "AD2F1837.HPSupportAssistant": {
+   "name": "HP Support Assistant",
+   "desc": "Destek, güncelleştirme ve sorun giderme için HP yazılımı"
+  },
+  "AD2F1837.HPSureShieldAI": {
+   "name": "HP Sure Shield AI",
+   "desc": "HP yardımcı programı; tam işlevi doğrulanmamıştır"
+  },
+  "AD2F1837.HPSystemInformation": {
+   "name": "HP System Information",
+   "desc": "HP bilgisayar modelini, seri numarasını ve BIOS bilgilerini gösterir"
+  },
+  "AD2F1837.HPWelcome": {
+   "name": "HP Welcome",
+   "desc": "HP karşılama ve destek uygulaması"
+  },
+  "AD2F1837.HPWorkWell": {
+   "name": "HP WorkWell",
+   "desc": "Mola anımsatıcıları, germe egzersizleri ve daha sağlıklı bilgisayar kullanımı için ipuçları (artık desteklenmiyor)"
+  },
+  "AD2F1837.myHP": {
+   "name": "HP",
+   "desc": "Desteklenen cihazlarda HP cihaz ayarları, destek ve yazıcı özellikleri"
+  },
+  "E046963F.LenovoCompanion": {
+   "name": "Lenovo Vantage",
+   "desc": "Cihaz ayarları, güncelleştirmeler ve destek için Lenovo merkezi uygulaması"
+  },
+  "LenovoCompanyLimited.LenovoVantageService": {
+   "name": "Lenovo Vantage Service",
+   "desc": "Lenovo Vantage için arka plan hizmeti"
+  },
+  "DellInc.DellSupportAssistforPCs": {
+   "name": "Dell SupportAssist",
+   "desc": "Dell destek, tanılama ve güncelleştirme aracı"
+  },
+  "DellInc.DellDigitalDelivery": {
+   "name": "Dell Digital Delivery",
+   "desc": "Satın alınan yazılımları indirme ve yükleme aracı (artık desteklenmiyor)"
+  },
+  "DellInc.DellMobileConnect": {
+   "name": "Dell Mobile Connect",
+   "desc": "Android telefonları ve iPhone cihazlarını Dell bilgisayara bağlama uygulaması (artık desteklenmiyor)"
+  }
+ }
+}

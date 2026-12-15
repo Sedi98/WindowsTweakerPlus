@@ -1,0 +1,71 @@
+name: Bug report
+description: Something does not work, or a tweak or removal did the wrong thing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please fill in the details below; they make the problem much easier to reproduce.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Tweak or app involved
+      description: The name shown in the app, or its id from `tweaks.json` / `apps.json`.
+    validations:
+      required: false
+  - type: input
+    id: windows
+    attributes:
+      label: Windows edition and build
+      description: Run `winver` to see it. For example "Windows 11 Pro 24H2 (26100.xxxx)".
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version or commit
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target of the tweak
+      options:
+        - Current user
+        - Another local user profile
+        - Default profile
+        - Not applicable
+    validations:
+      required: true
+  - type: dropdown
+    id: elevated
+    attributes:
+      label: Was the app running as administrator?
+      description: It is unless you started it with `--no-elevate`.
+      options:
+        - "Yes"
+        - "No (--no-elevate)"
+    validations:
+      required: true
+  - type: dropdown
+    id: restore
+    attributes:
+      label: Do you have a restore point from before the change?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error text or screenshots
+      description: Paste the error shown in the review dialog, if any.

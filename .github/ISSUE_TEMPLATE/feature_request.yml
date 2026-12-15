@@ -1,0 +1,36 @@
+name: Feature or new tweak request
+description: Suggest a new tweak, a removable app, or an app feature.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - New tweak
+        - New removable app (debloat)
+        - Change to an existing tweak or app
+        - App feature
+        - Translation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Describe it
+      description: What should it do, and why is it useful?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Technical details (for a tweak)
+      description: |
+        Registry keys and values, the minimum Windows build, and how to undo it.
+        A link to Microsoft documentation or another reliable source helps a lot.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to implement this myself (see CONTRIBUTING.md).

@@ -1,0 +1,13 @@
+Windows Registry Editor Version 5.00
+
+; Allow automatic download of applications associated with metadata
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Device Metadata]
+"PreventDeviceMetadataFromNetwork"=-
+
+; Allow device co-installers (vendor setup apps) to run during driver installation
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Installer]
+"DisableCoInstallers"=-
+
+; Allow PC manufacturer software to be installed automatically by the firmware (WPBT)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager]
+"DisableWpbtExecution"=-

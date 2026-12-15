@@ -1,0 +1,4 @@
+# .reg files are applied by the app exactly as stored; keep line endings stable.
+*.reg text eol=crlf
+*.json text eol=lf
+*.rs text eol=lf

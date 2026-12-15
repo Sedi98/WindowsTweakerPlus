@@ -1,0 +1,12 @@
+Windows Registry Editor Version 5.00
+
+; Enable Bing in search
+[HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer]
+"DisableSearchBoxSuggestions"=dword:00000000
+
+; Enable Cortana in search
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search]
+"AllowCortana"=-
+"CortanaConsent"=-
+
+

@@ -1,0 +1,1624 @@
+[
+ {
+  "ids": [
+   "Clipchamp.Clipchamp"
+  ],
+  "name": "Microsoft Clipchamp",
+  "desc": "Create and edit videos with trimming, captions, and audio",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.3DBuilder"
+  ],
+  "name": "3D Builder",
+  "desc": "Basic 3D modeling software (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.549981C3F5F10"
+  ],
+  "name": "Cortana",
+  "desc": "Microsoft Cortana voice assistant (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingFinance"
+  ],
+  "name": "Money",
+  "desc": "Finance news and tracking app from Microsoft",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingFoodAndDrink"
+  ],
+  "name": "MSN Food & Drink",
+  "desc": "Recipes and food news (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingHealthAndFitness"
+  ],
+  "name": "MSN Health & Fitness",
+  "desc": "Health and fitness tracking/news (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingNews"
+  ],
+  "name": "News",
+  "desc": "Personalized news feeds and breaking-news alerts",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingSports"
+  ],
+  "name": "MSN Sports",
+  "desc": "Sports news and scores (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingTranslator"
+  ],
+  "name": "Microsoft Translator",
+  "desc": "Translation app from Microsoft (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingTravel"
+  ],
+  "name": "MSN Travel",
+  "desc": "Travel planning and news (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingWeather"
+  ],
+  "name": "Weather",
+  "desc": "Weather forecast app from Microsoft",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "XP9CXNGPPJ97XX"
+  ],
+  "name": "Microsoft Copilot",
+  "desc": "AI assistant for answering questions, drafting text, and generating images",
+  "rec": "safe",
+  "default": true,
+  "method": "WinGet"
+ },
+ {
+  "ids": [
+   "Microsoft.Windows.AIHub"
+  ],
+  "name": "Copilot+ AI Hub",
+  "desc": "Explore AI features and apps for Copilot+ PCs",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.PCManager",
+   "Microsoft.MicrosoftPCManager"
+  ],
+  "name": "PC Manager",
+  "desc": "Microsoft PC Manager system cleanup and optimization tool (often preinstalled)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Getstarted"
+  ],
+  "name": "Tips",
+  "desc": "Tips and guides for using Windows features (deprecated)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Messaging"
+  ],
+  "name": "Operator messages",
+  "desc": "Receive data-plan and billing SMS on cellular-capable PCs; cannot send messages",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Microsoft3DViewer"
+  ],
+  "name": "3D Viewer",
+  "desc": "Viewer for 3D models (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.MicrosoftJournal"
+  ],
+  "name": "Journal",
+  "desc": "Take handwritten notes and draw sketches with a digital pen",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.MicrosoftOfficeHub"
+  ],
+  "name": "Microsoft 365 Copilot",
+  "desc": "AI chat, content creation, file search, and access to Microsoft 365 apps",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.MicrosoftPowerBIForWindows"
+  ],
+  "name": "Power BI",
+  "desc": "Business analytics service client (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.MicrosoftSolitaireCollection"
+  ],
+  "name": "Solitaire & Casual Games",
+  "desc": "Collection of solitaire card games",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.MicrosoftStickyNotes"
+  ],
+  "name": "Sticky Notes",
+  "desc": "Create desktop notes and sync them across devices",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.MixedReality.Portal"
+  ],
+  "name": "Mixed Reality Portal",
+  "desc": "Portal for Windows Mixed Reality headsets (deprecated)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.NetworkSpeedTest"
+  ],
+  "name": "Network Speed Test",
+  "desc": "Measure download and upload speeds and network latency",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Office.OneNote"
+  ],
+  "name": "OneNote for Windows 10",
+  "desc": "Digital note-taking app (Universal Windows Platform version; discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Office.Sway"
+  ],
+  "name": "Sway",
+  "desc": "Create and share interactive presentations, reports, and stories",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.OneConnect"
+  ],
+  "name": "Mobile Plans",
+  "desc": "Choose a mobile data plan for a compatible PC with a supported SIM",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Print3D"
+  ],
+  "name": "Print 3D",
+  "desc": "Prepare 3D models for printing (deprecated)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.PowerAutomateDesktop"
+  ],
+  "name": "Power Automate",
+  "desc": "Automate repetitive PC tasks with desktop workflows",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.SkypeApp"
+  ],
+  "name": "Skype",
+  "desc": "Skype communication app, Universal Windows Platform version (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Todos"
+  ],
+  "name": "Microsoft To Do",
+  "desc": "To-do list and task management app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Windows.DevHome"
+  ],
+  "name": "Dev Home",
+  "desc": "Developer dashboard and tool configuration utility (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsAlarms"
+  ],
+  "name": "Clock",
+  "desc": "App for alarms, timers, stopwatch, and focus sessions",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsFeedbackHub"
+  ],
+  "name": "Feedback Hub",
+  "desc": "App for providing feedback to Microsoft on Windows",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsMaps"
+  ],
+  "name": "Maps",
+  "desc": "Maps and navigation app (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsSoundRecorder"
+  ],
+  "name": "Sound Recorder",
+  "desc": "Record and play audio from a microphone",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.XboxApp"
+  ],
+  "name": "Xbox Console Companion",
+  "desc": "Old Xbox Console Companion App (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.ZuneVideo"
+  ],
+  "name": "Movies & TV",
+  "desc": "App for playing purchased video content (new rentals and purchases have been discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MicrosoftCorporationII.MicrosoftFamily"
+  ],
+  "name": "Family",
+  "desc": "App for managing family screen time, content filters, and activity reports",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MicrosoftCorporationII.QuickAssist"
+  ],
+  "name": "Quick Assist",
+  "desc": "Screen sharing and remote control for PC troubleshooting",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MicrosoftTeams"
+  ],
+  "name": "Microsoft Teams (Old)",
+  "desc": "Legacy Teams client for personal chats and calls",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MSTeams"
+  ],
+  "name": "Microsoft Teams (New)",
+  "desc": "Chat, calls, and meetings for work, school, and personal accounts",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "ACGMediaPlayer"
+  ],
+  "name": "ACG Player",
+  "desc": "Play local audio and video with subtitles and DLNA streaming",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "ActiproSoftwareLLC"
+  ],
+  "name": "Actipro apps (Code Writer)",
+  "desc": "Actipro apps, including the Code Writer text and code editor",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AdobeSystemsIncorporated.AdobePhotoshopExpress"
+  ],
+  "name": "Adobe Express Photos",
+  "desc": "Edit photos, remove objects and backgrounds, and annotate screenshots",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Amazon.com.Amazon"
+  ],
+  "name": "Amazon",
+  "desc": "Amazon shopping app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AmazonVideo.PrimeVideo"
+  ],
+  "name": "Prime Video",
+  "desc": "Amazon Prime Video streaming service app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Asphalt8Airborne"
+  ],
+  "name": "Asphalt 8: Airborne",
+  "desc": "Arcade racing with cars, motorcycles, and multiplayer races",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AutodeskSketchBook"
+  ],
+  "name": "Autodesk SketchBook",
+  "desc": "Legacy Autodesk drawing and sketching app (discontinued)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "CaesarsSlotsFreeCasino"
+  ],
+  "name": "Caesars Casino - Casino Slots Game",
+  "desc": "Casino slot machine game",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "COOKINGFEVER"
+  ],
+  "name": "Cooking Fever",
+  "desc": "Cooking and restaurant time-management game",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "CyberLinkMediaSuiteEssentials"
+  ],
+  "name": "CyberLink Media Suite",
+  "desc": "Multimedia software suite (often preinstalled by OEMs)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "DisneyMagicKingdoms"
+  ],
+  "name": "Disney Magic Kingdoms",
+  "desc": "Disney theme park building game",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Disney.37853FC22B2CE"
+  ],
+  "name": "Disney+",
+  "desc": "Disney+ streaming service app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "DrawboardPDF"
+  ],
+  "name": "Drawboard PDF",
+  "desc": "View, edit, and annotate PDF documents with a pen, touch, or mouse",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Duolingo-LearnLanguagesforFree"
+  ],
+  "name": "Duolingo",
+  "desc": "Language learning app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "FACEBOOK.FACEBOOK"
+  ],
+  "name": "Facebook",
+  "desc": "Facebook social media app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "FarmVille2CountryEscape"
+  ],
+  "name": "FarmVille 2: Country Escape",
+  "desc": "Farming simulation game",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Flipboard"
+  ],
+  "name": "Flipboard",
+  "desc": "News and social network aggregator styled as a magazine",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "HiddenCity"
+  ],
+  "name": "Hidden City: Hidden Object Adventure",
+  "desc": "Hidden object puzzle adventure game",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "HULULLC.HULUPLUS"
+  ],
+  "name": "Hulu",
+  "desc": "Hulu streaming service app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "iHeartRadio"
+  ],
+  "name": "iHeart: Radio, Music, Podcasts",
+  "desc": "Stream live radio, music, and podcasts",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Facebook.Instagram"
+  ],
+  "name": "Instagram",
+  "desc": "Instagram social media app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "king.com.BubbleWitch3Saga"
+  ],
+  "name": "Bubble Witch 3 Saga",
+  "desc": "Bubble-shooting puzzle game with magical challenges",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "king.com.CandyCrushSaga"
+  ],
+  "name": "Candy Crush Saga",
+  "desc": "Match-three candy puzzle game",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "king.com.CandyCrushSodaSaga"
+  ],
+  "name": "Candy Crush Soda Saga",
+  "desc": "Match-three candy puzzles with soda-themed levels and game modes",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "LinkedInforWindows"
+  ],
+  "name": "LinkedIn",
+  "desc": "LinkedIn professional networking app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MarchofEmpires"
+  ],
+  "name": "March of Empires",
+  "desc": "Strategy game",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "4DF9E0F8.Netflix"
+  ],
+  "name": "Netflix",
+  "desc": "Netflix streaming service app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "NYTCrossword"
+  ],
+  "name": "NYT Crossword",
+  "desc": "New York Times crossword puzzle app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "OneCalendar"
+  ],
+  "name": "One Calendar",
+  "desc": "View and manage calendars from multiple accounts in one place",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "PandoraMediaInc"
+  ],
+  "name": "Pandora",
+  "desc": "Pandora music streaming app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "PhototasticCollage"
+  ],
+  "name": "Phototastic Collage",
+  "desc": "Photo collage creation app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "PicsArt-PhotoStudio"
+  ],
+  "name": "Picsart - Photo Studio",
+  "desc": "Photo editing and creative app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "PolarrPhotoEditorAcademicEdition"
+  ],
+  "name": "Polarr Pro Photo Editor",
+  "desc": "Edit photos with filters, color adjustments, and selective masks",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "flaregamesGmbH.RoyalRevolt"
+  ],
+  "name": "Royal Revolt! / Royal Revolt 2",
+  "desc": "Lead troops and cast spells to conquer castles in action strategy battles",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Sidia.LiveWallpaper"
+  ],
+  "name": "Samsung Live Wallpaper",
+  "desc": "Static and animated wallpapers for Samsung Galaxy Books",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SlingTV"
+  ],
+  "name": "Sling TV",
+  "desc": "Live TV streaming service app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SpotifyAB.SpotifyMusic"
+  ],
+  "name": "Spotify",
+  "desc": "Stream music and podcasts and manage playlists",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "BytedancePte.Ltd.TikTok"
+  ],
+  "name": "TikTok",
+  "desc": "TikTok short-form video app",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "TuneInRadio"
+  ],
+  "name": "TuneIn Radio",
+  "desc": "Stream live radio, sports, news, and podcasts",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "WinZipUniversal"
+  ],
+  "name": "WinZip Universal",
+  "desc": "File compression and extraction utility (Universal Windows Platform version)",
+  "rec": "safe",
+  "default": true,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.BingSearch"
+  ],
+  "name": "Microsoft Bing",
+  "desc": "This app integrates Web Search from Microsoft Bing into Windows Search",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Edge",
+   "XPFFTQ037JWMHS"
+  ],
+  "name": "Microsoft Edge",
+  "desc": "Windows' default browser. WARNING: Removing this app also removes the only browser from Windows Sandbox and could affect other apps",
+  "rec": "unsafe",
+  "default": false,
+  "method": "WinGet"
+ },
+ {
+  "ids": [
+   "Microsoft.GamingApp"
+  ],
+  "name": "XBOX",
+  "desc": "Xbox gaming app for Windows, required to install some PC games",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.GetHelp"
+  ],
+  "name": "Get Help",
+  "desc": "Required for some Windows 11 Troubleshooters and support interactions",
+  "rec": "unsafe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.M365Companions"
+  ],
+  "name": "Microsoft 365 Companions",
+  "desc": "Taskbar companions for Microsoft 365 calendars, people, and files (retiring)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.MSPaint"
+  ],
+  "name": "Paint 3D",
+  "desc": "3D drawing app (discontinued)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.OneDrive"
+  ],
+  "name": "OneDrive",
+  "desc": "Sync and back up files with OneDrive cloud storage",
+  "rec": "optional",
+  "default": false,
+  "method": "WinGet"
+ },
+ {
+  "ids": [
+   "Microsoft.OutlookForWindows"
+  ],
+  "name": "Outlook",
+  "desc": "Email and calendar app for Microsoft and other supported accounts",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Paint"
+  ],
+  "name": "Paint",
+  "desc": "Draw, crop, resize, and edit images",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.People"
+  ],
+  "name": "People",
+  "desc": "Stores and organizes contacts for Mail and Calendar (discontinued)",
+  "rec": "safe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MicrosoftCorporationII.Windows365"
+  ],
+  "name": "Windows App",
+  "desc": "Remote desktop and cloud PC client (replaces the Remote Desktop app)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.RemoteDesktop"
+  ],
+  "name": "Remote Desktop",
+  "desc": "Remote Desktop client app (Microsoft Store version; discontinued)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.ScreenSketch"
+  ],
+  "name": "Snipping Tool",
+  "desc": "Capture, annotate, save, and share screenshots",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.StartExperiencesApp"
+  ],
+  "name": "Start Experiences App",
+  "desc": "This app powers Windows Widgets (My Feed)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.SurfaceHub"
+  ],
+  "name": "Surface",
+  "desc": "Surface device settings and support, including smart charging controls on supported models",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Whiteboard"
+  ],
+  "name": "Microsoft Whiteboard",
+  "desc": "Digital collaborative whiteboard app",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Windows.Photos"
+  ],
+  "name": "Photos",
+  "desc": "View and organize photos and videos, and edit pictures",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsCalculator"
+  ],
+  "name": "Calculator",
+  "desc": "Basic, scientific, and graphing calculations, plus unit conversions",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsCamera"
+  ],
+  "name": "Camera",
+  "desc": "Take photos and record videos with a built-in or connected camera",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.windowscommunicationsapps"
+  ],
+  "name": "Mail and Calendar",
+  "desc": "Mail and Calendar app suite (discontinued)",
+  "rec": "safe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsNotepad"
+  ],
+  "name": "Notepad",
+  "desc": "Create and edit plain-text files, notes, and scripts",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsStore"
+  ],
+  "name": "Microsoft Store",
+  "desc": "Install and update Windows apps and games. Warning: Removing the Store can make app installation and recovery more difficult",
+  "rec": "unsafe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WindowsTerminal"
+  ],
+  "name": "Terminal",
+  "desc": "Default terminal app in Windows 11 (Command Prompt, PowerShell, WSL)",
+  "rec": "unsafe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.Xbox.TCUI"
+  ],
+  "name": "Xbox Live (TCUI)",
+  "desc": "Provides Xbox profile cards, invitations, and other in-game Xbox interfaces",
+  "rec": "unsafe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.XboxGameOverlay"
+  ],
+  "name": "Xbox Game Overlay",
+  "desc": "Game overlay that's part of Xbox Game Bar. This app is required for certain games. Warning: Uninstalling this app may reduce game performance on PCs with certain modern processors.",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.XboxGamingOverlay"
+  ],
+  "name": "Game Bar",
+  "desc": "This app provides an in-game overlay and integration with Xbox services. This app is required for certain games. Warning: Uninstalling this app may reduce game performance on PCs with certain modern processors.",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.XboxIdentityProvider"
+  ],
+  "name": "Xbox Identity Provider",
+  "desc": "Xbox sign-in framework, required for some games and Xbox services",
+  "rec": "unsafe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.XboxSpeechToTextOverlay"
+  ],
+  "name": "Game Speech Window",
+  "desc": "Speech-to-text and text-to-speech for chat in supported games. Warning: This Windows component can be difficult to reinstall after removal",
+  "rec": "unsafe",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.YourPhone"
+  ],
+  "name": "Phone Link",
+  "desc": "Connect an Android phone or iPhone to receive notifications, view messages, and make calls on your PC",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.ZuneMusic"
+  ],
+  "name": "Media Player",
+  "desc": "Play local audio and video files and organize your music library",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MicrosoftWindows.CrossDevice"
+  ],
+  "name": "Mobile devices",
+  "desc": "Mobile device integration with File Explorer and camera features",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "MicrosoftWindows.Client.WebExperience"
+  ],
+  "name": "Windows Widgets",
+  "desc": "Helps deliver and update certain features, like Widgets, through the Microsoft Store",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "Microsoft.WidgetsPlatformRuntime"
+  ],
+  "name": "Widgets Platform Runtime",
+  "desc": "Runtime required for Windows Widgets to function",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.OMENCommandCenter"
+  ],
+  "name": "HP OMEN Gaming Hub",
+  "desc": "HP gaming hub for performance monitoring and device settings",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AcerIncorporated.AcerCareCenterS"
+  ],
+  "name": "Acer Care Center",
+  "desc": "Acer device information, diagnostics, and maintenance tools",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "B9ECED6F.ASUSPCAssistant"
+  ],
+  "name": "MyASUS",
+  "desc": "ASUS device settings, diagnostics, and support, including battery and fan controls on supported models",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "B9ECED6F.Glidex"
+  ],
+  "name": "ASUS GlideX",
+  "desc": "ASUS app for screen sharing and file transfer between devices",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare"
+  ],
+  "name": "Samsung Quick Share",
+  "desc": "Samsung app for file sharing between nearby devices",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "9426MICRO-STARINTERNATION.MSICenter"
+  ],
+  "name": "MSI Center",
+  "desc": "MSI device settings and performance monitoring",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCO.LTD.PCGallery"
+  ],
+  "name": "Samsung Gallery",
+  "desc": "Samsung photo and video gallery",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCoLtd.SamsungFlux"
+  ],
+  "name": "Samsung Flow",
+  "desc": "Samsung phone-to-PC connectivity, file sharing, and notification syncing",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCoLtd.SamsungNotes"
+  ],
+  "name": "Samsung Notes",
+  "desc": "Notes, handwriting, and PDF annotation on supported Galaxy Books",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "B9ECED6F.ScreenPadMaster"
+  ],
+  "name": "ASUS ScreenXpert",
+  "desc": "ASUS window management and ScreenPad controls on supported models",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCO.LTD.SamsungStudio"
+  ],
+  "name": "Samsung Studio",
+  "desc": "Samsung video editing app",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording"
+  ],
+  "name": "Samsung Screen Recorder",
+  "desc": "Record the screen and webcam on supported Galaxy Books",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCO.LTD.Bixby"
+  ],
+  "name": "Samsung Bixby",
+  "desc": "Voice commands for apps, files, and settings on supported Galaxy Books",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome"
+  ],
+  "name": "Samsung Galaxy Book Experience",
+  "desc": "Samsung app launcher and feature guides for Galaxy Book",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows"
+  ],
+  "name": "Samsung SmartThings",
+  "desc": "Samsung app for connecting, monitoring, and controlling smart home devices",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCoLtd.MultiControl"
+  ],
+  "name": "Samsung Multi Control",
+  "desc": "Samsung keyboard and mouse sharing across compatible Galaxy devices",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCoLtd.SecondScreen"
+  ],
+  "name": "Samsung Second Screen",
+  "desc": "Samsung app for using a compatible Galaxy tablet as an additional PC display",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "SAMSUNGELECTRONICSCO.LTD.PENUP"
+  ],
+  "name": "Samsung PENUP",
+  "desc": "Samsung drawing and coloring app",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "9426MICRO-STARINTERNATION.BusinessCenter"
+  ],
+  "name": "MSI Center Pro",
+  "desc": "MSI device settings, diagnostics, and performance optimization",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AcerIncorporated.AcerRegistration"
+  ],
+  "name": "Acer Product Registration",
+  "desc": "Acer product registration app",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "E0469640.SmartAppearance"
+  ],
+  "name": "Lenovo Smart Appearance",
+  "desc": "Lenovo camera effects and video call enhancements",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "LGElectronics.LGMonitorApp"
+  ],
+  "name": "LG Monitor App Installer",
+  "desc": "Installs compatible LG monitor utilities. Windows Update may reinstall it when an LG monitor is connected",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPAIExperienceCenter"
+  ],
+  "name": "HP AI Experience Center",
+  "desc": "HP app preinstalled on select HP AI PCs",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPConnectedMusic"
+  ],
+  "name": "HP Connected Music",
+  "desc": "Legacy HP app for local music, iTunes libraries, and streaming services",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPConnectedPhotopoweredbySnapfish"
+  ],
+  "name": "HP Connected Photo",
+  "desc": "Legacy HP app for photo syncing, Snapfish sharing, and print orders",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPDesktopSupportUtilities"
+  ],
+  "name": "HP Desktop Support Utilities",
+  "desc": "Displays the HP PC model, serial number, and BIOS information",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPEasyClean"
+  ],
+  "name": "HP Easy Clean",
+  "desc": "Temporarily disables input devices for cleaning",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPFileViewer"
+  ],
+  "name": "HP File Viewer",
+  "desc": "HP file viewer; supported formats are unverified",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPJumpStarts"
+  ],
+  "name": "HP JumpStarts",
+  "desc": "HP PC setup, product registration, and app recommendations",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPPCHardwareDiagnosticsWindows"
+  ],
+  "name": "HP PC Hardware Diagnostics Windows",
+  "desc": "Tests PC hardware, such as memory and storage, to help diagnose faults",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPPowerManager"
+  ],
+  "name": "HP Power Manager",
+  "desc": "Monitor battery health and manage charging settings on supported HP laptops",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPPrinterControl"
+  ],
+  "name": "HP Smart",
+  "desc": "Print, scan, and manage supported HP printers",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPPrivacySettings"
+  ],
+  "name": "HP PC Privacy Settings",
+  "desc": "Manage privacy and data-sharing preferences for HP apps",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPQuickDrop"
+  ],
+  "name": "HP QuickDrop",
+  "desc": "HP OEM software for quick file transfer between devices (discontinued)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPQuickTouch"
+  ],
+  "name": "HP QuickTouch",
+  "desc": "HP QuickTouch component; exact functionality is unverified",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPRegistration"
+  ],
+  "name": "HP Registration",
+  "desc": "HP OEM software for product registration",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPSupportAssistant"
+  ],
+  "name": "HP Support Assistant",
+  "desc": "HP OEM software for support, updates, and troubleshooting",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPSureShieldAI"
+  ],
+  "name": "HP Sure Shield AI",
+  "desc": "HP utility; exact functionality is unverified",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPSystemInformation"
+  ],
+  "name": "HP System Information",
+  "desc": "Displays the HP PC model, serial number, and BIOS information",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPWelcome"
+  ],
+  "name": "HP Welcome",
+  "desc": "HP welcome and support app",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.HPWorkWell"
+  ],
+  "name": "HP WorkWell",
+  "desc": "Break reminders, stretching exercises, and tips for healthier PC use (discontinued)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "AD2F1837.myHP"
+  ],
+  "name": "HP",
+  "desc": "HP device settings, support, and printer features on supported devices",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "E046963F.LenovoCompanion"
+  ],
+  "name": "Lenovo Vantage",
+  "desc": "Lenovo OEM hub app for device settings, updates, and support",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "LenovoCompanyLimited.LenovoVantageService"
+  ],
+  "name": "Lenovo Vantage Service",
+  "desc": "Background service component for Lenovo Vantage",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "DellInc.DellSupportAssistforPCs"
+  ],
+  "name": "Dell SupportAssist",
+  "desc": "Dell OEM support, diagnostic, and update tool",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "DellInc.DellDigitalDelivery"
+  ],
+  "name": "Dell Digital Delivery",
+  "desc": "Dell OEM software for delivering pre-purchased software (discontinued)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ },
+ {
+  "ids": [
+   "DellInc.DellMobileConnect"
+  ],
+  "name": "Dell Mobile Connect",
+  "desc": "Connect Android phones and iPhones to a Dell PC (discontinued)",
+  "rec": "optional",
+  "default": false,
+  "method": "Appx"
+ }
+]

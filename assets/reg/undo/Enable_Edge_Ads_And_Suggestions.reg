@@ -1,0 +1,20 @@
+Windows Registry Editor Version 5.00
+
+; Enable Microsoft Edge recommendations, feedback popups, MSN news feed, sponsored links, shopping assistant, and more.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"NewTabPageContentEnabled"=-
+"NewTabPageHideDefaultTopSites"=-
+"EdgeShoppingAssistantEnabled"=-
+"TabServicesEnabled"=-
+"AlternateErrorPagesEnabled"=-
+"UserFeedbackAllowed"=-
+"ShowRecommendationsEnabled"=-
+"WalletDonationEnabled"=-
+"HideFirstRunExperience"=-
+"ShowMicrosoftRewards"=-
+"DefaultBrowserSettingEnabled"=-
+"DefaultBrowserSettingsCampaignEnabled"=-
+"SpotlightExperiencesAndRecommendationsEnabled"=-
+"ShowAcrobatSubscriptionButton"=-
+
+

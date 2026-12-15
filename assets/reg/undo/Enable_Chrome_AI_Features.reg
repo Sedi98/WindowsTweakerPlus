@@ -1,0 +1,19 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome]
+"AIModeSettings"=-
+"AutofillPredictionSettings"=-
+"ChromeSuggestionsSettings"=-
+"CreateThemesSettings"=-
+"DevToolsGenAiSettings"=-
+"FindAndFillWithGeminiSettings"=-
+"GeminiSettings"=-
+"GeminiSparkSettings"=-
+"GenAILocalFoundationalModelSettings"=-
+"HelpMeWriteSettings"=-
+"HistorySearchSettings"=-
+"SearchContentSharingSettings"=-
+"SmartTabSharingSettings"=-
+"TabCompareSettings"=-
+"ThirdPartyAiChatSettings"=-
+"VoiceTypingSettings"=-
