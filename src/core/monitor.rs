@@ -18,9 +18,13 @@ $paths = @(
   '\Processor Information(_Total)\% Processor Performance',
   '\Energy Meter(RAPL_Package0_PKG)\Power',
   '\Energy Meter(RAPL_Package0_PP1)\Power',
-  '\GPU Engine(*engtype_3D)\Utilization Percentage')
+  '\GPU Engine(*engtype_3D)\Utilization Percentage',
+  '\PhysicalDisk(_Total)\Disk Bytes/sec',
+  '\PhysicalDisk(_Total)\% Idle Time',
+  '\Network Interface(*)\Bytes Received/sec',
+  '\Network Interface(*)\Bytes Sent/sec')
 while ($true) {
-  $o = [ordered]@{}; $freqs = @(); $gpu = 0.0; $seenGpu = $false
+  $o = [ordered]@{}; $freqs = @(); $gpu = 0.0; $seenGpu = $false; $rx = 0.0; $tx = 0.0; $seenNet = $false
   foreach ($s in (Get-Counter -Counter $paths).CounterSamples) {
     $p = $s.Path
     if ($p -like '*% processor utility') { $o.load = $s.CookedValue }
@@ -29,11 +33,18 @@ while ($true) {
     elseif ($p -like '*\actual frequency') { if ($p -notlike '*(_total)*') { $freqs += $s.CookedValue } }
     elseif ($p -like '*rapl_package0_pkg)*') { $o.pkg = $s.CookedValue }
     elseif ($p -like '*rapl_package0_pp1)*') { $o.gt = $s.CookedValue }
+    elseif ($p -like '*physicaldisk*disk bytes/sec') { $o.disk = $s.CookedValue }
+    elseif ($p -like '*physicaldisk*% idle time') { $o.idle = $s.CookedValue }
+    elseif ($p -like '*network interface*' -and $p -notmatch 'loopback|isatap|teredo|pseudo') {
+      $seenNet = $true
+      if ($p -like '*bytes received/sec') { $rx += $s.CookedValue } else { $tx += $s.CookedValue }
+    }
     elseif ($p -like '*gpu engine*') { $gpu += $s.CookedValue; $seenGpu = $true }
   }
   if ($freqs.Count -gt 0) { $o.mhz = ($freqs | Measure-Object -Average).Average }
   elseif ($o.pf -and $o.perf) { $o.mhz = $o.pf * $o.perf / 100 }
   if ($seenGpu) { $o.gpu = $gpu }
+  if ($seenNet) { $o.rx = $rx; $o.tx = $tx }
   [Console]::Out.WriteLine(($o | ConvertTo-Json -Compress))
   [Console]::Out.Flush()
 }
@@ -46,6 +57,10 @@ struct Raw {
     pkg: Option<f64>,
     gt: Option<f64>,
     gpu: Option<f64>,
+    disk: Option<f64>,
+    idle: Option<f64>,
+    rx: Option<f64>,
+    tx: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -55,6 +70,11 @@ pub struct Latest {
     pub cpu_watts: Option<f32>,
     pub gpu_load: Option<f32>,
     pub gpu_watts: Option<f32>,
+    /// Disk throughput and busy time, network receive / send, in bytes per second.
+    pub disk_bps: Option<f32>,
+    pub disk_active: Option<f32>,
+    pub net_rx: Option<f32>,
+    pub net_tx: Option<f32>,
     /// Increments with every sample so the UI can tell a fresh reading from a stale one.
     pub seq: u64,
 }
@@ -109,6 +129,10 @@ impl Sampler {
                     l.cpu_watts = raw.pkg.map(|v| (v / 1000.0) as f32);
                     l.gpu_watts = raw.gt.map(|v| (v / 1000.0) as f32);
                     l.gpu_load = raw.gpu.map(|v| v.clamp(0.0, 100.0) as f32);
+                    l.disk_bps = raw.disk.map(|v| v.max(0.0) as f32);
+                    l.disk_active = raw.idle.map(|v| (100.0 - v).clamp(0.0, 100.0) as f32);
+                    l.net_rx = raw.rx.map(|v| v.max(0.0) as f32);
+                    l.net_tx = raw.tx.map(|v| v.max(0.0) as f32);
                     l.seq += 1;
                 }
             });

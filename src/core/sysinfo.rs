@@ -11,6 +11,8 @@ pub struct Row {
 
 #[derive(Debug, Clone, Default)]
 pub struct Section {
+    /// Stable id (`system`, `processor`, ...) the UI maps to an icon and accent.
+    pub kind: &'static str,
     pub title: &'static str,
     pub rows: Vec<Row>,
 }
@@ -209,26 +211,32 @@ pub fn collect() -> Snapshot {
             .unwrap_or_default(),
         sections: vec![
             Section {
+                kind: "system",
                 title: t("sec.system"),
                 rows: system,
             },
             Section {
+                kind: "processor",
                 title: t("sec.processor"),
                 rows: processor,
             },
             Section {
+                kind: "memory",
                 title: t("sec.memory"),
                 rows: memory,
             },
             Section {
+                kind: "graphics",
                 title: t("sec.graphics"),
                 rows: graphics,
             },
             Section {
+                kind: "mainboard",
                 title: t("sec.mainboard"),
                 rows: mainboard,
             },
             Section {
+                kind: "storage",
                 title: t("sec.storage"),
                 rows: storage,
             },
