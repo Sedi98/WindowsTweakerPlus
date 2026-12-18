@@ -1,16 +1,18 @@
-use super::widgets::{card, page_header};
+use super::widgets::page_header;
 use crate::core::monitor::{Latest, Sampler};
 use crate::core::sysinfo::{self, Snapshot};
 use crate::i18n::{t, tf};
 use gpui_kit::component::button::Button;
 use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::spinner::Spinner;
-use gpui_kit::component::{h_flex, v_flex, ActiveTheme as _, IconName};
+use gpui_kit::component::{h_flex, v_flex, ActiveTheme as _, Icon, IconName};
 use gpui_kit::*;
 use std::collections::VecDeque;
 use std::time::Duration;
 
 const HISTORY: usize = 60;
+/// Marker unit for byte rates, formatted by `Metric::fmt` instead of translated.
+const UNIT_BPS: &str = "bps";
 
 /// One live tile: current value, range seen this session and a sparkline of recent samples.
 struct Metric {
@@ -46,22 +48,43 @@ impl Metric {
         self.range = Some(self.range.map_or((v, v), |(lo, hi)| (lo.min(v), hi.max(v))));
     }
 
+    /// Number and unit for a value; byte rates scale themselves to B/KB/MB/GB per second.
+    fn fmt(&self, v: f32) -> (String, String) {
+        if self.unit == UNIT_BPS {
+            let (mut v, mut i) = (v, 0);
+            while v >= 1000.0 && i < 3 {
+                v /= 1024.0;
+                i += 1;
+            }
+            let d = if v < 10.0 && i > 0 { 1 } else { 0 };
+            return (
+                format!("{v:.d$}"),
+                ["B/s", "KB/s", "MB/s", "GB/s"][i].into(),
+            );
+        }
+        (format!("{v:.*}", self.decimals), t(self.unit).to_string())
+    }
+
     fn value_text(&self) -> String {
         self.current.map_or(t("metric.na").into(), |v| {
-            format!("{v:.*} {}", self.decimals, t(self.unit))
-                .trim()
-                .to_string()
+            let (n, u) = self.fmt(v);
+            format!("{n} {u}").trim().to_string()
         })
+    }
+
+    /// Number and unit separately, so the tile can size them differently.
+    fn parts(&self) -> (String, String) {
+        match self.current {
+            Some(v) => self.fmt(v),
+            None => (t("metric.na").to_string(), String::new()),
+        }
     }
 
     fn range_text(&self) -> String {
         match self.range {
             Some((lo, hi)) => tf(
                 "metric.range",
-                &[
-                    ("lo", &format!("{lo:.*}", self.decimals)),
-                    ("hi", &format!("{hi:.*}", self.decimals)),
-                ],
+                &[("lo", &self.fmt(lo).0), ("hi", &self.fmt(hi).0)],
             ),
             None => t("metric.unavailable").into(),
         }
@@ -77,7 +100,7 @@ pub struct SystemPage {
     live_ready: bool,
     /// False until the first tick has read memory usage.
     ram_ready: bool,
-    /// CPU load, CPU clock, CPU power, RAM, GPU load, GPU power.
+    /// CPU load / clock / power, RAM, GPU load / power, disk rate / busy, network total / rx / tx.
     metrics: Vec<Metric>,
     memory: Option<::sysinfo::System>,
 }
@@ -98,6 +121,11 @@ impl SystemPage {
                 Metric::new("metric.ram", "unit.percent", 1),
                 Metric::new("metric.gpu_load", "unit.percent", 1),
                 Metric::new("metric.gpu_power", "unit.w", 1),
+                Metric::new("metric.disk", UNIT_BPS, 0),
+                Metric::new("metric.disk_active", "unit.percent", 0),
+                Metric::new("metric.network", UNIT_BPS, 0),
+                Metric::new("metric.net_rx", UNIT_BPS, 0),
+                Metric::new("metric.net_tx", UNIT_BPS, 0),
             ],
             memory: ::sysinfo::System::new().ok(),
         };
@@ -123,8 +151,13 @@ impl SystemPage {
             cpu_watts,
             gpu_load,
             gpu_watts,
+            disk_bps,
+            disk_active,
+            net_rx,
+            net_tx,
             seq,
         } = self.sampler.latest();
+        let net_total = net_rx.zip(net_tx).map(|(r, t)| r + t);
         let ram = self.memory.as_mut().and_then(|mem| {
             mem.refresh_memory();
             (mem.total_memory() > 0)
@@ -142,6 +175,11 @@ impl SystemPage {
                 (2, cpu_watts),
                 (4, gpu_load),
                 (5, gpu_watts),
+                (6, disk_bps),
+                (7, disk_active),
+                (9, net_rx),
+                (10, net_tx),
+                (8, net_total),
             ] {
                 if !warm_up {
                     self.metrics[i].push(v);
@@ -205,7 +243,7 @@ fn sparkline(samples: Vec<f32>, color: Hsla) -> impl IntoElement {
             fill.line_to(bounds.origin + gpui_kit::point(px(w), px(h)));
             fill.close();
             if let Ok(path) = fill.build() {
-                window.paint_path(path, color.opacity(0.14));
+                window.paint_path(path, color.opacity(0.10));
             }
 
             let mut line = PathBuilder::stroke(px(1.5));
@@ -222,88 +260,142 @@ fn sparkline(samples: Vec<f32>, color: Hsla) -> impl IntoElement {
         },
     )
     .w_full()
-    .h(px(34.))
+    .h(px(70.))
 }
 
 impl Render for SystemPage {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
-        // One hue per family (CPU / memory / GPU), taken from the theme palette.
-        let colors = [
-            theme.blue,
-            theme.blue,
-            theme.blue,
-            theme.magenta,
-            theme.cyan,
-            theme.cyan,
-        ];
-
         let (ready, ram_ready) = (self.live_ready, self.ram_ready);
-        let tiles = self.metrics.iter().zip(colors).map(|(m, color)| {
-            // Counter-backed tiles wait for the first real sample; RAM for the first tick.
-            let waiting = if m.title == "metric.ram" {
-                !ram_ready
-            } else {
-                !ready
-            };
-            let (value, range) = if waiting {
-                (
-                    h_flex()
-                        .h(px(36.))
-                        .items_center()
-                        .text_color(color)
-                        .child(Spinner::new())
-                        .into_any_element(),
-                    div()
-                        .text_xs()
-                        .text_color(theme.muted_foreground)
-                        .child(t("system.reading"))
-                        .into_any_element(),
-                )
-            } else {
-                (
-                    div()
-                        .text_3xl()
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .child(m.value_text())
-                        .into_any_element(),
-                    div()
-                        .text_xs()
-                        .text_color(theme.muted_foreground)
-                        .child(m.range_text())
-                        .into_any_element(),
-                )
-            };
-            v_flex()
-                .id(m.title)
-                .w(px(236.))
-                .gap_1()
-                .p_4()
-                .rounded(theme.radius_lg)
-                .border_1()
-                .border_color(color.opacity(0.28))
-                .bg(theme.background.blend(color.opacity(0.07)))
-                .child(
-                    h_flex()
-                        .gap_2()
-                        .items_center()
-                        .child(div().size_2().rounded_full().bg(color))
-                        .child(
-                            div()
-                                .text_sm()
-                                .text_color(theme.muted_foreground)
-                                .child(t(m.title)),
-                        ),
-                )
-                .child(value)
-                .child(range)
-                .child(
-                    div()
-                        .pt_2()
-                        .child(sparkline(m.samples.iter().copied().collect(), color)),
-                )
-        });
-        let live = h_flex().flex_wrap().items_start().gap_3().children(tiles);
+        // (main metric, secondary metrics, accent): CPU, memory, GPU.
+        let groups: [(usize, &[usize], Hsla); 5] = [
+            (0, &[1, 2], theme.cyan),
+            (3, &[], theme.magenta),
+            (6, &[7], theme.yellow),
+            (8, &[9, 10], theme.green),
+            (4, &[5], theme.red),
+        ];
+        let last = groups.len() - 1;
+        let tiles = groups
+            .into_iter()
+            .enumerate()
+            .map(|(n, (main, extra, color))| {
+                let m = &self.metrics[main];
+                let waiting = if m.title == "metric.ram" {
+                    !ram_ready
+                } else {
+                    !ready
+                };
+                let max = m
+                    .range
+                    .map(|(_, hi)| {
+                        let (n, u) = m.fmt(hi);
+                        format!("{n} {u}").trim().to_string()
+                    })
+                    .unwrap_or_default();
+                let (value, sub) = if waiting {
+                    (
+                        h_flex()
+                            .h(px(44.))
+                            .items_center()
+                            .text_color(color)
+                            .child(Spinner::new())
+                            .into_any_element(),
+                        t("system.reading").to_string(),
+                    )
+                } else {
+                    let (num, unit) = m.parts();
+                    let sub = if extra.is_empty() {
+                        m.range_text()
+                    } else {
+                        extra
+                            .iter()
+                            .map(|&i| self.metrics[i].value_text())
+                            .collect::<Vec<_>>()
+                            .join("   ")
+                    };
+                    (
+                        h_flex()
+                            .items_baseline()
+                            .gap_1()
+                            .child(
+                                div()
+                                    .text_size(px(38.))
+                                    .line_height(px(44.))
+                                    .font_weight(FontWeight::LIGHT)
+                                    .child(num),
+                            )
+                            .child(
+                                div()
+                                    .text_sm()
+                                    .text_color(theme.muted_foreground)
+                                    .child(unit),
+                            )
+                            .into_any_element(),
+                        sub,
+                    )
+                };
+                let mut tile = v_flex()
+                    .id(m.title)
+                    .relative()
+                    .overflow_hidden()
+                    .flex_1()
+                    .min_w(px(150.))
+                    .h(px(168.))
+                    .px_5()
+                    .pt_4()
+                    .gap_1()
+                    .child(
+                        h_flex()
+                            .justify_between()
+                            .items_center()
+                            .child(
+                                h_flex()
+                                    .gap_2()
+                                    .items_center()
+                                    .child(div().size_2().rounded_full().bg(color))
+                                    .child(
+                                        div()
+                                            .text_sm()
+                                            .text_color(theme.muted_foreground)
+                                            .child(t(m.title)),
+                                    ),
+                            )
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .text_color(theme.muted_foreground)
+                                    .child(max),
+                            ),
+                    )
+                    .child(div().pt_2().child(value))
+                    .child(
+                        div()
+                            .text_sm()
+                            .text_color(theme.muted_foreground)
+                            .child(sub),
+                    )
+                    .child(
+                        div()
+                            .absolute()
+                            .left_0()
+                            .right_0()
+                            .bottom_0()
+                            .child(sparkline(m.samples.iter().copied().collect(), color)),
+                    );
+                if n != last {
+                    tile = tile.border_r_1().border_color(theme.border);
+                }
+                tile
+            });
+        let live = h_flex()
+            .w_full()
+            .overflow_hidden()
+            .rounded(theme.radius_lg)
+            .border_1()
+            .border_color(theme.border)
+            .bg(theme.background.blend(theme.foreground.opacity(0.02)))
+            .children(tiles);
 
         let subtitle = self
             .snapshot
@@ -335,44 +427,93 @@ impl Render for SystemPage {
                 .child(t("system.reading"))
                 .into_any_element(),
             Some(snapshot) => {
-                let accents = [
-                    cx.theme().blue,
-                    cx.theme().magenta,
-                    cx.theme().cyan,
-                    cx.theme().green,
-                ];
-                let cards = snapshot
-                    .sections
-                    .iter()
-                    .filter(|s| !s.rows.is_empty())
-                    .enumerate()
-                    .map(|(n, section)| {
-                        let rows = section.rows.iter().enumerate().map(|(i, row)| {
+                let theme = cx.theme();
+                let items =
+                    snapshot
+                        .sections
+                        .iter()
+                        .filter(|s| !s.rows.is_empty())
+                        .map(|section| {
+                            let (icon, accent) = match section.kind {
+                                "processor" => (IconName::Cpu, theme.blue),
+                                "memory" => (IconName::MemoryStick, theme.magenta),
+                                "storage" => (IconName::HardDrive, theme.yellow),
+                                "graphics" => (IconName::LayoutDashboard, theme.red),
+                                "mainboard" => (IconName::Settings2, theme.green),
+                                _ => (IconName::Info, theme.cyan),
+                            };
+                            // Storage rows are mount points, so their label belongs to the text.
+                            let line = |row: &crate::core::sysinfo::Row| {
+                                let label = row.label.trim();
+                                if section.kind == "storage" {
+                                    format!("{label} {}", row.value)
+                                } else {
+                                    format!("{label}: {}", row.value)
+                                }
+                            };
+                            let first = &section.rows[0];
+                            let main = if section.kind == "storage" {
+                                line(first)
+                            } else {
+                                first.value.clone()
+                            };
+                            let detail = section
+                                .rows
+                                .iter()
+                                .skip(1)
+                                .map(line)
+                                .collect::<Vec<_>>()
+                                .join("  ·  ");
                             h_flex()
-                                .id(SharedString::from(format!("{}-{i}", section.title)))
-                                .gap_3()
+                                .id(section.title)
+                                .flex_1()
+                                .min_w(px(340.))
+                                .gap_4()
                                 .items_start()
                                 .child(
                                     div()
-                                        .w(px(130.))
+                                        .size_10()
                                         .flex_shrink_0()
-                                        .text_sm()
-                                        .text_color(cx.theme().muted_foreground)
-                                        .child(row.label.trim_start().to_string()),
+                                        .rounded(theme.radius_lg)
+                                        .bg(accent.opacity(0.16))
+                                        .text_color(accent)
+                                        .flex()
+                                        .items_center()
+                                        .justify_center()
+                                        .child(Icon::new(icon)),
                                 )
-                                .child(div().flex_1().min_w_0().text_sm().child(row.value.clone()))
+                                .child(
+                                    v_flex()
+                                        .flex_1()
+                                        .min_w_0()
+                                        .gap_0p5()
+                                        .child(
+                                            div()
+                                                .text_sm()
+                                                .text_color(theme.muted_foreground)
+                                                .child(section.title),
+                                        )
+                                        .child(
+                                            div()
+                                                .text_base()
+                                                .font_weight(FontWeight::MEDIUM)
+                                                .child(main),
+                                        )
+                                        .child(
+                                            div()
+                                                .text_sm()
+                                                .text_color(theme.muted_foreground)
+                                                .child(detail),
+                                        ),
+                                )
                         });
-                        card(section.title, accents[n % accents.len()], cx)
-                            .flex_1()
-                            .min_w(px(380.))
-                            .gap_2()
-                            .children(rows)
-                    });
                 h_flex()
                     .flex_wrap()
                     .items_start()
-                    .gap_4()
-                    .children(cards)
+                    .gap_x_8()
+                    .gap_y_6()
+                    .px_2()
+                    .children(items)
                     .into_any_element()
             }
         };
