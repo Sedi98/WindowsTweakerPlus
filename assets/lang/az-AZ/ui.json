@@ -132,5 +132,20 @@
  "debloat.confirm_title.one": "{count} tətbiq silinsin?",
  "debloat.confirm_title.other": "{count} tətbiq silinsin?",
  "debloat.removed.one": "{total} tətbiq silindi",
- "debloat.removed.other": "{total} tətbiq silindi"
+ "debloat.removed.other": "{total} tətbiq silindi",
+ "nav.network": "Şəbəkə",
+ "network.title": "Şəbəkə",
+ "network.subtitle": "Gecikməni, TCP/IP, DNS və adapter parametrlərini tənzimləyin. Hazır profil və ya ayrı-ayrı tənzimləmələr seçin, sonra tətbiq edin. Bu parametrlər bütün kompüterə aiddir.",
+ "network.presets": "Hazır profillər",
+ "network.tools": "Bərpa alətləri",
+ "network.tool.flush_dns": "DNS keşini təmizlə",
+ "network.tool.renew_ip": "IP ünvanını yenilə",
+ "network.tool.reset_winsock": "Winsock-u sıfırla",
+ "network.tool.reset_tcpip": "TCP/IP-ni sıfırla",
+ "network.tool_done": "{tool}: tamamlandı.",
+ "network.tool_done_restart": "{tool}: tamamlandı. Bitirmək üçün Windows-u yenidən başladın.",
+ "network.tool_failed": "{tool} alınmadı: {error}",
+ "network.confirm_title": "{tool}?",
+ "network.confirm_reset": "Bu, şəbəkə yığınının bir hissəsini defolt vəziyyətə qaytarır və yenidən başlatma tələb edir. Şəbəkə yığınına qoşulan VPN, firewall və digər proqramları yenidən qurmaq lazım ola bilər.",
+ "network.confirm_ok": "Sıfırla"
 }

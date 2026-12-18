@@ -132,5 +132,20 @@
  "debloat.confirm_title.one": "{count} uygulama kaldırılsın mı?",
  "debloat.confirm_title.other": "{count} uygulama kaldırılsın mı?",
  "debloat.removed.one": "{total} uygulama kaldırıldı",
- "debloat.removed.other": "{total} uygulama kaldırıldı"
+ "debloat.removed.other": "{total} uygulama kaldırıldı",
+ "nav.network": "Ağ",
+ "network.title": "Ağ",
+ "network.subtitle": "Gecikmeyi, TCP/IP, DNS ve bağdaştırıcı ayarlarını düzenleyin. Bir ön ayar veya tek tek ayarlar seçin, ardından uygulayın. Bu ayarlar tüm bilgisayar için geçerlidir.",
+ "network.presets": "Ön ayarlar",
+ "network.tools": "Onarım araçları",
+ "network.tool.flush_dns": "DNS önbelleğini temizle",
+ "network.tool.renew_ip": "IP adresini yenile",
+ "network.tool.reset_winsock": "Winsock'u sıfırla",
+ "network.tool.reset_tcpip": "TCP/IP'yi sıfırla",
+ "network.tool_done": "{tool}: tamamlandı.",
+ "network.tool_done_restart": "{tool}: tamamlandı. Bitirmek için Windows'u yeniden başlatın.",
+ "network.tool_failed": "{tool} başarısız: {error}",
+ "network.confirm_title": "{tool}?",
+ "network.confirm_reset": "Bu işlem ağ yığınının bir bölümünü varsayılanlara döndürür ve yeniden başlatma gerektirir. Ağ yığınına bağlanan VPN, güvenlik duvarı ve diğer yazılımların yeniden kurulması gerekebilir.",
+ "network.confirm_ok": "Sıfırla"
 }

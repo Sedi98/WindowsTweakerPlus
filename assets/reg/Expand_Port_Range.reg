@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+; More outgoing ports and a shorter TIME_WAIT delay
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters]
+"MaxUserPort"=dword:0000fffe
+"TcpTimedWaitDelay"=dword:0000001e

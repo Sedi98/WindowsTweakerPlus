@@ -4,7 +4,7 @@
 //! UI strings live in `assets/lang/<code>/ui.json`; translated tweak / app / category text lives in
 //! `assets/lang/<code>/data.json`, keyed by the ids of `assets/data/*.json` (the English source).
 
-use crate::core::catalog::{AppEntry, Category, Group, GroupOption, Tweak};
+use crate::core::catalog::{AppEntry, Category, Group, GroupOption, Preset, Tweak};
 use serde::Deserialize;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -82,6 +82,14 @@ struct Data {
     groups: HashMap<String, GroupText>,
     #[serde(default)]
     apps: HashMap<String, AppText>,
+    #[serde(default)]
+    presets: HashMap<String, PresetText>,
+}
+
+#[derive(Debug, Default, Deserialize)]
+struct PresetText {
+    label: Option<String>,
+    tooltip: Option<String>,
 }
 
 struct Bundle {
@@ -285,6 +293,24 @@ pub fn option_label(g: &'static Group, o: &'static GroupOption) -> &'static str 
         .get(&g.id)
         .and_then(|x| x.options.get(&o.tweak))
         .map_or(o.label.as_str(), String::as_str)
+}
+
+pub fn preset_label(p: &'static Preset) -> &'static str {
+    bundle()
+        .data
+        .presets
+        .get(&p.id)
+        .and_then(|x| x.label.as_deref())
+        .unwrap_or(&p.label)
+}
+
+pub fn preset_tooltip(p: &'static Preset) -> &'static str {
+    bundle()
+        .data
+        .presets
+        .get(&p.id)
+        .and_then(|x| x.tooltip.as_deref())
+        .unwrap_or(&p.tooltip)
 }
 
 fn app_text(a: &AppEntry) -> Option<&'static AppText> {
@@ -492,6 +518,13 @@ mod tests {
                         o.tweak
                     );
                 }
+            }
+            for p in &cat.presets {
+                let x = data
+                    .presets
+                    .get(&p.id)
+                    .unwrap_or_else(|| panic!("{name}: preset {}", p.id));
+                assert!(x.label.is_some() && x.tooltip.is_some(), "{name}: {}", p.id);
             }
             for a in apps() {
                 let x = data

@@ -1,4 +1,4 @@
-use super::catalog::{self, Tweak};
+use super::catalog::{self, Scope, Tweak};
 use super::ps::{self, quote};
 use super::regfile::{self, State};
 use super::target::{self, Target};
@@ -20,6 +20,7 @@ pub fn is_supported(t: &Tweak, build: u32) -> bool {
 /// Whether the tweak can be reverted from the app.
 pub fn can_undo(t: &Tweak) -> bool {
     t.undo_reg.is_some()
+        || super::network::can_undo(&t.id)
         || matches!(
             t.id.as_str(),
             "EnableWindowsSandbox"
@@ -165,7 +166,7 @@ fn special(id: &str, apply: bool, target: &Target) -> Result<(), String> {
             optional_feature("VirtualMachinePlatform", a)?;
             optional_feature("Microsoft-Windows-Subsystem-Linux", a)
         }
-        _ => Ok(()),
+        _ => super::network::apply_special(id, apply),
     }
 }
 
@@ -209,16 +210,20 @@ pub fn detect(t: &Tweak, hkcu_mount: Option<&str>) -> State {
         })
 }
 
-/// Detects every tweak for a target, loading its hive once.
-pub fn detect_all(target: &Target) -> Result<Vec<(&'static str, bool)>, String> {
+/// Detects every tweak of a page for a target, loading its hive once.
+pub fn detect_all(target: &Target, scope: Scope) -> Result<Vec<(&'static str, bool)>, String> {
+    let cat = catalog::catalog();
     let mut states = target::with_hkcu(target, |mount| {
-        catalog::catalog()
-            .all_tweaks
+        cat.all_tweaks
             .iter()
+            .filter(|t| cat.scope_of_category(&t.category) == scope)
             .map(|t| (t.id.as_str(), detect(t, mount) == State::Applied))
             .collect::<Vec<_>>()
     })?;
-    states.extend(special_states(target));
+    states.extend(match scope {
+        Scope::General => special_states(target),
+        Scope::Network => super::network::special_states(),
+    });
     Ok(states)
 }
 

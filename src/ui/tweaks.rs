@@ -1,11 +1,12 @@
 use super::apply_dialog::{ApplyDialog, Op};
 use super::prefs::{self, Prefs};
 use super::widgets::{card, page_header};
-use crate::core::catalog::{self, Group, Tweak};
+use crate::core::catalog::{self, Group, Preset, Scope, Tweak};
+use crate::core::network::Tool;
 use crate::core::target::Target;
 use crate::core::tweaks;
 use crate::i18n::{self, t, tf};
-use gpui_kit::component::button::{Button, ButtonVariants as _};
+use gpui_kit::component::button::{Button, ButtonVariant, ButtonVariants as _};
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::scroll::ScrollableElement as _;
@@ -17,9 +18,13 @@ use gpui_kit::component::{
 };
 use std::collections::HashMap;
 
+use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
+/// The Tweaks page and the Network page share this implementation; `scope` picks the catalog part.
 pub struct TweaksPage {
+    scope: Scope,
+    tool_running: Option<Tool>,
     build: u32,
     search: Entity<InputState>,
     /// Detected state per tweak id (true = currently applied).
@@ -39,6 +44,30 @@ pub struct TweaksPage {
     _subscriptions: Vec<Subscription>,
 }
 
+fn in_scope(scope: Scope, category: &str) -> bool {
+    catalog::catalog().scope_of_category(category) == scope
+}
+
+/// Icon of a Network preset; unknown ids fall back to a star.
+fn preset_icon(id: &str) -> gpui_kit::assets::IconName {
+    use gpui_kit::assets::IconName as Lucide;
+    match id {
+        "Gaming" => Lucide::Gamepad2,
+        "Downloads" => Lucide::Download,
+        "Standard" => Lucide::RotateCcw,
+        _ => Lucide::Star,
+    }
+}
+
+fn tool_label(tool: Tool) -> &'static str {
+    match tool {
+        Tool::FlushDns => t("network.tool.flush_dns"),
+        Tool::RenewIp => t("network.tool.renew_ip"),
+        Tool::ResetWinsock => t("network.tool.reset_winsock"),
+        Tool::ResetTcpIp => t("network.tool.reset_tcpip"),
+    }
+}
+
 fn group_labels(group: &'static Group) -> Vec<SharedString> {
     std::iter::once(t("tweaks.no_change").into())
         .chain(
@@ -51,11 +80,20 @@ fn group_labels(group: &'static Group) -> Vec<SharedString> {
 }
 
 impl TweaksPage {
-    pub fn new(prefs: Entity<Prefs>, window: &mut Window, cx: &mut Context<Self>) -> Self {
+    pub fn new(
+        scope: Scope,
+        prefs: Entity<Prefs>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
         let search = cx.new(|cx| InputState::new(window, cx).placeholder(t("tweaks.search")));
         let mut subscriptions = vec![cx.observe(&search, |_, _, cx| cx.notify())];
         let mut group_selects = HashMap::new();
-        for group in &catalog::catalog().groups {
+        for group in catalog::catalog()
+            .groups
+            .iter()
+            .filter(|g| in_scope(scope, &g.category))
+        {
             let select = cx.new(|cx| {
                 SelectState::new(group_labels(group), Some(IndexPath::default()), window, cx)
             });
@@ -83,12 +121,18 @@ impl TweaksPage {
             let p = prefs.read(cx);
             (p.targets.clone(), p.target.clone())
         };
+        // Network settings are machine-wide: they never follow the chosen profile.
+        let target = if scope == Scope::Network {
+            Target::CurrentUser
+        } else {
+            target
+        };
         let labels = prefs::labels(&targets, Target::label);
         let start = prefs::index_of(&targets, &target);
         let target_select = cx.new(|cx| SelectState::new(labels, Some(start), window, cx));
         subscriptions.push(cx.observe_in(&prefs, window, |this, prefs, window, cx| {
             let wanted = prefs.read(cx).target.clone();
-            if wanted != this.target {
+            if this.scope == Scope::General && wanted != this.target {
                 this.target = wanted.clone();
                 let index = prefs::index_of(&this.targets, &wanted);
                 this.target_select
@@ -118,6 +162,8 @@ impl TweaksPage {
             },
         ));
         let mut page = Self {
+            scope,
+            tool_running: None,
             target,
             prefs,
             targets,
@@ -142,9 +188,10 @@ impl TweaksPage {
         self.detecting = true;
         cx.notify();
         let target = self.target.clone();
+        let scope = self.scope;
         cx.spawn_in(window, async move |this, cx| {
             let result = cx
-                .background_spawn(async move { tweaks::detect_all(&target) })
+                .background_spawn(async move { tweaks::detect_all(&target, scope) })
                 .await;
             this.update_in(cx, |page, window, cx| {
                 page.detected.clear();
@@ -159,13 +206,22 @@ impl TweaksPage {
                         cx,
                     ),
                 }
-                for t in &catalog::catalog().tweaks {
+                let scope = page.scope;
+                for t in catalog::catalog()
+                    .tweaks
+                    .iter()
+                    .filter(|t| in_scope(scope, &t.category))
+                {
                     page.want.insert(
                         t.id.as_str(),
                         page.detected.get(t.id.as_str()).copied().unwrap_or(false),
                     );
                 }
-                for group in &catalog::catalog().groups {
+                for group in catalog::catalog()
+                    .groups
+                    .iter()
+                    .filter(|g| in_scope(scope, &g.category))
+                {
                     let current = group
                         .options
                         .iter()
@@ -202,7 +258,11 @@ impl TweaksPage {
     fn pending(&self) -> Vec<Op> {
         let cat = catalog::catalog();
         let mut ops = Vec::new();
-        for t in cat.tweaks.iter().filter(|t| self.supported(t)) {
+        for t in cat
+            .tweaks
+            .iter()
+            .filter(|t| self.supported(t) && in_scope(self.scope, &t.category))
+        {
             let was = self.detected.get(t.id.as_str()).copied().unwrap_or(false);
             let now = self.want.get(t.id.as_str()).copied().unwrap_or(was);
             if now && !was {
@@ -211,7 +271,11 @@ impl TweaksPage {
                 ops.push(Op::Undo(t));
             }
         }
-        for g in &cat.groups {
+        for g in cat
+            .groups
+            .iter()
+            .filter(|g| in_scope(self.scope, &g.category))
+        {
             let was = self.group_detected.get(g.id.as_str()).copied().flatten();
             if let Some(want) = self.group_want.get(g.id.as_str()).copied().flatten() {
                 if Some(want) != was {
@@ -225,39 +289,141 @@ impl TweaksPage {
     }
 
     fn select_recommended(&mut self, cx: &mut Context<Self>) {
-        let build = self.build;
-        for t in catalog::catalog()
-            .tweaks
-            .iter()
-            .filter(|t| t.recommended && tweaks::is_supported(t, build))
-        {
+        let (build, scope) = (self.build, self.scope);
+        for t in catalog::catalog().tweaks.iter().filter(|t| {
+            t.recommended && tweaks::is_supported(t, build) && in_scope(scope, &t.category)
+        }) {
             self.want.insert(t.id.as_str(), true);
         }
         cx.notify();
     }
 
     fn reset_selection(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        for t in &catalog::catalog().tweaks {
+        let scope = self.scope;
+        for t in catalog::catalog()
+            .tweaks
+            .iter()
+            .filter(|t| in_scope(scope, &t.category))
+        {
             let was = self.detected.get(t.id.as_str()).copied().unwrap_or(false);
             self.want.insert(t.id.as_str(), was);
         }
-        for group in &catalog::catalog().groups {
+        for group in catalog::catalog()
+            .groups
+            .iter()
+            .filter(|g| in_scope(scope, &g.category))
+        {
             let current = self
                 .group_detected
                 .get(group.id.as_str())
                 .copied()
                 .flatten();
-            self.group_want.insert(group.id.as_str(), current);
-            let index = current
-                .and_then(|c| group.options.iter().position(|o| o.tweak == c))
-                .map_or(0, |i| i + 1);
-            if let Some(select) = self.group_selects.get(group.id.as_str()) {
-                select.update(cx, |s, cx| {
-                    s.set_selected_index(Some(IndexPath::default().row(index)), window, cx)
-                });
-            }
+            self.choose_option(group, current, window, cx);
         }
         cx.notify();
+    }
+
+    /// Sets the pending option of a group (`None` = no change) and moves its picker.
+    fn choose_option(
+        &mut self,
+        group: &'static Group,
+        chosen: Option<&'static str>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.group_want.insert(group.id.as_str(), chosen);
+        let index = chosen
+            .and_then(|c| group.options.iter().position(|o| o.tweak == c))
+            .map_or(0, |i| i + 1);
+        if let Some(select) = self.group_selects.get(group.id.as_str()) {
+            select.update(cx, |s, cx| {
+                s.set_selected_index(Some(IndexPath::default().row(index)), window, cx)
+            });
+        }
+    }
+
+    /// Replaces the whole pending selection with a preset: its toggles are checked, every other
+    /// toggle is unchecked, and each group takes the preset's option (or stays unchanged).
+    fn apply_preset(
+        &mut self,
+        preset: &'static Preset,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let scope = self.scope;
+        for t in catalog::catalog()
+            .tweaks
+            .iter()
+            .filter(|t| in_scope(scope, &t.category))
+        {
+            self.want
+                .insert(t.id.as_str(), preset.tweaks.contains(&t.id));
+        }
+        for group in catalog::catalog()
+            .groups
+            .iter()
+            .filter(|g| in_scope(scope, &g.category))
+        {
+            let chosen = preset.groups.get(&group.id).and_then(|id| {
+                group
+                    .options
+                    .iter()
+                    .find(|o| &o.tweak == id)
+                    .map(|o| o.tweak.as_str())
+            });
+            self.choose_option(group, chosen, window, cx);
+        }
+        cx.notify();
+    }
+
+    fn ask_tool(&mut self, tool: Tool, window: &mut Window, cx: &mut Context<Self>) {
+        if self.tool_running.is_some() || self.busy {
+            return;
+        }
+        if !tool.needs_restart() {
+            self.run_tool(tool, window, cx);
+            return;
+        }
+        let this = cx.entity();
+        window.open_alert_dialog(cx, move |alert, _, _| {
+            let this = this.clone();
+            alert
+                .title(tf("network.confirm_title", &[("tool", tool_label(tool))]))
+                .description(t("network.confirm_reset"))
+                .confirm()
+                .ok_text(t("network.confirm_ok"))
+                .ok_variant(ButtonVariant::Danger)
+                .on_ok(move |_, window, cx| {
+                    this.update(cx, |page, cx| page.run_tool(tool, window, cx));
+                    true
+                })
+        });
+    }
+
+    fn run_tool(&mut self, tool: Tool, window: &mut Window, cx: &mut Context<Self>) {
+        self.tool_running = Some(tool);
+        cx.notify();
+        cx.spawn_in(window, async move |this, cx| {
+            let result = cx.background_spawn(async move { tool.run() }).await;
+            this.update_in(cx, |page, window, cx| {
+                page.tool_running = None;
+                let name = tool_label(tool);
+                let message = match result {
+                    Ok(()) if tool.needs_restart() => {
+                        tf("network.tool_done_restart", &[("tool", name)])
+                    }
+                    Ok(()) => tf("network.tool_done", &[("tool", name)]),
+                    Err(e) => tf(
+                        "network.tool_failed",
+                        &[("tool", name), ("error", e.lines().next().unwrap_or(""))],
+                    ),
+                };
+                window.push_notification(message, cx);
+                cx.notify();
+            })
+            .ok();
+        })
+        .detach();
     }
 
     fn apply(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -298,7 +464,13 @@ impl Render for TweaksPage {
             cx.theme().cyan,
             cx.theme().green,
         ];
-        let mut categories: Vec<_> = cat.categories.iter().collect();
+        let scope = self.scope;
+        let network = scope == Scope::Network;
+        let mut categories: Vec<_> = cat
+            .categories
+            .iter()
+            .filter(|c| c.network == network)
+            .collect();
         categories.sort_by_cached_key(|c| i18n::category_name(c).to_lowercase());
         for (n, category) in categories.into_iter().enumerate() {
             let mut weight = 0;
@@ -430,6 +602,52 @@ impl Render for TweaksPage {
                 ),
             );
 
+        let extras = network.then(|| {
+            let locked = self.busy || self.detecting;
+            let presets = cat.presets.iter().map(|p| {
+                let text = SharedString::from(i18n::preset_tooltip(p));
+                div()
+                    .id(SharedString::from(format!("preset-{}", p.id)))
+                    .tooltip(move |window, cx| {
+                        gpui_kit::component::tooltip::Tooltip::new(text.clone())
+                            .max_w(px(360.))
+                            .build(window, cx)
+                    })
+                    .child(
+                        Button::new(SharedString::from(format!("preset-btn-{}", p.id)))
+                            .icon(preset_icon(&p.id))
+                            .label(i18n::preset_label(p))
+                            .disabled(locked)
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                this.apply_preset(p, window, cx)
+                            })),
+                    )
+            });
+            let tools = Tool::ALL.into_iter().map(|tool| {
+                Button::new(SharedString::from(format!("tool-{}", tool_label(tool))))
+                    .icon(IconName::RefreshCw)
+                    .label(tool_label(tool))
+                    .loading(self.tool_running == Some(tool))
+                    .disabled(self.busy || self.tool_running.is_some())
+                    .on_click(
+                        cx.listener(move |this, _, window, cx| this.ask_tool(tool, window, cx)),
+                    )
+            });
+            let row = |title: &'static str| {
+                h_flex().flex_wrap().items_center().gap_2().child(
+                    div()
+                        .min_w(px(110.))
+                        .text_sm()
+                        .text_color(cx.theme().muted_foreground)
+                        .child(title),
+                )
+            };
+            v_flex()
+                .gap_2()
+                .child(row(t("network.presets")).children(presets))
+                .child(row(t("network.tools")).children(tools))
+        });
+
         let (restart_explorer, restore_point) = {
             let p = self.prefs.read(cx);
             (p.restart_explorer, p.restore_point)
@@ -466,13 +684,15 @@ impl Render for TweaksPage {
                     .text_color(cx.theme().muted_foreground)
                     .child(summary),
             )
-            .child(
-                div().w(px(250.)).flex_none().child(
-                    Select::new(&self.target_select)
-                        .disabled(self.busy || self.detecting)
-                        .accessibility_label(t("tweaks.target_label")),
-                ),
-            )
+            .when(!network, |footer| {
+                footer.child(
+                    div().w(px(250.)).flex_none().child(
+                        Select::new(&self.target_select)
+                            .disabled(self.busy || self.detecting)
+                            .accessibility_label(t("tweaks.target_label")),
+                    ),
+                )
+            })
             .child(
                 Switch::new("restart-explorer")
                     .label(t("tweaks.restart_explorer"))
@@ -513,8 +733,13 @@ impl Render for TweaksPage {
                     .min_h_0()
                     .p_6()
                     .gap_4()
-                    .child(page_header(t("tweaks.title"), t("tweaks.subtitle"), cx))
+                    .child(if network {
+                        page_header(t("network.title"), t("network.subtitle"), cx)
+                    } else {
+                        page_header(t("tweaks.title"), t("tweaks.subtitle"), cx)
+                    })
                     .child(toolbar)
+                    .children(extras)
                     .child(
                         div()
                             .id("tweaks-scroll")

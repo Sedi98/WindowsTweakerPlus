@@ -132,5 +132,20 @@
  "debloat.confirm_title.one": "Remove {count} app?",
  "debloat.confirm_title.other": "Remove {count} apps?",
  "debloat.removed.one": "{total} app removed",
- "debloat.removed.other": "{total} apps removed"
+ "debloat.removed.other": "{total} apps removed",
+ "nav.network": "Network",
+ "network.title": "Network",
+ "network.subtitle": "Tune latency, TCP/IP, DNS and adapter settings. Pick a preset or choose individual tweaks, then apply. These settings are machine-wide.",
+ "network.presets": "Presets",
+ "network.tools": "Repair tools",
+ "network.tool.flush_dns": "Flush DNS cache",
+ "network.tool.renew_ip": "Renew IP address",
+ "network.tool.reset_winsock": "Reset Winsock",
+ "network.tool.reset_tcpip": "Reset TCP/IP",
+ "network.tool_done": "{tool}: done.",
+ "network.tool_done_restart": "{tool}: done. Restart Windows to finish.",
+ "network.tool_failed": "{tool} failed: {error}",
+ "network.confirm_title": "{tool}?",
+ "network.confirm_reset": "This resets part of the network stack to its defaults and needs a restart. VPN, firewall and other software that hooks into the network stack may have to be set up again.",
+ "network.confirm_ok": "Reset"
 }

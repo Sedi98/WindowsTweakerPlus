@@ -2,6 +2,7 @@
 pub mod apps;
 pub mod catalog;
 pub mod monitor;
+pub mod network;
 pub mod ps;
 pub mod regfile;
 pub mod sysinfo;

@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+; Restore the default port range and TIME_WAIT delay
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters]
+"MaxUserPort"=-
+"TcpTimedWaitDelay"=-

@@ -144,5 +144,20 @@
  "debloat.removed.one": "Удалено приложений: {total}",
  "debloat.removed.few": "Удалено приложений: {total}",
  "debloat.removed.many": "Удалено приложений: {total}",
- "debloat.removed.other": "Удалено приложений: {total}"
+ "debloat.removed.other": "Удалено приложений: {total}",
+ "nav.network": "Сеть",
+ "network.title": "Сеть",
+ "network.subtitle": "Настройка задержки, TCP/IP, DNS и параметров адаптера. Выберите профиль или отдельные твики, затем примените. Эти настройки действуют для всего компьютера.",
+ "network.presets": "Профили",
+ "network.tools": "Инструменты восстановления",
+ "network.tool.flush_dns": "Очистить кэш DNS",
+ "network.tool.renew_ip": "Обновить IP-адрес",
+ "network.tool.reset_winsock": "Сбросить Winsock",
+ "network.tool.reset_tcpip": "Сбросить TCP/IP",
+ "network.tool_done": "{tool}: готово.",
+ "network.tool_done_restart": "{tool}: готово. Перезагрузите Windows для завершения.",
+ "network.tool_failed": "{tool}: ошибка: {error}",
+ "network.confirm_title": "{tool}?",
+ "network.confirm_reset": "Часть сетевого стека будет сброшена к значениям по умолчанию, потребуется перезагрузка. VPN, файрвол и другое ПО, встроенное в сетевой стек, возможно придётся настроить заново.",
+ "network.confirm_ok": "Сбросить"
 }

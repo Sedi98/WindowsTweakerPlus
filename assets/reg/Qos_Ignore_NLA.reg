@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; Apply QoS without waiting for network location detection
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\QoS]
+"Do not use NLA"="1"

@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; Prefer IPv4 over IPv6 (IPv6 stays enabled)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters]
+"DisabledComponents"=dword:00000020

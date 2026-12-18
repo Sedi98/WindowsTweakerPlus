@@ -11,7 +11,13 @@
   "Gaming": "Oyunlar",
   "MultiTasking": "Çoxtapşırıqlılıq",
   "OptionalWindowsFeatures": "İstəyə bağlı Windows funksiyaları",
-  "Other": "Digər"
+  "Other": "Digər",
+  "NetworkLatency": "Gecikmə və oyunlar",
+  "NetworkTcp": "TCP/IP",
+  "NetworkAdapter": "Şəbəkə adapteri",
+  "NetworkDns": "DNS",
+  "NetworkSecurity": "Şəbəkə məxfiliyi və təhlükəsizliyi",
+  "NetworkConnectivity": "Bağlantı"
  },
  "tweaks": {
   "DisableTelemetry": {
@@ -614,6 +620,97 @@
    "label": "Giriş ekranı fonundakı bulanıqlığı sil",
    "undo_label": "Giriş ekranı fonundakı bulanıqlığı bərpa et",
    "tooltip": "Giriş ekranı şəklinin üzərindəki akril bulanıqlığı söndürür. Bu funksiya siyasətlərdən istifadə edir və bəzi parametrləri kilidləyəcək."
+  },
+  "DisableNetworkThrottling": {
+   "label": "Şəbəkə məhdudlaşdırmasını söndür",
+   "undo_label": "Şəbəkə məhdudlaşdırmasını aktiv et (defolt)",
+   "tooltip": "Multimedia oxunarkən Windows şəbəkə paketlərinin emalını millisaniyədə 10 paketlə məhdudlaşdırır (NetworkThrottlingIndex). Bu parametr məhdudiyyəti götürür, nəticədə oyunlarda və yayımda gecikmə azala və lag sıçrayışları aradan qalxa bilər. Ağır trafikdə CPU istifadəsi bir az artır."
+  },
+  "DisableQosBandwidthReserve": {
+   "label": "QoS bant genişliyi ehtiyatını ləğv et",
+   "undo_label": "Defolt QoS bant genişliyi ehtiyatını bərpa et",
+   "tooltip": "Windows bağlantının 20%-nə qədərini QoS ilə işarələnmiş trafik üçün ehtiyatda saxlaya bilər. NonBestEffortLimit dəyərini 0 etmək proqramlara bütün bant genişliyindən istifadə etməyə imkan verir. Yalnız hansısa proqram paketlərini QoS ilə işarələyəndə təsir edir."
+  },
+  "QosIgnoreNla": {
+   "label": "QoS-i şəbəkə məkanının təyinini gözləmədən tətbiq et",
+   "undo_label": "QoS tətbiq etməzdən əvvəl şəbəkə məkanının təyinini gözlə (defolt)",
+   "tooltip": "QoS paket planlaşdırıcısının siyasətlərini Network Location Awareness (NLA) gözləmədən tətbiq etməsini təmin edir, beləliklə şəbəkəyə qoşulandan sonra siyasətlər daha tez qüvvəyə minir."
+  },
+  "FasterDnsResolutionPriority": {
+   "label": "DNS ad həllini prioritetləşdir",
+   "undo_label": "Defolt ad həlli sırasını bərpa et",
+   "tooltip": "Lokal, hosts və DNS sorğularının prioritetini NetBIOS-dan yuxarı qaldırır, beləliklə veb ünvanlar daha tez həll olunur. Hansı DNS serverindən istifadə olunduğunu dəyişmir."
+  },
+  "ExpandPortRange": {
+   "label": "İstifadə olunan portları artır və bağlanmış əlaqələri daha tez burax",
+   "undo_label": "Defolt port aralığını və TIME_WAIT gecikməsini bərpa et",
+   "tooltip": "Çıxan TCP portlarının sayını 65534-ə çatdırır (MaxUserPort) və bağlanmış əlaqənin portu saxlama müddətini 30 saniyəyə endirir (TcpTimedWaitDelay). Torrent müştərilərinə, yükləmə menecerlərinə və çoxlu paralel əlaqə açan proqramlara kömək edir."
+  },
+  "DisableLlmnr": {
+   "label": "LLMNR ad həllini söndür",
+   "undo_label": "LLMNR ad həllini aktiv et (defolt)",
+   "tooltip": "Link-Local Multicast Name Resolution köhnə ehtiyat üsuldur və ad sorğularını yerli şəbəkəyə yayır. Eyni şəbəkədəki şəxs onu giriş məlumatlarını ələ keçirmək üçün sui-istifadə edə bilər, ona görə söndürmək geniş yayılmış təhlükəsizlik tədbiridir. Müasir şəbəkələrə nadir hallarda lazım olur."
+  },
+  "PreferIPv4": {
+   "label": "IPv4-ü IPv6-dan üstün tut",
+   "undo_label": "Defolt IPv4/IPv6 üstünlüyünü bərpa et",
+   "tooltip": "Hər ikisi mövcud olduqda Windows-un əvvəlcə IPv4-ü sınamasını təmin edir. IPv6-nın düzgün işləmədiyi şəbəkələrdə yavaş bağlantılardan qaça bilər və IPv6 aktiv qalır. IPv6-nı tam söndürməkdən fərqli olaraq ondan asılı olan Windows komponentlərini pozmur."
+  },
+  "DisableNagle": {
+   "label": "Nagle alqoritmini söndür (daha az gecikmə)",
+   "undo_label": "Nagle alqoritmini aktiv et (defolt)",
+   "tooltip": "Nagle alqoritmi kiçik paketləri göndərməzdən əvvəl qruplaşdırır. Fiziki şəbəkə adapterlərində onu söndürmək (TcpAckFrequency və TCPNoDelay) paketləri dərhal göndərir və onlayn oyunlarda və digər real vaxt proqramlarında gecikməni azaldır. Ümumi ötürmə sürəti bir qədər azala bilər."
+  },
+  "DisableRsc": {
+   "label": "Receive Segment Coalescing (RSC) funksiyasını söndür",
+   "undo_label": "Receive Segment Coalescing (RSC) funksiyasını aktiv et (defolt)",
+   "tooltip": "RSC gələn paketləri birləşdirərək CPU vaxtına qənaət edir, lakin gözləmə gecikməni artırır. Onu söndürmək oyunlarda pingi azalda bilər, əvəzində CPU istifadəsi bir qədər artır."
+  },
+  "DisableLso": {
+   "label": "Large Send Offload (LSO) funksiyasını söndür",
+   "undo_label": "Large Send Offload (LSO) funksiyasını aktiv et (defolt)",
+   "tooltip": "LSO şəbəkə adapterinə böyük göndərmələri paketlərə bölməyə imkan verir. Bəzi adapterlər və Wi-Fi drayverləri bunu pis idarə edir, nəticədə lag və ya əlaqə kəsilmələri yaranır. Söndürmək bu işi yenidən CPU-ya qaytarır."
+  },
+  "DisableAdapterPowerSaving": {
+   "label": "Windows-un enerjiyə qənaət üçün şəbəkə adapterlərini söndürməsinin qarşısını al",
+   "undo_label": "Windows-un enerjiyə qənaət üçün şəbəkə adapterlərini söndürməsinə icazə ver (defolt)",
+   "tooltip": "Windows-un fiziki şəbəkə adapterlərini söndürməsinin qarşısını alır; bu, əlaqə kəsilmələrinə, gec oyanmaya və Wi-Fi düşmələrinə səbəb ola bilər. Noutbuklarda batareya bir qədər çox sərf oluna bilər."
+  },
+  "AutoTuningNormal": {
+   "label": "TCP avto-tənzimləməsini Normal et",
+   "tooltip": "Windows TCP qəbul pəncərəsinin ölçüsünü avtomatik təyin edir. Bu, defolt və əksər bağlantılar üçün ən yaxşı seçimdir."
+  },
+  "AutoTuningRestricted": {
+   "label": "TCP avto-tənzimləməsini Restricted et",
+   "tooltip": "TCP qəbul pəncərəsinin nə qədər böyüyə biləcəyini məhdudlaşdırır. Router və ya firewall pəncərə miqyasını düzgün işləmirsə kömək edə bilər."
+  },
+  "AutoTuningDisabled": {
+   "label": "TCP avto-tənzimləməsini söndür",
+   "tooltip": "TCP qəbul pəncərəsini 64 KB-da sabitləyir. Yalnız problemlərin aradan qaldırılması üçün faydalıdır: sürətli və yüksək gecikməli bağlantılarda sürəti məhdudlaşdırır."
+  },
+  "CongestionCubic": {
+   "label": "CUBIC tıxac alqoritmindən istifadə et",
+   "tooltip": "CUBIC Windows 11-də defoltdur və sürətli və uzaq məsafəli bağlantılarda yaxşı işləyir."
+  },
+  "CongestionCtcp": {
+   "label": "Compound TCP (CTCP) tıxac alqoritmindən istifadə et",
+   "tooltip": "CTCP yüksək bant genişlikli bağlantılarda klassik alqoritmlərdən daha sürətli sürət yığır və bəzi şəbəkələrdə yükləmə sürətini artıra bilər."
+  },
+  "DnsAutomatic": {
+   "label": "DNS serverlərini avtomatik al (DHCP)",
+   "tooltip": "Router və ya provayderin verdiyi DNS serverlərindən istifadə edir. Aktiv adapterlərdə əl ilə təyin olunmuş DNS serverlərini təmizləyir."
+  },
+  "DnsCloudflare": {
+   "label": "Cloudflare DNS-dən istifadə et (1.1.1.1, 1.0.0.1)",
+   "tooltip": "Aktiv adapterlərdə Cloudflare-in ictimai DNS serverlərini təyin edir. Sürətli və məxfiliyə yönəlmişdir."
+  },
+  "DnsGoogle": {
+   "label": "Google DNS-dən istifadə et (8.8.8.8, 8.8.4.4)",
+   "tooltip": "Aktiv adapterlərdə Google-un ictimai DNS serverlərini təyin edir. Dünya üzrə sürətli və etibarlıdır."
+  },
+  "DnsQuad9": {
+   "label": "Quad9 DNS-dən istifadə et (9.9.9.9, 149.112.112.112)",
+   "tooltip": "Aktiv adapterlərdə Quad9-un ictimai DNS serverlərini təyin edir. Məlum zərərli domenləri bloklayır."
   }
  },
  "groups": {
@@ -692,6 +789,30 @@
     "StartAllAppsCategory": "Kateqoriya (Defolt)",
     "StartAllAppsGrid": "Şəbəkə",
     "StartAllAppsList": "Siyahı"
+   }
+  },
+  "TcpAutoTuning": {
+   "label": "TCP qəbul pəncərəsinin avto-tənzimlənməsi",
+   "options": {
+    "AutoTuningNormal": "Normal (Defolt)",
+    "AutoTuningRestricted": "Məhdud (Restricted)",
+    "AutoTuningDisabled": "Söndürülmüş (Disabled)"
+   }
+  },
+  "TcpCongestion": {
+   "label": "TCP tıxac nəzarəti",
+   "options": {
+    "CongestionCubic": "CUBIC (Defolt)",
+    "CongestionCtcp": "Compound TCP (CTCP)"
+   }
+  },
+  "DnsProvider": {
+   "label": "DNS serverləri (aktiv adapterlər)",
+   "options": {
+    "DnsAutomatic": "Avtomatik (DHCP) (Defolt)",
+    "DnsCloudflare": "Cloudflare (1.1.1.1)",
+    "DnsGoogle": "Google (8.8.8.8)",
+    "DnsQuad9": "Quad9 (9.9.9.9)"
    }
   }
  },
@@ -1343,6 +1464,20 @@
   "DellInc.DellMobileConnect": {
    "name": "Dell Mobile Connect",
    "desc": "Android telefonlarını və iPhone-ları Dell kompüterinə qoşun (dayandırılıb)"
+  }
+ },
+ "presets": {
+  "Gaming": {
+   "label": "Oyun (aşağı gecikmə)",
+   "tooltip": "Pingi və jitter-i azaldır: şəbəkə məhdudlaşdırması və QoS ehtiyatı yoxdur, Nagle alqoritmi, RSC və LSO söndürülür, adapterlər heç vaxt söndürülmür. Qalan hər şeyin işarəsi götürülür."
+  },
+  "Downloads": {
+   "label": "Torrent və yükləmələr",
+   "tooltip": "Çoxlu paralel əlaqə üçündür: daha çox port, portların daha tez azad olması, tam bant genişliyi, sabit adapterlər və yeniləmələrin paylaşılmaması. Qalan hər şeyin işarəsi götürülür."
+  },
+  "Standard": {
+   "label": "Windows defoltları",
+   "tooltip": "Bütün şəbəkə tənzimləmələrinin işarəsini götürür (tətbiq olunmuşları geri qaytarır) və defolt TCP və DNS parametrlərini seçir."
   }
  }
 }

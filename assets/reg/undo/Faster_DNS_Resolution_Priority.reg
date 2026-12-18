@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Restore the default name resolution order
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider]
+"LocalPriority"=dword:000001f3
+"HostsPriority"=dword:000001f4
+"DnsPriority"=dword:000007d0
+"NetbtPriority"=dword:000007d1

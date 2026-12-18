@@ -9,6 +9,28 @@ static REGS: Dir = include_dir!("$CARGO_MANIFEST_DIR/assets/reg");
 pub struct Category {
     pub id: String,
     pub name: String,
+    /// Shown on the Network page instead of the Tweaks page.
+    #[serde(default)]
+    pub network: bool,
+}
+
+/// Which page a tweak belongs to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Scope {
+    General,
+    Network,
+}
+
+/// A one-click selection on the Network page: the toggles to check (all others are unchecked)
+/// and the option to pick in each listed group.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Preset {
+    pub id: String,
+    pub label: String,
+    pub tooltip: String,
+    pub tweaks: Vec<String>,
+    #[serde(default)]
+    pub groups: std::collections::HashMap<String, String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -46,6 +68,18 @@ pub struct Catalog {
     pub tweaks: Vec<Tweak>,
     pub all_tweaks: Vec<Tweak>,
     pub groups: Vec<Group>,
+    #[serde(default)]
+    pub presets: Vec<Preset>,
+}
+
+impl Catalog {
+    pub fn scope_of_category(&self, id: &str) -> Scope {
+        if self.categories.iter().any(|c| c.id == id && c.network) {
+            Scope::Network
+        } else {
+            Scope::General
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize)]
@@ -121,6 +155,35 @@ mod tests {
             }
         }
         assert!(apps().len() > 100);
+    }
+
+    #[test]
+    fn presets_reference_real_ids() {
+        let cat = catalog();
+        for p in &cat.presets {
+            for id in &p.tweaks {
+                let t = tweak(id).unwrap_or_else(|| panic!("{}: {id}", p.id));
+                assert_eq!(cat.scope_of_category(&t.category), Scope::Network);
+            }
+            for (g, opt) in &p.groups {
+                let group = cat.groups.iter().find(|x| &x.id == g).expect("group");
+                assert!(group.options.iter().any(|o| &o.tweak == opt), "{}", p.id);
+            }
+        }
+    }
+
+    #[test]
+    fn network_special_tweaks_exist() {
+        for t in &catalog().all_tweaks {
+            if super::super::network::is_special(&t.id) {
+                assert_eq!(
+                    catalog().scope_of_category(&t.category),
+                    Scope::Network,
+                    "{}",
+                    t.id
+                );
+            }
+        }
     }
 
     #[test]

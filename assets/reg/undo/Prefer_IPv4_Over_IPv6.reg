@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; Restore the default IPv4/IPv6 preference
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters]
+"DisabledComponents"=-

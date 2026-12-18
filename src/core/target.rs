@@ -189,14 +189,21 @@ mod tests {
 
     #[test]
     fn detects_for_current_user_and_default_profile_without_panicking() {
-        let current = crate::core::tweaks::detect_all(&Target::CurrentUser).expect("current user");
+        let current = crate::core::tweaks::detect_all(
+            &Target::CurrentUser,
+            crate::core::catalog::Scope::General,
+        )
+        .expect("current user");
         println!("detected {}", current.len());
         assert!(current.len() > 80);
         assert!(current
             .iter()
             .any(|(id, _)| *id == "DisableStoreSearchSuggestions"));
         // Needs administrator rights to load the hive: Err when unelevated, Ok when elevated.
-        let default = crate::core::tweaks::detect_all(&Target::DefaultProfile);
+        let default = crate::core::tweaks::detect_all(
+            &Target::DefaultProfile,
+            crate::core::catalog::Scope::General,
+        );
         println!(
             "default profile detection: {:?}",
             default.as_ref().map(|v| v.len())

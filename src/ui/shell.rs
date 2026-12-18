@@ -4,6 +4,7 @@ use super::settings::{LanguageChosen, SettingsPage};
 use super::system::SystemPage;
 use super::tweaks::TweaksPage;
 use super::widgets::page_tint;
+use crate::core::catalog::Scope;
 use crate::i18n::{self, t};
 use gpui_kit::component::sidebar::{Sidebar, SidebarMenu, SidebarMenuItem};
 use gpui_kit::component::{h_flex, v_flex, ActiveTheme as _, IconName, TitleBar, WindowExt as _};
@@ -13,18 +14,26 @@ use gpui_kit::*;
 enum Page {
     System,
     Tweaks,
+    Network,
     Debloat,
     Settings,
 }
 
 impl Page {
-    const ALL: [Page; 4] = [Page::System, Page::Tweaks, Page::Debloat, Page::Settings];
+    const ALL: [Page; 5] = [
+        Page::System,
+        Page::Tweaks,
+        Page::Network,
+        Page::Debloat,
+        Page::Settings,
+    ];
 
     /// Stable name used by the `--page=` dev flag and as the sidebar item id.
     fn slug(self) -> &'static str {
         match self {
             Page::System => "system",
             Page::Tweaks => "tweaks",
+            Page::Network => "network",
             Page::Debloat => "debloat",
             Page::Settings => "settings",
         }
@@ -34,6 +43,7 @@ impl Page {
         match self {
             Page::System => t("nav.system"),
             Page::Tweaks => t("nav.tweaks"),
+            Page::Network => t("nav.network"),
             Page::Debloat => t("nav.debloat"),
             Page::Settings => t("nav.settings"),
         }
@@ -43,6 +53,7 @@ impl Page {
         match self {
             Page::System => IconName::Cpu,
             Page::Tweaks => IconName::Settings2,
+            Page::Network => IconName::Globe,
             Page::Debloat => IconName::Delete,
             Page::Settings => IconName::Settings,
         }
@@ -54,6 +65,7 @@ pub struct Shell {
     page: Page,
     system: Entity<SystemPage>,
     tweaks: Entity<TweaksPage>,
+    network: Entity<TweaksPage>,
     debloat: Entity<DebloatPage>,
     prefs: Entity<Prefs>,
     settings: Entity<SettingsPage>,
@@ -71,7 +83,8 @@ impl Shell {
         Self {
             page,
             system: cx.new(SystemPage::new),
-            tweaks: cx.new(|cx| TweaksPage::new(prefs.clone(), window, cx)),
+            tweaks: cx.new(|cx| TweaksPage::new(Scope::General, prefs.clone(), window, cx)),
+            network: cx.new(|cx| TweaksPage::new(Scope::Network, prefs.clone(), window, cx)),
             debloat: cx.new(|cx| DebloatPage::new(prefs.clone(), window, cx)),
             prefs,
             settings,
@@ -96,14 +109,15 @@ impl Shell {
     /// Switches the interface language. The Tweaks and Debloat pages hold localized picker state, so
     /// they are rebuilt (their pending selection is dropped); a running apply / removal blocks the switch.
     fn change_language(&mut self, lang: i18n::Lang, window: &mut Window, cx: &mut Context<Self>) {
-        if self.tweaks.read(cx).busy || self.debloat.read(cx).busy() {
+        if self.tweaks.read(cx).busy || self.network.read(cx).busy || self.debloat.read(cx).busy() {
             window.push_notification(t("settings.busy"), cx);
             self.settings.update(cx, |s, cx| s.sync(window, cx));
             return;
         }
         i18n::choose(lang);
         let prefs = self.prefs.clone();
-        self.tweaks = cx.new(|cx| TweaksPage::new(prefs.clone(), window, cx));
+        self.tweaks = cx.new(|cx| TweaksPage::new(Scope::General, prefs.clone(), window, cx));
+        self.network = cx.new(|cx| TweaksPage::new(Scope::Network, prefs.clone(), window, cx));
         self.debloat = cx.new(|cx| DebloatPage::new(prefs.clone(), window, cx));
         // Settings holds pickers with localized labels, so it is rebuilt too.
         (self.settings, self._subscription) = Self::build_settings(&prefs, window, cx);
@@ -131,6 +145,7 @@ impl Render for Shell {
         let content = match self.page {
             Page::System => self.system.clone().into_any_element(),
             Page::Tweaks => self.tweaks.clone().into_any_element(),
+            Page::Network => self.network.clone().into_any_element(),
             Page::Debloat => self.debloat.clone().into_any_element(),
             Page::Settings => self.settings.clone().into_any_element(),
         };

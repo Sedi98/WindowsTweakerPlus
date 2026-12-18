@@ -11,7 +11,13 @@
   "Gaming": "Oyun",
   "MultiTasking": "Çoklu görev",
   "OptionalWindowsFeatures": "İsteğe bağlı özellikler",
-  "Other": "Diğer"
+  "Other": "Diğer",
+  "NetworkLatency": "Gecikme ve oyun",
+  "NetworkTcp": "TCP/IP",
+  "NetworkAdapter": "Ağ bağdaştırıcısı",
+  "NetworkDns": "DNS",
+  "NetworkSecurity": "Ağ gizliliği ve güvenliği",
+  "NetworkConnectivity": "Bağlantı"
  },
  "tweaks": {
   "DisableTelemetry": {
@@ -614,6 +620,97 @@
    "label": "Oturum açma ekranı arka plan bulanıklığını kaldır",
    "undo_label": "Oturum açma ekranı arka plan bulanıklığını geri yükle",
    "tooltip": "Oturum açma ekranı resmi üzerindeki akrilik bulanıklığı kapatır. Bu özellik ilkeleri kullanır ve bazı ayarları kilitler."
+  },
+  "DisableNetworkThrottling": {
+   "label": "Ağ kısıtlamasını kapat",
+   "undo_label": "Ağ kısıtlamasını aç (varsayılan)",
+   "tooltip": "Multimedya oynatılırken Windows ağ paketi işlemeyi milisaniyede 10 paketle sınırlar (NetworkThrottlingIndex). Bu ayar sınırı kaldırır; oyunlarda ve yayınlarda gecikme düşebilir, takılmalar azalabilir. Yoğun trafikte CPU kullanımı biraz artar."
+  },
+  "DisableQosBandwidthReserve": {
+   "label": "QoS bant genişliği rezervini kaldır",
+   "undo_label": "Varsayılan QoS bant genişliği rezervini geri yükle",
+   "tooltip": "Windows bağlantının %20'sine kadarını QoS etiketli trafik için ayırabilir. NonBestEffortLimit değerini 0 yapmak uygulamaların tüm bant genişliğini kullanmasını sağlar. Yalnızca bir program paketlerini QoS ile işaretliyorsa etkisi olur."
+  },
+  "QosIgnoreNla": {
+   "label": "QoS'u ağ konumu algılanmasını beklemeden uygula",
+   "undo_label": "QoS uygulamadan önce ağ konumu algılanmasını bekle (varsayılan)",
+   "tooltip": "QoS paket zamanlayıcısının ilkelerini Network Location Awareness (NLA) beklemeden uygulamasını sağlar; böylece bağlandıktan sonra ağ ilkeleri daha çabuk devreye girer."
+  },
+  "FasterDnsResolutionPriority": {
+   "label": "DNS ad çözümlemesine öncelik ver",
+   "undo_label": "Varsayılan ad çözümleme sırasını geri yükle",
+   "tooltip": "Yerel, hosts ve DNS sorgularının önceliğini NetBIOS'un üzerine çıkarır; böylece web adresleri daha çabuk çözülür. Kullanılan DNS sunucusunu değiştirmez."
+  },
+  "ExpandPortRange": {
+   "label": "Kullanılabilir bağlantı noktalarını artır ve kapanan bağlantıları daha çabuk serbest bırak",
+   "undo_label": "Varsayılan bağlantı noktası aralığını ve TIME_WAIT gecikmesini geri yükle",
+   "tooltip": "Giden TCP bağlantı noktası sayısını 65534'e çıkarır (MaxUserPort) ve kapanmış bir bağlantının noktayı tutma süresini 30 saniyeye indirir (TcpTimedWaitDelay). Torrent istemcilerine, indirme yöneticilerine ve çok sayıda paralel bağlantı açan uygulamalara yardımcı olur."
+  },
+  "DisableLlmnr": {
+   "label": "LLMNR ad çözümlemesini kapat",
+   "undo_label": "LLMNR ad çözümlemesini aç (varsayılan)",
+   "tooltip": "Link-Local Multicast Name Resolution, ad sorgularını yerel ağa yayınlayan eski bir yedek yöntemdir. Aynı ağdaki biri bunu kimlik bilgilerini ele geçirmek için kötüye kullanabilir; bu yüzden kapatmak yaygın bir sertleştirme adımıdır. Modern ağlarda nadiren gerekir."
+  },
+  "PreferIPv4": {
+   "label": "IPv4'ü IPv6'ya tercih et",
+   "undo_label": "Varsayılan IPv4/IPv6 tercihini geri yükle",
+   "tooltip": "Her ikisi de varken Windows'un önce IPv4'ü denemesini sağlar. IPv6'sı bozuk ağlarda yavaş bağlantıları önleyebilir ve IPv6 açık kalır. IPv6'yı tamamen kapatmanın aksine ona bağımlı Windows bileşenlerini bozmaz."
+  },
+  "DisableNagle": {
+   "label": "Nagle algoritmasını kapat (daha düşük gecikme)",
+   "undo_label": "Nagle algoritmasını aç (varsayılan)",
+   "tooltip": "Nagle algoritması küçük paketleri göndermeden önce birleştirir. Fiziksel ağ bağdaştırıcılarında kapatmak (TcpAckFrequency ve TCPNoDelay) paketleri hemen gönderir; çevrimiçi oyunlarda ve diğer gerçek zamanlı uygulamalarda gecikmeyi azaltır. Toplam aktarım hızı biraz düşebilir."
+  },
+  "DisableRsc": {
+   "label": "Receive Segment Coalescing (RSC) özelliğini kapat",
+   "undo_label": "Receive Segment Coalescing (RSC) özelliğini aç (varsayılan)",
+   "tooltip": "RSC gelen paketleri birleştirerek CPU süresinden tasarruf eder, ancak bekleme gecikmeyi artırır. Kapatmak oyunlarda pingi düşürebilir; karşılığında CPU kullanımı biraz artar."
+  },
+  "DisableLso": {
+   "label": "Large Send Offload (LSO) özelliğini kapat",
+   "undo_label": "Large Send Offload (LSO) özelliğini aç (varsayılan)",
+   "tooltip": "LSO, ağ bağdaştırıcısının büyük gönderimleri paketlere bölmesini sağlar. Bazı bağdaştırıcılar ve Wi-Fi sürücüleri bunu kötü yönetir; takılmalara veya bağlantı kopmalarına yol açar. Kapatmak bu işi yeniden CPU'ya verir."
+  },
+  "DisableAdapterPowerSaving": {
+   "label": "Windows'un güç tasarrufu için ağ bağdaştırıcılarını kapatmasını engelle",
+   "undo_label": "Windows'un güç tasarrufu için ağ bağdaştırıcılarını kapatmasına izin ver (varsayılan)",
+   "tooltip": "Windows'un fiziksel ağ bağdaştırıcılarını kapatmasını önler; bu, kopmalara, geç uyanmaya ve Wi-Fi düşmelerine yol açabilir. Dizüstü bilgisayarlarda pil biraz daha çok tükenebilir."
+  },
+  "AutoTuningNormal": {
+   "label": "TCP otomatik ayarını Normal yap",
+   "tooltip": "Windows TCP alma penceresinin boyutunu otomatik belirler. Bu varsayılandır ve çoğu bağlantı için en iyi seçimdir."
+  },
+  "AutoTuningRestricted": {
+   "label": "TCP otomatik ayarını Restricted yap",
+   "tooltip": "TCP alma penceresinin ne kadar büyüyebileceğini sınırlar. Bir yönlendirici veya güvenlik duvarı pencere ölçeklemeyi yanlış işliyorsa yardımcı olabilir."
+  },
+  "AutoTuningDisabled": {
+   "label": "TCP otomatik ayarını kapat",
+   "tooltip": "TCP alma penceresini 64 KB'ta sabitler. Yalnızca sorun gidermek için yararlıdır: hızlı ve yüksek gecikmeli bağlantılarda hızı sınırlar."
+  },
+  "CongestionCubic": {
+   "label": "CUBIC tıkanıklık algoritmasını kullan",
+   "tooltip": "CUBIC Windows 11'de varsayılandır ve hızlı ve uzak mesafeli bağlantılarda iyi çalışır."
+  },
+  "CongestionCtcp": {
+   "label": "Compound TCP (CTCP) tıkanıklık algoritmasını kullan",
+   "tooltip": "CTCP yüksek bant genişlikli bağlantılarda klasik algoritmalardan daha hızlı hızlanır ve bazı ağlarda indirme hızını artırabilir."
+  },
+  "DnsAutomatic": {
+   "label": "DNS sunucularını otomatik al (DHCP)",
+   "tooltip": "Yönlendiricinizin veya sağlayıcınızın verdiği DNS sunucularını kullanır. Etkin bağdaştırıcılardaki elle ayarlanmış DNS sunucularını temizler."
+  },
+  "DnsCloudflare": {
+   "label": "Cloudflare DNS kullan (1.1.1.1, 1.0.0.1)",
+   "tooltip": "Etkin bağdaştırıcılarda Cloudflare'in genel DNS sunucularını ayarlar. Hızlı ve gizlilik odaklıdır."
+  },
+  "DnsGoogle": {
+   "label": "Google DNS kullan (8.8.8.8, 8.8.4.4)",
+   "tooltip": "Etkin bağdaştırıcılarda Google'ın genel DNS sunucularını ayarlar. Dünya genelinde hızlı ve güvenilirdir."
+  },
+  "DnsQuad9": {
+   "label": "Quad9 DNS kullan (9.9.9.9, 149.112.112.112)",
+   "tooltip": "Etkin bağdaştırıcılarda Quad9'un genel DNS sunucularını ayarlar. Bilinen zararlı alan adlarını engeller."
   }
  },
  "groups": {
@@ -692,6 +789,30 @@
     "StartAllAppsCategory": "Kategori (Varsayılan)",
     "StartAllAppsGrid": "Izgara",
     "StartAllAppsList": "Liste"
+   }
+  },
+  "TcpAutoTuning": {
+   "label": "TCP alma penceresi otomatik ayarı",
+   "options": {
+    "AutoTuningNormal": "Normal (varsayılan)",
+    "AutoTuningRestricted": "Kısıtlı (Restricted)",
+    "AutoTuningDisabled": "Kapalı (Disabled)"
+   }
+  },
+  "TcpCongestion": {
+   "label": "TCP tıkanıklık denetimi",
+   "options": {
+    "CongestionCubic": "CUBIC (varsayılan)",
+    "CongestionCtcp": "Compound TCP (CTCP)"
+   }
+  },
+  "DnsProvider": {
+   "label": "DNS sunucuları (etkin bağdaştırıcılar)",
+   "options": {
+    "DnsAutomatic": "Otomatik (DHCP) (varsayılan)",
+    "DnsCloudflare": "Cloudflare (1.1.1.1)",
+    "DnsGoogle": "Google (8.8.8.8)",
+    "DnsQuad9": "Quad9 (9.9.9.9)"
    }
   }
  },
@@ -1343,6 +1464,20 @@
   "DellInc.DellMobileConnect": {
    "name": "Dell Mobile Connect",
    "desc": "Android telefonları ve iPhone cihazlarını Dell bilgisayara bağlama uygulaması (artık desteklenmiyor)"
+  }
+ },
+ "presets": {
+  "Gaming": {
+   "label": "Oyun (düşük gecikme)",
+   "tooltip": "Ping ve jitter'ı düşürür: ağ kısıtlaması ve QoS rezervi yok, Nagle algoritması, RSC ve LSO kapalı, bağdaştırıcılar hiç uykuya geçmez. Diğer tüm işaretler kaldırılır."
+  },
+  "Downloads": {
+   "label": "Torrent ve indirmeler",
+   "tooltip": "Çok sayıda paralel bağlantı için: daha fazla bağlantı noktası, hızlı serbest bırakma, tam bant genişliği, kararlı bağdaştırıcılar ve güncelleme paylaşımı yok. Diğer tüm işaretler kaldırılır."
+  },
+  "Standard": {
+   "label": "Windows varsayılanları",
+   "tooltip": "Tüm ağ ayarlarının işaretini kaldırır (uygulananlar geri alınır) ve varsayılan TCP ve DNS ayarlarını seçer."
   }
  }
 }
