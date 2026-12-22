@@ -49,7 +49,7 @@ jobs:
         run: ./.github/scripts/release-notes.ps1 -Tag "${{ github.ref_name }}" -OutFile release-notes.md -Repo "${{ github.repository }}"
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             ${{ env.ASSET }}
